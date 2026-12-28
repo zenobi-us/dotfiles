@@ -29,3 +29,11 @@ Use `--deliver` or `--delivery-context` only at a caller's requested result boun
 ## Research and exploration
 
 For research selections, immutable exploration records, and supporting concept links, read [Exploration operations](explorations.md). These operations do not require scope-change approval and cannot resolve clarification, grilling, coverage, or conversion.
+
+## Approved concept scope changes
+
+Wording and order corrections still use `fields.concepts` and retain all current identities. To add or remove scope explicitly, use `fields.concept_changes`, for example `{"add":[{"id":"search","text":"Search notes"}],"remove":["obsolete"]}`. This requires `approved: true` and the current idea hash. Do not combine it with `fields.concepts`. Additions accept only new `id` and `text`; they cannot import confirmation or coverage. Retained concepts and authored comments stay intact. Removal is explicit. The original sentence remains immutable. Exploration suggestions alone grant no update authority.
+
+Approved wording changes receive a writer-owned meaning revision and reopen their CLARIFIED links. Confirmations for unaffected concepts remain valid. Read [Grilling operations](grilling.md) for the public current-meaning check.
+
+Readers preserve existing concept coverage metadata. Capture cannot create coverage, and these update operations cannot add or replace it. Grilling only checks its own prerequisite; conversion and coverage writers remain outside this playbook.

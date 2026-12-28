@@ -26,3 +26,7 @@ Follow [ALIGNMENT-ROOT.md](../../ALIGNMENT-ROOT.md) for the complete rule.
 
 
 Call the Skill tool twice, for "grilling" and "domain-modeling".
+
+## Canonical ideas
+
+For a canonical idea reference, use `grilling` and its [idea interview playbook](../grilling/references/ideas.md). Read the compact idea and linked research before the interview. Keep questions, actual answers, proposed conclusions, and confirmations in idea-owned explorations. Do not put the transcript in domain documents or the idea checklist. Domain modeling remains available, but it requires a separate approved change. This branch creates no initiative, ticket, or conversion workflow.

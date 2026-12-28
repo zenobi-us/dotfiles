@@ -15,7 +15,7 @@ export function validateIdea(fields: Record<string, unknown>, expectedId?: strin
     if (relationship.ref !== undefined && !safeReference(relationship.ref)) errors.push("Relationship reference must be a safe canonical path, shared reference, or HTTPS URL.");
   }
   for (const concept of concepts) {
-    for (const field of ["coverage", "work_status", "claim", "receipt"]) {
+    for (const field of ["work_status", "claim", "receipt"]) {
       if (Object.hasOwn(concept, field)) errors.push(`Concepts must not contain ${field}; capture does not establish execution or coverage.`);
     }
   }

@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "tracker-exploration/v2",
+  "description": "Immutable grilling snapshot. Previous snapshots retain interview history. Confirmation requires a prior proposal and actual user answers.",
+  "type": "object", "additionalProperties": false,
+  "required": ["schemaVersion", "id", "kind", "title", "selection", "meanings", "status", "turns", "conclusions", "suggestions"],
+  "properties": {
+    "schemaVersion": {"const": "tracker-exploration/v2"},
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "kind": {"const": "grilling"},
+    "title": {"type": "string", "pattern": "\\S"},
+    "selection": {"$ref": "tracker-exploration-selection/v1"},
+    "meanings": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[a-f0-9]{64}$"}},
+    "previous": {"type": "object", "additionalProperties": false, "required": ["id", "sha256"], "properties": {
+      "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+    }},
+    "status": {"enum": ["running", "proposed", "confirmed", "interrupted", "failed"]},
+    "failure_reason": {"type": "string", "pattern": "\\S"},
+    "turns": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false, "required": ["concept_id", "question"],
+      "properties": {"concept_id": {"type": "string", "minLength": 1}, "question": {"type": "string", "pattern": "\\S"}, "answer": {"$ref": "#/definitions/answer"}}
+    }},
+    "conclusions": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false, "required": ["concept_id", "text", "resolves"],
+      "properties": {
+        "concept_id": {"type": "string", "minLength": 1}, "text": {"type": "string", "pattern": "\\S"},
+        "resolves": {"type": "array", "uniqueItems": true, "items": {
+          "type": "object", "additionalProperties": false, "required": ["ref", "exploration_id"],
+          "properties": {"ref": {"type": "string", "pattern": "\\S"}, "exploration_id": {"type": "string", "minLength": 1}}
+        }},
+        "confirmation": {"type": "object", "additionalProperties": false, "required": ["approved", "question", "answer"],
+          "properties": {"approved": {"const": true}, "question": {"type": "string", "pattern": "\\S"}, "answer": {"$ref": "#/definitions/answer"}}}
+      }
+    }},
+    "suggestions": {"type": "array", "items": {"type": "string", "pattern": "\\S"}}
+  },
+  "definitions": {"answer": {"type": "object", "additionalProperties": false, "required": ["text", "source"], "properties": {
+    "text": {"type": "string", "pattern": "\\S"}, "source": {"type": "string", "pattern": "\\S", "description": "Actual user-message or operator-answer provenance; never generated or inferred approval."}
+  }}},
+  "allOf": [{"if": {"properties": {"status": {"const": "failed"}}}, "then": {"required": ["failure_reason"]}, "else": {"not": {"required": ["failure_reason"]}}}]
+}

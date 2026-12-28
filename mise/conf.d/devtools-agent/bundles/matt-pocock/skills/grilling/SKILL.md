@@ -29,3 +29,7 @@ Before reading or writing workflow or domain artifacts, use the `agent-core:shar
 
 For a write under a shared `ALIGNMENT_ROOT`, use the `agent-core:shared-context` skill to resolve tracker, workflow, source, and ADR targets. Use that skill to update the source index only after a source directory changes and to apply the publishing procedure after the write.
 Follow [ALIGNMENT-ROOT.md](../../ALIGNMENT-ROOT.md) for the complete rule.
+
+## Canonical idea interview
+
+When the request names a canonical idea reference, read [Idea grilling](references/ideas.md). Accept optional stable concept IDs. Use that branch instead of an application action. Keep ordinary grilling unchanged when no idea is selected.

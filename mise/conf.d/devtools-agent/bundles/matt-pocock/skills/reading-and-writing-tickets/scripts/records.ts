@@ -14,6 +14,8 @@ const help = `Usage:
   records.ts exploration persist --repository <absolute-path> --request <research-request.json>
   records.ts exploration read --repository <absolute-path> --request <record-selector.json>
   records.ts exploration attach --repository <absolute-path> --request <record-selector.json>
+  records.ts exploration resolve --repository <absolute-path> --request <confirmed-grilling-selector.json>
+  records.ts exploration status --repository <absolute-path> --request <idea-selector.json>
   records.ts create --repository <absolute-path> --idea <id> --request <record.json>
   records.ts read --repository <absolute-path> --idea <id>
   records.ts list --repository <absolute-path> --ideas
@@ -103,7 +105,7 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
   const options = { repository: values.repository, sharedContextBase: values["shared-context-base"] };
   const permitted: Record<string, string[]> = {
     create: ["idea", "request"], read: ["idea"], list: ["ideas"],
-    "exploration prepare": ["request"], "exploration persist": ["request"], "exploration read": ["request"], "exploration attach": ["request"],
+    "exploration prepare": ["request"], "exploration persist": ["request"], "exploration read": ["request"], "exploration attach": ["request"], "exploration resolve": ["request"], "exploration status": ["request"],
     check: ["ticket", "initiative", "idea"], update: ["ticket", "initiative", "idea", "request"], upgrade: ["artifacts"], "migrate plan": ["ticket", "spec-ticket", "initiative-spec", "output"],
     "migrate apply": ["plan"], "migrate check": ["migration"],
   };

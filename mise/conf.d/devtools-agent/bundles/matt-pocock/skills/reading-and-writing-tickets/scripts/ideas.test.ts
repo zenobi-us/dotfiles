@@ -128,7 +128,7 @@ test("approved update preserves original, concept identities, unknown metadata, 
   const after = result.result.ideas[0];
   expect(after.record.original).toBe(original);
   expect(after.record.custom).toEqual(input.custom);
-  expect(after.record.concepts).toEqual([{ id: "reopen", text: "Open again" }, { id: "exact", text: "Preserve exact wording", custom: { label: "retain" } }]);
+  expect(after.record.concepts.map(({ meaning_revision, ...concept }: Record<string, unknown>) => concept)).toEqual([{ id: "reopen", text: "Open again" }, { id: "exact", text: "Preserve exact wording", custom: { label: "retain" } }]);
   expect(after.record.relationships).toEqual(input.relationships);
   expect(after.record.suggestions).toEqual(input.suggestions);
   expect(after.source).toContain("# authored comment"); expect(after.source).toEndWith("Authored body.  \n");
@@ -156,7 +156,7 @@ test("public concept wording and display order preserve authored item comments",
     const result = await call(f, "update", { approved: true, expected_sha256: before.sha256, fields: { concepts } });
     expect(result.exit).toBe(0);
     const after = (await call(f, "read")).result.ideas[0];
-    expect(after.record).toEqual({ ...saved.record, concepts: concepts.map(concept => ({ ...input.concepts.find(item => item.id === concept.id), text: concept.text })) });
+    expect({ ...after.record, concepts: after.record.concepts.map(({ meaning_revision, ...concept }: Record<string, unknown>) => concept) }).toEqual({ ...saved.record, concepts: concepts.map(concept => ({ ...input.concepts.find(item => item.id === concept.id), text: concept.text })) });
     for (const comment of ["checklist comment", "exact block comment", "exact identity comment", "exact wording comment", "nested metadata block comment", "nested metadata value comment", "reopen wording comment"]) {
       expect(before.source).toContain(`# ${comment}`);
       expect(after.source).toContain(`# ${comment}`);
@@ -282,7 +282,7 @@ test("public wording and order corrections cannot replace or add unknown concept
       ...input.concepts.find(item => item.id === concept.id),
       text: concept.text,
     }));
-    expect(after.record).toEqual({ ...saved.record, concepts: expected });
+    expect({ ...after.record, concepts: after.record.concepts.map(({ meaning_revision, ...concept }: Record<string, unknown>) => concept) }).toEqual({ ...saved.record, concepts: expected });
     expect(result.result.ideas[0].record).toEqual(after.record);
     before = after;
   }

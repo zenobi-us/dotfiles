@@ -57,3 +57,7 @@ Each completed record accounts for every selected concept with findings or quest
 Attachment adds `evidence_links` beneath relevant concept objects. Each new entry has `label` (CITATION or NEEDS CLARIFICATION), `ref` (the separately resolved exploration reference), and `exploration_id`. It adds no summaries. Existing links, unknown metadata, comments, authored body, original sentence, concept text/order, checkboxes, scope, coverage, and statuses remain intact. It cannot remove links, emit CLARIFIED, or resolve decisions. User approval remains necessary for scope changes through the appropriate later operation.
 
 Locks coordinate public idea writers. Current hashes detect edits from other tools before replacement. A missing or failed record never gains a supporting link. If attachment fails, the result names the persisted record and preserves it. If publication fails later, report that boundary without repeating persistence. Apply the resolved store's publication rules separately.
+
+## Confirmed grilling
+
+For new immutable interviews, explicit user confirmation, current-meaning checks, and clarification resolution, read [Grilling operations](grilling.md). The v1 rules above remain unchanged. The shared interface also accepts `tracker-exploration/v2` for new grilling snapshots. `exploration resolve` is separate from research-only `attach`; `exploration status` reads the current grilling prerequisite without starting conversion.

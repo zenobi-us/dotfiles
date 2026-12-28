@@ -9,7 +9,8 @@ import { resolveContextRecord, resolveSharedContext, type ResolvedRecord } from 
 import { validateStorePath } from "../../../../agent-core/skills/shared-context/scripts/shared-context/layout.ts";
 import { assertRecord } from "./record-schema.ts";
 
-type Idea = Record<string, unknown> & { concepts: { id: string; text: string }[] };
+type IdeaConcept = Record<string, unknown> & { id: string; text: string };
+type Idea = Record<string, unknown> & { concepts: IdeaConcept[] };
 type IdeaResult = { id: string; ref: string; path: string; record: Idea; sha256: string; source: string };
 type Options = { repository: string; sharedContextBase?: string };
 const lockfile = fileURLToPath(new URL("../mq.lock", import.meta.url));
@@ -50,6 +51,7 @@ export async function ideaOperation(options: Options, operation: string, id?: st
       if (operation === "create") {
         const fields = object(request);
         const next = { ...fields, repository: fields.repository ?? context.canonicalOrigin, status: fields.status ?? "open" };
+        if (Array.isArray(fields.concepts) && fields.concepts.some(concept => Object.hasOwn(object(concept), "coverage"))) throw new Error("Capture cannot establish concept coverage");
         assertRecord(next, "idea", { expectedId: id });
         if (next.repository !== context.canonicalOrigin || next.status !== "open") throw new Error("New ideas must belong to this repository and start open");
         writeMarkdown(target.path!, `---\n${stringify(next)}---\n`, true);
@@ -59,17 +61,34 @@ export async function ideaOperation(options: Options, operation: string, id?: st
         if (update.approved !== true || typeof update.expected_sha256 !== "string") throw new Error("Idea updates require explicit approval and the read result's expected_sha256");
         if (Object.keys(update).some(key => !["approved", "expected_sha256", "fields"].includes(key))) throw new Error("Unknown idea update option");
         const fields = object(update.fields);
-        if (!Object.keys(fields).length || Object.keys(fields).some(key => !["title", "expansion", "concepts", "suggestions", "relationships", "status"].includes(key))) throw new Error("Update only approved idea content; identity and original text are immutable");
+        if (!Object.keys(fields).length || Object.keys(fields).some(key => !["title", "expansion", "concepts", "concept_changes", "suggestions", "relationships", "status"].includes(key))) throw new Error("Update only approved idea content; identity and original text are immutable");
         if (fields.status !== undefined && !["open", "archived"].includes(String(fields.status))) throw new Error("Capture updates cannot establish conversion completion");
         const current = await readIdea(target, id!, context.canonicalOrigin);
         if (update.expected_sha256 !== current.sha256) throw new Error("Idea changed since approval; read it again before updating");
-        if (fields.concepts !== undefined) {
+        if (fields.concept_changes !== undefined) {
+          if (fields.concepts !== undefined) throw new Error("Use either wording corrections or explicit concept add/remove operations");
+          const changes = object(fields.concept_changes);
+          if (!Object.keys(changes).length || Object.keys(changes).some(key => !["add", "remove"].includes(key))) throw new Error("Use explicit concept add or remove operations");
+          const additions = changes.add ?? [];
+          const removals = changes.remove ?? [];
+          if (!Array.isArray(additions) || !Array.isArray(removals) || removals.some(id => typeof id !== "string") || new Set(removals).size !== removals.length || removals.some(id => !current.record.concepts.some(concept => concept.id === id))) throw new Error("Remove only unique current concept IDs");
+          const existing = new Set(current.record.concepts.map(concept => concept.id));
+          const added = additions.map(item => {
+            const concept = object(item);
+            if (Object.keys(concept).some(key => !["id", "text"].includes(key)) || typeof concept.id !== "string" || existing.has(concept.id)) throw new Error("Add a new concept identity with id and text only");
+            existing.add(concept.id);
+            return { id: concept.id, text: concept.text, meaning_revision: randomUUID() };
+          });
+          fields.concepts = [...current.record.concepts.filter(concept => !removals.includes(concept.id)), ...added];
+          delete fields.concept_changes;
+        } else if (fields.concepts !== undefined) {
           if (!Array.isArray(fields.concepts)) throw new Error("concepts must be a list");
           const existing = new Map(current.record.concepts.map(item => [item.id, item]));
           if (fields.concepts.length !== existing.size || fields.concepts.some(item => !existing.has(object(item).id as string))) throw new Error("Approved wording and order updates must retain every concept identity");
           fields.concepts = fields.concepts.map(item => {
             const concept = object(item);
-            return { ...existing.get(concept.id as string), text: concept.text };
+            const saved = existing.get(concept.id as string)!;
+            return { ...saved, text: concept.text, ...(concept.text !== saved.text ? { meaning_revision: randomUUID() } : {}) };
           });
         }
         const relationshipEdit = fields.relationships === undefined ? undefined : editRelationships(current.record.relationships as Record<string, unknown>[], fields.relationships);
@@ -92,8 +111,16 @@ export async function ideaOperation(options: Options, operation: string, id?: st
                 return [node.get("id"), node] as const;
               }));
               sequence.items = (value as Idea["concepts"]).map(concept => {
-                const node = nodes.get(concept.id)!;
-                node.set("text", concept.text);
+                const node = nodes.get(concept.id);
+                if (!node) return document.createNode(concept);
+                if (node.get("text") !== concept.text) {
+                  node.set("text", concept.text);
+                  node.set("meaning_revision", concept.meaning_revision);
+                  const evidence = node.get("evidence_links", true);
+                  if (isSeq(evidence)) for (const link of evidence.items) {
+                    if (isMap(link) && link.get("label") === "CLARIFIED") link.set("label", "NEEDS CLARIFICATION");
+                  }
+                }
                 return node;
               });
             } else if (key === "relationships" && relationshipEdit) {
