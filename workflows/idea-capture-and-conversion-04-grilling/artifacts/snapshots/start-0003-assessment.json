@@ -1,0 +1,28 @@
+{
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+  "operation": "start/takeover",
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grill-with-docs",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/package.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/extension.json"
+  ],
+  "canonical_prerequisite": {
+    "ref": "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "state": "completed",
+    "terminal_receipt": "workflows/idea-capture-and-conversion-03-research/events/finish-complete-0008.yaml"
+  },
+  "ownership": {
+    "reported": "unknown",
+    "recorded_coordinator_session": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "prior_worker_run": "2ecd2d9c-922a-4bda-8c6a-00ce2d9370ef",
+    "shutdown": "confirmed",
+    "explicit_approval_ref": "workflows/idea-capture-and-conversion-04-grilling/artifacts/snapshots/start-0003-authorization.json"
+  },
+  "reservations": "None outstanding for this ticket after validated parent completion and goal reconciliation 0019.",
+  "source": "Exact approved branch, commit, tree and real Git common directory verified immediately before preparation.",
+  "decision": "Allow scoped recovery in the existing isolated source. No shared application/service is required. Current contracts and bundle metadata overlap other streams; do not assume compatibility. Reassess before review and integration.",
+  "inventory_limitations": "Inventory is incomplete. Canonical direct prerequisite, source, owner approval, prior shutdown and own reservations are resolved; unrelated damaged/stale/unknown streams are not a blanket implementation stop. Retain the full coordination report for later compatibility assessment."
+}
