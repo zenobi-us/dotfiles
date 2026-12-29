@@ -220,6 +220,7 @@ export async function checkRecord(options: Options, kind: "ticket" | "initiative
   const document = documents.find((item) => item.path === recordPath);
   if (!document) throw new Error("Selected record is missing from normal tracker discovery");
   assertRecord(document.fields, kind, { allowLegacy: true, expectedId: id });
+  await recordResult(env, kind, document.fields, target, recordPath, document.text, documents);
   let graph: string;
   let graphScope = "initiative dependency graph";
   try {
@@ -251,8 +252,11 @@ export async function checkRecord(options: Options, kind: "ticket" | "initiative
 
 function dependencyReader(env: Environment, documents: Document[]): LoadTicket {
   return async (ticketId) => {
-    const record = documents.find((candidate) => within(requiredPath(env.tickets), candidate.path) && candidate.fields.id === ticketId);
+    const matches = documents.filter((candidate) => within(requiredPath(env.tickets), candidate.path) && candidate.fields.id === ticketId);
+    if (matches.length > 1) throw new Error(`Dependency ticket ${ticketId} is ambiguous`);
+    const record = matches[0];
     if (!record) throw new Error(`Dependency ticket ${ticketId} was not found`);
+    if (record.path !== path.join(requiredPath(env.tickets), `${ticketId}.md`)) throw new Error(`Dependency ticket ${ticketId} has a noncanonical path`);
     assertRecord(record.fields, "ticket", { allowLegacy: true });
     const blockers = record.fields.blocked_by ?? [];
     if (!Array.isArray(blockers) || blockers.some((blocker) => typeof blocker !== "string")) throw new Error("Legacy dependency blocked_by must be a list of ticket IDs");
@@ -260,25 +264,32 @@ function dependencyReader(env: Environment, documents: Document[]): LoadTicket {
   };
 }
 
-// Destination writers validate proposed content through the same complete membership reader.
-export async function validateDestinationCandidate(options: Options, kind: "ticket" | "initiative", id: string, source: string): Promise<RecordProjection> {
+// Validate the whole proposed transaction without exposing a half-written membership.
+export async function validateDestinationCandidates(options: Options, candidates: { kind: "ticket" | "initiative"; id: string; source: string }[]): Promise<void> {
   const env = await environment(options);
-  const target = await resolveContextRecord(env.context, { kind, id });
-  const artifact = kind === "initiative" ? path.join(requiredPath(target), "index.md") : requiredPath(target);
-  await validateStorePath(target.root!, path.relative(target.root!, artifact));
-  const inspected = inspect(source);
-  const fields = inspected.fields;
-  assertRecord(fields, kind, { expectedId: id });
-  if (fields.schemaVersion !== (kind === "initiative" ? INITIATIVE_SCHEMA : TICKET_SCHEMA)) throw new Error("Candidate writes require the current destination schema");
-  const projection = await recordResult(env, kind, fields, target, artifact, source);
-  const children = projection.initiatives[0]?.children as { id: string }[] | undefined;
-  const roots = kind === "ticket" ? [id] : children!.map(child => child.id);
-  if (roots.length) {
-    const documents = (await discover(env)).filter(document => document.path !== artifact);
-    documents.push({ path: artifact, root: target.root!, ref: reference(target, artifact), text: source, ...inspected });
-    await buildDependencyForest(roots, dependencyReader(env, documents));
+  const documents = await discover(env);
+  const selected = new Map<string, { kind: "ticket" | "initiative"; target: ResolvedRecord; document: Document }>();
+  for (const { kind, id, source } of candidates) {
+    const target = await resolveContextRecord(env.context, { kind, id });
+    const artifact = kind === "initiative" ? path.join(requiredPath(target), "index.md") : requiredPath(target);
+    if (selected.has(artifact)) throw new Error("Select unique destination identities");
+    await validateStorePath(target.root!, path.relative(target.root!, artifact));
+    const inspected = inspect(source);
+    assertRecord(inspected.fields, kind, { expectedId: id });
+    if (inspected.fields.schemaVersion !== (kind === "initiative" ? INITIATIVE_SCHEMA : TICKET_SCHEMA)) throw new Error("Candidate writes require the current destination schema");
+    const document = { path: artifact, root: target.root!, ref: reference(target, artifact), text: source, ...inspected };
+    const index = documents.findIndex(item => item.path === artifact);
+    if (index === -1) documents.push(document);
+    else documents[index] = document;
+    selected.set(artifact, { kind, target, document });
   }
-  return projection;
+  const roots = new Set<string>();
+  for (const { kind, target, document } of selected.values()) {
+    const projection = await recordResult(env, kind, document.fields, target, document.path, document.text, documents);
+    if (kind === "ticket") roots.add(String(document.fields.id));
+    else for (const child of projection.initiatives[0]!.children as { id: string }[]) roots.add(child.id);
+  }
+  if (roots.size) await buildDependencyForest([...roots], dependencyReader(env, documents));
 }
 
 export async function updateRecord(options: Options, kind: "ticket" | "initiative", id: string, request: unknown): Promise<Record<string, unknown>> {
@@ -344,13 +355,13 @@ export async function upgradeRecords(options: Options, artifacts: unknown): Prom
   return { schemaVersion: RESULT_SCHEMA, operation: "upgrade", backend: "local-markdown", ok: upgraded.status === "completed", initiatives, tickets, upgrade: upgraded, changes: changed.length ? { fields: Object.fromEntries(changed.map((result) => [result.artifact, { from: "from" in result ? result.from : null, to: "to" in result ? result.to : null }])), dependency_edges_added: [], dependency_edges_removed: [] } : null, validation: { status: upgraded.status === "completed" ? "passed" : upgraded.status, details: upgraded.results.filter((result) => result.status === "failed").flatMap((result) => "error" in result ? [result.error] : result.cleanup_errors ?? []) }, publication: changed.length ? { status: "required", details: ["Each item commits independently; publish all changed records. Failed items are not represented as upgraded."] } : null, rendered: null };
 }
 
-async function recordResult(env: Environment, kind: "ticket" | "initiative", fields: Record<string, unknown>, target: ResolvedRecord, artifact: string, sourceOverride: string | null = null): Promise<RecordProjection> {
+async function recordResult(env: Environment, kind: "ticket" | "initiative", fields: Record<string, unknown>, target: ResolvedRecord, artifact: string, sourceOverride: string | null = null, documents?: Document[]): Promise<RecordProjection> {
   const expectedId = kind === "ticket" ? path.basename(artifact, ".md") : path.basename(path.dirname(artifact));
   assertRecord(fields, kind, { allowLegacy: true, expectedId });
   if (fields.id !== expectedId) throw new Error("Record identity does not match its canonical path.");
   const record = { id: String(fields.id), title: String(fields.title), ref: reference(target, artifact) };
   if (kind === "ticket") {
-    await validateTicketParent(env, fields);
+    await validateTicketParent(env, fields, documents);
     return { initiatives: [], tickets: [{ ...record, state: fields.work_status, blocked_by: fields.blocked_by }] };
   }
   const links = mq<{ url: string }[]>(`import "section" | let source = if (is_none(sourceOverride)): read_file(filename) else: sourceOverride | let doc = okf::okf_parse(source) | ${INITIATIVE_LINKS_QUERY}`, "", { filename: artifact, sourceOverride }, path.dirname(artifact), false);
@@ -362,13 +373,16 @@ async function recordResult(env: Environment, kind: "ticket" | "initiative", fie
       throw new Error("Initiative membership must link to a canonical ticket in the resolved live collection");
     }
     await validateStorePath(env.tickets.root!, path.relative(env.tickets.root!, filename));
-    const child = inspect(mq<string>("read_file(filename)", "", { filename }, path.dirname(filename), false)).fields;
+    const child = documents ? requiredDocument(documents, filename).fields : inspect(mq<string>("read_file(filename)", "", { filename }, path.dirname(filename), false)).fields;
     assertRecord(child, "ticket", { allowLegacy: true, expectedId: path.basename(filename, ".md") });
     if (typeof child.id !== "string" || child.parent !== fields.id) throw new Error("Initiative membership does not match the ticket's id and direct parent");
     children.push({ id: child.id, ref: reference(env.tickets, filename) });
   }
+  if (children.length) validateMembershipPublication(target.root!, env.tickets.root!);
   const ticketRoot = requiredPath(env.tickets);
-  const direct = await exists(ticketRoot) ? mq<{ path: string; fields: Record<string, unknown> }[]>('map(walk_files(root, "*.md"), fn(file): {path: file, fields: okf::okf_parse(read_file(root + "/" + file))["frontmatter"]};)', "", { root: ticketRoot }, ticketRoot, false).filter(row => row.fields.parent === fields.id) : [];
+  const direct = documents
+    ? documents.filter(row => path.dirname(row.path) === ticketRoot && row.fields.parent === fields.id)
+    : await exists(ticketRoot) ? mq<{ path: string; fields: Record<string, unknown> }[]>('map(walk_files(root, "*.md"), fn(file): {path: file, fields: okf::okf_parse(read_file(root + "/" + file))["frontmatter"]};)', "", { root: ticketRoot }, ticketRoot, false).filter(row => row.fields.parent === fields.id) : [];
   for (const row of direct) {
     assertRecord(row.fields, "ticket", { allowLegacy: true, expectedId: path.basename(row.path, ".md") });
     if (row.fields.id !== path.basename(row.path, ".md")) throw new Error("Direct child identity does not match its canonical path.");
@@ -378,7 +392,24 @@ async function recordResult(env: Environment, kind: "ticket" | "initiative", fie
   return { initiatives: [{ ...record, children }], tickets: [] };
 }
 
-async function validateTicketParent(env: Environment, fields: Record<string, unknown>): Promise<void> {
+// Relative links can cross local stores, but cannot leave a published Git tree.
+// No upstream means local-only storage under the shared-context publication rule.
+function validateMembershipPublication(initiativeRoot: string, ticketRoot: string): void {
+  const indexGitRoot = git(initiativeRoot, ["rev-parse", "--show-toplevel"]);
+  if (!indexGitRoot || !git(initiativeRoot, ["rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{upstream}"])) return;
+  const childGitRoot = git(ticketRoot, ["rev-parse", "--show-toplevel"]);
+  if (!childGitRoot || realpathSync(indexGitRoot) !== realpathSync(childGitRoot)) {
+    throw new Error("Initiative membership cannot resolve relative ticket links at its publication destination. Keep both collections in the same Git tree or keep the initiative store local-only.");
+  }
+}
+
+function requiredDocument(documents: Document[], filename: string): Document {
+  const document = documents.find(item => item.path === filename);
+  if (!document) throw new Error(`Membership record ${filename} was not found`);
+  return document;
+}
+
+async function validateTicketParent(env: Environment, fields: Record<string, unknown>, documents?: Document[]): Promise<void> {
   const visited = new Set([String(fields.id)]);
   let parent = fields.parent;
   while (typeof parent === "string" && parent) {
@@ -386,17 +417,18 @@ async function validateTicketParent(env: Environment, fields: Record<string, unk
     visited.add(parent);
     const target = await resolveContextRecord(env.context, { kind: "initiative", id: parent });
     const index = path.join(requiredPath(target), "index.md");
-    if (await exists(index)) {
+    if (documents ? documents.some(item => item.path === index) : await exists(index)) {
       await validateStorePath(target.root!, path.relative(target.root!, index));
-      const initiative = inspect(mq<string>("read_file(filename)", "", { filename: index }, path.dirname(index), false)).fields;
-      await recordResult(env, "initiative", initiative, target, index);
+      const document = documents?.find(item => item.path === index);
+      const initiative = document ? document.fields : inspect(mq<string>("read_file(filename)", "", { filename: index }, path.dirname(index), false)).fields;
+      await recordResult(env, "initiative", initiative, target, index, document?.text ?? null, documents);
       return;
     }
     const ticket = await resolveContextRecord(env.context, { kind: "ticket", id: parent });
     const filename = requiredPath(ticket);
-    if (!await exists(filename)) return;
+    if (documents ? !documents.some(item => item.path === filename) : !await exists(filename)) return;
     await validateStorePath(ticket.root!, path.relative(ticket.root!, filename));
-    const ancestor = inspect(mq<string>("read_file(filename)", "", { filename }, path.dirname(filename), false)).fields;
+    const ancestor = documents ? requiredDocument(documents, filename).fields : inspect(mq<string>("read_file(filename)", "", { filename }, path.dirname(filename), false)).fields;
     assertRecord(ancestor, "ticket", { allowLegacy: true, expectedId: parent });
     if (ancestor.id !== parent) throw new Error("Parent ticket identity does not match its canonical path.");
     parent = ancestor.parent;

@@ -13,7 +13,7 @@ import { destinationOperation } from "./destinations.ts";
 
 const help = `Usage:
   records.ts coverage <write|propose|confirm|status> --repository <absolute-path> --request <coverage-request.json>
-  records.ts destination <create|update|read> --repository <absolute-path> --request <destination-request.json>
+  records.ts destination <create|update|batch|read> --repository <absolute-path> --request <destination-request.json>
   records.ts list --repository <absolute-path> --ideas [--status open|done|archived|all]
   records.ts exploration prepare --repository <absolute-path> --request <selection-request.json>
   records.ts exploration persist --repository <absolute-path> --request <research-request.json>
@@ -117,7 +117,7 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
   const permitted: Record<string, string[]> = {
     create: ["idea", "request"], read: ["idea"], list: ["ideas", "status"],
     "coverage write": ["request"], "coverage propose": ["request"], "coverage confirm": ["request"], "coverage status": ["request"],
-    "destination create": ["request"], "destination update": ["request"], "destination read": ["request"],
+    "destination create": ["request"], "destination update": ["request"], "destination batch": ["request"], "destination read": ["request"],
     "exploration prepare": ["request"], "exploration persist": ["request"], "exploration read": ["request"], "exploration attach": ["request"], "exploration resolve": ["request"], "exploration status": ["request"],
     check: ["ticket", "initiative", "idea"], update: ["ticket", "initiative", "idea", "request"], upgrade: ["artifacts"], "migrate plan": ["ticket", "spec-ticket", "initiative-spec", "output"],
     "migrate apply": ["plan"], "migrate check": ["migration"],

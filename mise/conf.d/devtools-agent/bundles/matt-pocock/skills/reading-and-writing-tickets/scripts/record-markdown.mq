@@ -91,13 +91,23 @@ def specification_sections(source, sections):
     | if (len(selected) > 1): error("Ambiguous specification section")
       elif (len(selected) == 0): current + newline + "## " + heading + newline + newline + sections[heading] + newline
       else:
-        let selected_heading = selected[0]
-        | let start = selected_heading.line - 1
-        | let following = filter(headings, fn(node): node.line - 1 > start;)
-        | let next_heading = following[0]
-        | let finish = if (len(following) == 0): len(lines) else: next_heading.line - 1
-        | join(slice(lines, 0, start + 1) + ["", sections[heading], ""] + skip(lines, finish), newline)
+        do
+          let selected_heading = selected[0]
+          | let start = selected_heading.line - 1
+          | let following = filter(headings, fn(node): !is_none(node) && node.line - 1 > start;)
+          | let next_heading = following[0]
+          | let finish = if (len(following) == 0): len(lines) else: next_heading.line - 1
+          | join(slice(lines, 0, start + 1) + ["", sections[heading], ""] + skip(lines, finish), newline)
+        end
   ;)
+end
+
+def envelope(source):
+  let newline = if (contains(source, "\r\n")): "\r\n" else: "\n"
+  | let lines = split(source, newline)
+  | let close = if (lines[0] == "---"): find_index(skip(lines, 1), fn(line): line == "---";) + 1 else: -1
+  | if (close < 1): error("Update requires a leading YAML frontmatter block")
+    else: {frontmatter: join(slice(lines, 1, close), newline), body: join(skip(lines, close + 1), newline), newline: newline}
 end
 
 if (operation == "inspect"):
@@ -110,5 +120,13 @@ elif (operation == "membership"):
   membership(., entries)
 elif (operation == "sections"):
   specification_sections(., sections)
+elif (operation == "envelope"):
+  envelope(.)
+elif (operation == "frontmatter"):
+  do
+    let doc = envelope(.)
+    | let newline = doc["newline"]
+    | "---" + newline + replace(yamlSource, "\n", newline) + "---" + newline + doc["body"]
+  end
 else:
   error("Unknown Markdown operation")

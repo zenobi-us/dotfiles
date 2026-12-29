@@ -12,6 +12,7 @@ import { validateStorePath } from "../../../../agent-core/skills/shared-context/
 import type { Options } from "./record-migration.ts";
 import { ideaOperation } from "./ideas.ts";
 import { explorationOperation } from "./explorations.ts";
+import { withRecordLocks } from "./record-locks.ts";
 
 type Concept = Record<string, unknown> & { id: string; text: string };
 type Idea = { id: string; ref: string; path: string; sha256: string; source: string; coverage?: Record<string, unknown>; record: Record<string, unknown> & { repository: string; concepts: Concept[] } };
@@ -87,8 +88,8 @@ export async function coverageOperation(options: Options, operation: string, req
   }
   if (input.invocation !== "/to-spec" && input.invocation !== "/to-tickets") throw new Error("Conversion requires the user's explicit /to-spec or /to-tickets invocation");
   if (!["write", "propose", "confirm"].includes(operation)) throw new Error("Unsupported coverage operation");
-  const lock = await fs.open(`${target.path}.lock`, "wx");
-  try {
+  return withRecordLocks(async acquire => {
+    await acquire(`${target.path}.lock`);
     const fresh = (await read())[0]!;
     if (input.expected_sha256 !== fresh.sha256) throw new Error("Idea changed; read current meanings before conversion");
     if (fresh.record.status === "archived") throw new Error("Archived ideas cannot enter conversion");
@@ -98,6 +99,14 @@ export async function coverageOperation(options: Options, operation: string, req
       return { ok: false, affected_concepts: affected, persisted: false, changes: null, validation: { status: "blocked", details: [`Complete grilling and confirm all clarification resolutions for: ${affected.join(", ")}. Destinations remain unchanged. Do not start grilling automatically.`] } };
     }
     if (operation === "write") {
+      if (input.invocation === "/to-tickets") {
+        const breakdown = object(input.breakdown);
+        const confirmation = object(breakdown.confirmation);
+        const answer = object(confirmation.answer);
+        if (confirmation.approved !== true || [confirmation.question, answer.text, answer.source].some(value => typeof value !== "string" || !value.trim())) throw new Error("Ticket publication requires genuine approval of the complete disclosed breakdown, separate from coverage confirmation");
+        if (!Array.isArray(breakdown.destinations) || !breakdown.destinations.length || breakdown.destinations.some(value => object(value).kind !== "ticket")) throw new Error("/to-tickets writes the complete approved ticket breakdown, with optional existing initiative membership");
+        return await destinationOperation(options, "batch", { destinations: breakdown.destinations });
+      }
       const destination = object(input.destination);
       if (input.invocation === "/to-spec" && destination.kind !== "initiative") throw new Error("/to-spec writes an initiative");
       if (!["create", "update"].includes(String(destination.operation))) throw new Error("Select a normal destination create or update operation");
@@ -163,5 +172,5 @@ export async function coverageOperation(options: Options, operation: string, req
     } catch (error) {
       return { ok: false, persisted: true, references: [fresh.ref], changes: { fields: { conversion }, dependency_edges_added: [], dependency_edges_removed: [] }, error: error instanceof Error ? error.message : String(error), validation: { status: "failed", details: ["Coverage metadata remains persisted. Readback or publication failed; do not report completion."] } };
     }
-  } finally { await lock.close(); await fs.unlink(`${target.path}.lock`); }
+  });
 }

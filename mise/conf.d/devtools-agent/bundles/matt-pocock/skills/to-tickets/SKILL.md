@@ -1,6 +1,7 @@
 ---
 name: to-tickets
-description: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).
+description: Convert an explicitly selected idea, plan, specification, or conversation into approved tracer-bullet tickets with direct blockers.
+disable-model-invocation: true
 user-invocable: true
 ---
 
@@ -36,6 +37,10 @@ Markdown parser for specs, workflow records, or ticket content. Use
 Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
 
 The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+
+## Select the input
+
+Only an explicit user `/to-tickets` invocation authorizes conversion. Capture, research, grilling, and advice do not invoke this skill. For a canonical idea reference, follow [Idea conversion](references/idea-conversion.md) instead of the ordinary Process below. Keep ordinary conversation and initiative behavior unchanged. Do not create a source idea for ordinary input.
 
 ## Process
 
@@ -111,8 +116,8 @@ Iterate until the user approves the breakdown.
 
 After the user approves the breakdown, use `/reading-and-writing-tickets` to publish any approved new initiative and create its child tickets. Pass the initiative ID as each child's parent, plus the approved title, end-to-end behaviour, acceptance criteria, ticket type, sequence, and direct blocking edges. Ask that skill to update the initiative's child links and validate both sides of membership through normal tracker discovery. That skill owns schema, paths, fields, labels, dependency validation, and publication. Creating children authorizes membership updates only; preserve the specification and discussion, and do not close the initiative.
 
-Request `tracker-ticket/v1` for new Local Markdown children and `tracker-initiative/v1` for a new parent. The ticket skill validates these contracts and produces `tracker-result/v1`. Use the agent-core `result-delivery` skill for the result. Show a human session the created records, dependency summary, validation and publication state. Preserve required parent handoffs; do not paste raw JSON unless the selected machine output requires it. Legacy parent or membership records require an approved migration before publication; ticket-decomposition approval is not migration approval.
+Request `tracker-ticket/v2` for new Local Markdown children and `tracker-initiative/v2` for a new parent. The ticket skill validates these contracts and produces `tracker-result/v2`. Use the agent-core `result-delivery` skill for the result. Show a human session the created records, dependency summary, validation and publication state. Preserve required parent handoffs; do not paste raw JSON unless the selected machine output requires it. Legacy parent or membership records require an approved migration before publication; ticket-decomposition approval is not migration approval.
 
-Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
+Report the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 
 Ticket bodies should describe user-facing behaviour and acceptance criteria. Avoid specific file paths or code snippets because they go stale. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.

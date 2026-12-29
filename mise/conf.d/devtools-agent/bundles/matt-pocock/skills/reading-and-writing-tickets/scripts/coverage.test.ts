@@ -1,5 +1,5 @@
 // Exercise conversion through public tracker owners, never source-text assertions.
-import { afterEach, expect, test } from "bun:test";
+import { afterEach, expect, spyOn, test } from "bun:test";
 import { execFileSync, spawnSync } from "node:child_process";
 import { promises as fs } from "node:fs";
 import os from "node:os";
@@ -10,6 +10,7 @@ import { explorationOperation, type Selection } from "./explorations.ts";
 import type { Grilling } from "./grilling.ts";
 import { coverageOperation } from "./coverage.ts";
 import { destinationOperation, markdown, readDestination } from "./destinations.ts";
+import { checkRecord, updateRecord } from "./record-migration.ts";
 
 const roots: string[] = [];
 const cli = fileURLToPath(new URL("./records.ts", import.meta.url));
@@ -30,6 +31,9 @@ async function fixture() {
   const idea = (result.ideas as Idea[])[0]!;
   return { ...options, root, ref: idea.ref, idea };
 }
+function approvedBreakdown(destinations: unknown[]) {
+  return { destinations, confirmation: { approved: true, question: "Approve these exact simulated slices and direct blockers?", answer: { text: "Yes, this complete breakdown.", source: "simulated-test-breakdown-approval" } } };
+}
 async function read(f: Fixture): Promise<Idea> {
   const result = await ideaOperation(f, "read", "notes");
   const ideas = result.ideas as Idea[];
@@ -37,7 +41,12 @@ async function read(f: Fixture): Promise<Idea> {
 }
 async function call(f: Fixture, operation: string, input: Record<string, unknown> = {}) {
   const idea = await read(f);
-  return coverageOperation(f, operation, { idea_ref: f.ref, invocation: "/to-spec", expected_sha256: idea.sha256, ...input });
+  const request: Record<string, unknown> = { idea_ref: f.ref, invocation: "/to-spec", expected_sha256: idea.sha256, ...input };
+  if (operation === "write" && request.invocation === "/to-tickets" && input.destination) {
+    Object.assign(request, { breakdown: approvedBreakdown([input.destination]) });
+    delete request.destination;
+  }
+  return coverageOperation(f, operation, request);
 }
 async function grill(f: Fixture, ids = ["keep", "reopen"], prefix = "grill") {
   const prepared = await explorationOperation(f, "prepare", { idea_ref: f.ref, concept_ids: ids });
@@ -73,6 +82,321 @@ async function propose(f: Fixture, ids = ["keep", "reopen"], kind: "initiative" 
 async function confirm(f: Fixture, proposed: Record<string, unknown>) {
   return call(f, "confirm", { proposal_id: (proposed.proposal as { id: string }).id, confirmation: { approved: true, question: "Do these exact saved records cover these concepts?", answer: { text: "Yes, all mappings in this proposal.", source: "simulated-test-coverage-confirmation" } } });
 }
+
+function plannedTicket(id: string, blocked_by: string[] = [], parent?: string) {
+  return { operation: "create", kind: "ticket", id, record: { schemaVersion: "tracker-ticket/v2", id, title: id, work_status: "unclaimed", blocked_by, ...(parent ? { parent } : {}) }, body: "\n## What to build\n\nKeep and reopen notes.\n\n## Acceptance criteria\n\nPersist and reopen by canonical reference.\n\n## Comments\n\nKeep this ticket discussion.\n" };
+}
+
+test("mixed ticket breakdown is wholly gated before existing updates or new writes", async () => {
+  const f = await fixture();
+  await destinationOperation(f, "create", plannedTicket("existing"));
+  const before = await readDestination(f, "ticket", "existing");
+  const breakdown = approvedBreakdown([{ operation: "update", kind: "ticket", id: "existing", expected_sha256: before.sha256, sections: { "What to build": "Retain every note." } }, plannedTicket("new")]);
+  expect(await call(f, "write", { invocation: "/to-tickets", breakdown })).toMatchObject({ ok: false, persisted: false, affected_concepts: ["keep", "reopen"] });
+  expect((await readDestination(f, "ticket", "existing")).source).toBe(before.source);
+  await expect(readDestination(f, "ticket", "new")).rejects.toThrow();
+}, 30_000);
+
+test("ticket breakdown requires its own approval; a coverage answer does not disclose slices", async () => {
+  const f = await fixture(); await grill(f);
+  const destinations = [plannedTicket("new")];
+  for (const confirmation of [{ approved: false }, { approved: true, question: "Approve?", answer: { text: "", source: "simulated" } }]) {
+    await expect(call(f, "write", { invocation: "/to-tickets", breakdown: { destinations, confirmation } })).rejects.toThrow();
+  }
+  await expect(call(f, "write", { invocation: "/to-tickets", confirmation: approvedBreakdown([]).confirmation })).rejects.toThrow();
+  await expect(readDestination(f, "ticket", "new")).rejects.toThrow();
+}, 30_000);
+
+for (const scenario of ["duplicate", "self", "cycle", "missing", "ambiguous", "outside-cycle"] as const) test(`complete ticket breakdown rejects ${scenario} before any destination write`, async () => {
+  const f = await fixture();
+  let destinations = [plannedTicket("a"), plannedTicket("b", ["a"])];
+  if (scenario === "duplicate") destinations.push(plannedTicket("a"));
+  if (scenario === "self") destinations[0] = plannedTicket("a", ["a"]);
+  if (scenario === "cycle") destinations[0] = plannedTicket("a", ["b"]);
+  if (scenario === "missing") destinations[0] = plannedTicket("a", ["missing"]);
+  if (scenario === "outside-cycle") {
+    await destinationOperation(f, "create", plannedTicket("outside"));
+    await destinationOperation(f, "create", plannedTicket("existing", ["outside"]));
+    const outside = await readDestination(f, "ticket", "outside");
+    destinations = [plannedTicket("a", ["existing"])];
+    const update = { operation: "update", kind: "ticket", id: "outside", expected_sha256: outside.sha256, planning: { blocked_by: ["a"] } };
+    await expect(destinationOperation(f, "batch", { destinations: [...destinations, update] })).rejects.toThrow("cycle");
+  } else {
+    if (scenario === "ambiguous") {
+      await destinationOperation(f, "create", plannedTicket("outside"));
+      const saved = await readDestination(f, "ticket", "outside");
+      markdown(["-I", "raw", "-F", "raw", "-o", path.join(path.dirname(saved.path), "alias.md"), 'import "github.com/harehare/okf.mq" | .'], saved.source);
+      destinations[0] = plannedTicket("a", ["outside"]);
+    }
+    await expect(destinationOperation(f, "batch", { destinations })).rejects.toThrow(/unique|duplicate|cycle|not found|ambiguous/);
+  }
+  await expect(readDestination(f, "ticket", "a")).rejects.toThrow();
+  expect(await read(f)).toMatchObject({ status: "open", counts: { covered: 0 } });
+}, 30_000);
+
+test("mixed new and existing tickets join an existing initiative without changing work state, specification or siblings", async () => {
+  const f = await fixture(); await grill(f);
+  const initiative = destination();
+  initiative.record = { ...initiative.record, custom: { retained: true } } as typeof initiative.record;
+  await destinationOperation(f, "create", initiative);
+  await destinationOperation(f, "create", plannedTicket("sibling", [], "notes"));
+  await destinationOperation(f, "create", plannedTicket("existing"));
+  await updateRecord(f, "ticket", "existing", { fields: { work_status: "claimed" } });
+  const before = await readDestination(f, "initiative", "notes");
+  const sibling = await readDestination(f, "ticket", "sibling");
+  const existing = await readDestination(f, "ticket", "existing");
+  const breakdown = approvedBreakdown([
+    { operation: "update", kind: "ticket", id: "existing", expected_sha256: existing.sha256, sections: { "What to build": "Retain every note until explicit deletion." }, planning: { parent: "notes", sequence: 9 } },
+    { ...plannedTicket("new", ["existing"], "notes"), record: { ...plannedTicket("new", ["existing"], "notes").record, sequence: 1 } },
+  ]);
+  const result = await call(f, "write", { invocation: "/to-tickets", breakdown });
+  expect(result).toMatchObject({ ok: true, persisted: true });
+  expect(result.tickets).toEqual(expect.arrayContaining([expect.objectContaining({ id: "existing", state: "claimed", blocked_by: [] }), expect.objectContaining({ id: "new", state: "unclaimed", blocked_by: ["existing"] })]));
+  expect((result.tickets as { id: string }[]).filter(ticket => ticket.id === "existing")).toHaveLength(1);
+  const after = await readDestination(f, "initiative", "notes");
+  expect(after.source).toContain("retained: true");
+  expect(after.source).toContain("Keep notes and reopen by canonical reference.");
+  expect(after.source).toContain("Search is not required.");
+  expect(after.source).toContain("Preserve this discussion.");
+  expect((await readDestination(f, "ticket", "sibling")).source).toBe(sibling.source);
+  expect(after.source).toContain("- [sibling](../../tickets/sibling.md)");
+  expect(after.source).toContain("- [existing](../../tickets/existing.md)");
+  expect(after.source).toContain("- [new](../../tickets/new.md)");
+  expect(before.source).not.toContain("- [new]");
+  expect((await readDestination(f, "ticket", "existing")).source).toContain("Keep this ticket discussion.");
+  expect(await checkRecord(f, "initiative", "notes")).toMatchObject({ initiatives: [{ children: expect.arrayContaining([expect.objectContaining({ id: "sibling" }), expect.objectContaining({ id: "existing" }), expect.objectContaining({ id: "new" })]) }] });
+  expect(await read(f)).toMatchObject({ status: "open", counts: { covered: 0 } });
+}, 30_000);
+
+test("inconsistent or missing optional membership rejects the whole mixed plan", async () => {
+  const f = await fixture();
+  await destinationOperation(f, "create", destination());
+  const parent = await readDestination(f, "initiative", "notes");
+  markdown(["-I", "raw", "-F", "raw", "-o", parent.path, 'import "github.com/harehare/okf.mq" | .'], parent.source.replace("## Tickets\n", "## Tickets\n\n- [Missing](../../tickets/missing.md)\n"));
+  const corrupted = await fs.readFile(parent.path, "utf8");
+  for (const id of ["notes", "absent"]) {
+    await expect(destinationOperation(f, "batch", { destinations: [plannedTicket("new", [], id), plannedTicket("independent")] })).rejects.toThrow();
+    await expect(readDestination(f, "ticket", "independent")).rejects.toThrow();
+  }
+  expect(await fs.readFile(parent.path, "utf8")).toBe(corrupted);
+}, 30_000);
+
+test("partial membership write failure reports exactly persisted tickets and cannot complete coverage", async () => {
+  const f = await fixture(); await grill(f);
+  await destinationOperation(f, "create", destination());
+  const parent = await readDestination(f, "initiative", "notes");
+  const rename = fs.rename.bind(fs);
+  const failure = spyOn(fs, "rename").mockImplementation(async (from, to) => {
+    if (to === parent.path) throw new Error("simulated membership persistence failure");
+    await rename(from, to);
+  });
+  let result: Record<string, unknown>;
+  try {
+    result = await call(f, "write", { invocation: "/to-tickets", breakdown: approvedBreakdown([plannedTicket("new", [], "notes")]) });
+  } finally { failure.mockRestore(); }
+  expect(result!).toMatchObject({ ok: false, persisted: true, persisted_records: [{ id: "new" }], validation: { status: "failed" } });
+  expect(result!.references).toEqual([(result!.persisted_records as { ref: string }[])[0]!.ref]);
+  expect(await fs.readFile(parent.path, "utf8")).toBe(parent.source);
+  expect(await read(f)).toMatchObject({ status: "open", counts: { covered: 0 } });
+  await expect(call(f, "propose", { mappings: [{ concept_id: "keep", explanation: "Cannot cover invalid membership.", destinations: [{ kind: "ticket", id: "new", ref: (result!.references as string[])[0] }] }] })).rejects.toThrow();
+}, 30_000);
+
+for (const split of [false, true]) test(`ticket coverage requires published membership on both sides${split ? " across stores" : ""}`, async () => {
+  const f = await fixture(); await grill(f);
+  if (split) {
+    const routes = path.join(f.repository, ".context-routes.toml");
+    await fs.writeFile(routes, (await fs.readFile(routes, "utf8")).replace('[records.tickets]\nadapter = "markdown"\nstore = "shared"', '[records.tickets]\nadapter = "markdown"\nstore = "repository"'));
+  }
+  await destinationOperation(f, "create", destination());
+  await destinationOperation(f, "create", plannedTicket("member", [], "notes"));
+  const parent = await readDestination(f, "initiative", "notes");
+  const child = await readDestination(f, "ticket", "member");
+  const git = (root: string, ...args: string[]) => execFileSync("git", ["-C", root, ...args], { stdio: "pipe" });
+  for (const root of new Set([parent.root, child.root])) {
+    git(root, "init", "-q"); git(root, "config", "user.email", "fixture@example.invalid"); git(root, "config", "user.name", "Fixture");
+  }
+  git(child.root, "add", path.relative(child.root, child.path)); git(child.root, "commit", "-qm", "publish ticket only");
+  const mappings = ["keep", "reopen"].map(concept_id => ({ concept_id, explanation: "The member ticket covers this concept.", destinations: [{ kind: "ticket", id: "member", ref: child.ref }] }));
+  expect((await readDestination(f, "ticket", "member")).publication).toMatchObject({ status: "required", membership: [{ status: "required" }] });
+  expect(await call(f, "propose", { invocation: "/to-tickets", mappings })).toMatchObject({ ok: false, persisted: false, publication: { status: "required" } });
+  expect(await read(f)).toMatchObject({ status: "open", counts: { covered: 0 } });
+  git(parent.root, "add", path.relative(parent.root, parent.path)); git(parent.root, "commit", "-qm", "publish initiative membership");
+  const proposed = await call(f, "propose", { invocation: "/to-tickets", mappings });
+  expect(proposed).toMatchObject({ ok: true });
+  await confirm(f, proposed);
+  git(parent.root, "add", "."); git(parent.root, "commit", "-qm", "publish confirmed idea");
+  expect(await read(f)).toMatchObject({ status: "done", counts: { covered: 2 } });
+  const current = await readDestination(f, "initiative", "notes");
+  await destinationOperation(f, "update", { kind: "initiative", id: "notes", expected_sha256: current.sha256, sections: { Solution: "Retain and reopen notes with the same child membership." } });
+  expect(await read(f)).toMatchObject({ status: "open", counts: { covered: 0 } });
+  git(parent.root, "add", path.relative(parent.root, parent.path)); git(parent.root, "commit", "-qm", "publish updated parent");
+  expect(await read(f)).toMatchObject({ status: "done", counts: { covered: 2 } });
+}, 30_000);
+
+test("published cross-store membership rejects unresolvable repository links", async () => {
+  for (const split of [false, true]) {
+    const f = await fixture(); await grill(f);
+    if (split) {
+      const routes = path.join(f.repository, ".context-routes.toml");
+      await fs.writeFile(routes, (await fs.readFile(routes, "utf8")).replace('[records.tickets]\nadapter = "markdown"\nstore = "shared"', '[records.tickets]\nadapter = "markdown"\nstore = "repository"'));
+    }
+    await destinationOperation(f, "create", destination());
+    await destinationOperation(f, "create", plannedTicket("member", [], "notes"));
+    const parent = await readDestination(f, "initiative", "notes");
+    const child = await readDestination(f, "ticket", "member");
+    const git = (root: string, ...args: string[]) => execFileSync("git", ["-C", root, ...args], { encoding: "utf8", env: { ...process.env, GIT_TERMINAL_PROMPT: "0", GIT_ASKPASS: "/usr/bin/false", SSH_ASKPASS: "/usr/bin/false", GCM_INTERACTIVE: "never" }, stdio: "pipe" });
+    const stores = [...new Set([parent.root, child.root])];
+    for (const root of stores) {
+      git(root, "init", "-q");
+      git(root, "config", "user.email", "fixture@example.invalid");
+      git(root, "config", "user.name", "Fixture");
+      git(root, "add", ".");
+      git(root, "commit", "-qm", "local membership");
+    }
+    const mappings = ["keep", "reopen"].map(concept_id => ({ concept_id, explanation: "The saved member covers this concept.", destinations: [{ kind: "ticket", id: "member", ref: child.ref }] }));
+    await confirm(f, await call(f, "propose", { invocation: "/to-tickets", mappings }));
+    const pending = await call(f, "propose", { invocation: "/to-tickets", mappings });
+    git(parent.root, "add", "."); git(parent.root, "commit", "-qm", "local confirmed coverage");
+    expect(await read(f)).toMatchObject({ status: "done", counts: { covered: 2 } });
+    expect((await readDestination(f, "ticket", "member")).publication.status).toBe("local-only");
+    for (const [index, root] of stores.entries()) {
+      const remote = path.join(f.root, `publication-${index}.git`);
+      execFileSync("git", ["init", "--bare", "-q", remote]);
+      git(root, "remote", "add", "publish", remote);
+      git(root, "push", "-qu", "publish", "HEAD:main");
+    }
+    if (!split) {
+      expect((await readDestination(f, "ticket", "member")).publication.status).toBe("published");
+      expect(await checkRecord(f, "initiative", "notes")).toMatchObject({ ok: true, initiatives: [{ children: [{ id: "member" }] }] });
+      expect(await read(f)).toMatchObject({ status: "done", counts: { covered: 2 } });
+      expect(await destinationOperation(f, "create", plannedTicket("later", [], "notes"))).toMatchObject({ ok: true, persisted: true });
+      continue;
+    }
+    for (const [kind, id] of [["ticket", "member"], ["initiative", "notes"]] as const) {
+      await expect(readDestination(f, kind, id)).rejects.toThrow(/publication destination/);
+      await expect(checkRecord(f, kind, id)).rejects.toThrow(/publication destination/);
+    }
+    expect(await read(f)).toMatchObject({ status: "open", counts: { covered: 0 } });
+    await expect(call(f, "propose", { invocation: "/to-tickets", mappings })).rejects.toThrow(/publication destination/);
+    await expect(confirm(f, pending)).rejects.toThrow(/publication destination/);
+    await expect(destinationOperation(f, "create", plannedTicket("later", [], "notes"))).rejects.toThrow(/publication destination/);
+    await expect(fs.access(path.join(path.dirname(child.path), "later.md"))).rejects.toThrow();
+    expect(await fs.readFile(parent.path, "utf8")).toBe(parent.source);
+    const request = path.join(f.root, "read-member.json");
+    await fs.writeFile(request, JSON.stringify({ kind: "ticket", id: "member" }));
+    const result = spawnSync(cli, ["destination", "read", "--repository", f.repository, "--shared-context-base", f.sharedContextBase, "--request", request], { encoding: "utf8" });
+    expect(result.status).toBe(1);
+    expect(JSON.parse(result.stdout)).toMatchObject({ operation: "destination read", ok: false, validation: { status: "failed" }, error: expect.stringContaining("publication destination") });
+  }
+}, 30_000);
+
+for (const scenario of ["unlink", "close", "both", "partial", "idea-unlink", "primary", "acquire"] as const) test(
+  `lock cleanup failure preserves exact persisted ticket results${scenario === "unlink" ? "" : `: ${scenario}`}`,
+  async () => {
+    const f = await fixture(); await grill(f);
+    const idea = await read(f);
+    const multiple = ["close", "both", "partial", "acquire"].includes(scenario);
+    const destinations = [plannedTicket("first"), ...(multiple ? [plannedTicket("second", ["first"])] : [])];
+    const request = path.join(f.root, "cleanup-request.json");
+    await fs.writeFile(request, JSON.stringify({ idea_ref: f.ref, invocation: "/to-tickets", expected_sha256: scenario === "primary" ? "stale" : idea.sha256, breakdown: approvedBreakdown(destinations) }));
+    const preload = path.join(f.root, "cleanup-preload.ts");
+    const audit = path.join(f.root, "cleanup-audit.json");
+    // Only the child process patches fs. Other tests keep their original module cache.
+    await fs.writeFile(preload, `
+      import { promises as fs, writeFileSync } from "node:fs";
+      const scenario = ${JSON.stringify(scenario)};
+      const ideaLock = ${JSON.stringify(`${idea.path}.lock`)};
+      const acquired = [], attempts = [];
+      const open = fs.open.bind(fs), unlink = fs.unlink.bind(fs), link = fs.link.bind(fs);
+      fs.open = async (file, ...args) => {
+        if (scenario === "acquire" && String(file).endsWith("/second.md.lock")) throw new Error("simulated lock acquisition failure");
+        const handle = await open(file, ...args);
+        if (String(file).endsWith(".lock")) {
+          acquired.push(String(file));
+          const close = handle.close.bind(handle);
+          handle.close = async () => {
+            attempts.push({ file: String(file), operation: "close" });
+            await close();
+            if (["close", "both"].includes(scenario) && String(file).endsWith("/second.md.lock")) throw new Error("simulated close failure");
+          };
+        }
+        return handle;
+      };
+      fs.unlink = async file => {
+        if (String(file).endsWith(".lock")) {
+          attempts.push({ file: String(file), operation: "unlink" });
+          const target = ["idea-unlink", "primary"].includes(scenario) ? file === ideaLock
+            : String(file).endsWith(scenario === "partial" || scenario === "both" ? "/second.md.lock" : "/first.md.lock");
+          if (scenario !== "close" && target) throw new Error("simulated unlink failure");
+        }
+        return unlink(file);
+      };
+      fs.link = async (from, to) => {
+        if (scenario === "partial" && String(to).endsWith("/second.md")) throw new Error("simulated second persistence failure");
+        return link(from, to);
+      };
+      process.on("exit", () => writeFileSync(${JSON.stringify(audit)}, JSON.stringify({ acquired, attempts })));
+    `);
+    const result = spawnSync(process.execPath, ["--preload", preload, cli, "coverage", "write", "--repository", f.repository, "--shared-context-base", f.sharedContextBase, "--request", request], { encoding: "utf8" });
+    expect(result.status).toBe(1);
+    const output = JSON.parse(result.stdout);
+    expect(output).toMatchObject({ schemaVersion: "tracker-result/v2", operation: "coverage write", ok: false, validation: { status: "failed" } });
+    expect(result.stderr).not.toContain("Recovery JSON");
+    const saved = ["primary", "acquire"].includes(scenario) ? [] : multiple && scenario !== "partial" ? ["first", "second"] : ["first"];
+    expect(output.persisted).toBe(saved.length > 0);
+    if (saved.length) {
+      const persisted = await Promise.all(saved.map(async id => {
+        const ticket = await readDestination(f, "ticket", id);
+        return { kind: "ticket", id, ref: ticket.ref, sha256: ticket.sha256 };
+      }));
+      expect(output.persisted_records).toEqual(persisted);
+      expect(Object.keys(output.changes.fields)).toEqual(persisted.map(item => item.ref));
+      for (const item of persisted) expect(output.changes.fields[item.ref]).toEqual({ operation: "create", before_sha256: null, after_sha256: item.sha256 });
+      expect(output.changes.dependency_edges_added).toEqual(saved.includes("second") ? [{ from: "second", to: "first" }] : []);
+      expect(output.changes.dependency_edges_removed).toEqual([]);
+      if (scenario === "partial") expect(output.references).toEqual(persisted.map(item => item.ref));
+    } else {
+      expect(output.changes).toBeNull();
+      await expect(readDestination(f, "ticket", "first")).rejects.toThrow();
+    }
+    if (scenario === "partial") {
+      expect(output.error).toContain("simulated second persistence failure");
+      await expect(readDestination(f, "ticket", "second")).rejects.toThrow();
+    }
+    if (scenario === "primary") expect(output.error).toContain("Idea changed");
+    if (scenario === "acquire") expect(output.error).toContain("simulated lock acquisition failure");
+    const operations = output.cleanup_errors.map((item: { operation: string }) => item.operation);
+    expect(operations).toEqual(scenario === "both" ? ["close", "unlink"] : [scenario === "close" ? "close" : "unlink"]);
+    for (const operation of operations) expect(output.error).toContain(`simulated ${operation} failure`);
+    const released = JSON.parse(await fs.readFile(audit, "utf8"));
+    expect(released.attempts).toEqual(released.acquired.reverse().flatMap((file: string) => [{ file, operation: "close" }, { file, operation: "unlink" }]));
+    expect(await read(f)).toMatchObject({ status: "open", counts: { covered: 0 } });
+  }, 30_000,
+);
+
+test("adding a missing specification section preserves frontmatter, existing intent and discussion", async () => {
+  const f = await fixture();
+  const ticket = plannedTicket("existing");
+  ticket.body = "\n## What to build\nKeep the existing fixture intent.\n\n## Comments\nKeep the existing discussion.\n";
+  await destinationOperation(f, "create", ticket);
+  const before = await readDestination(f, "ticket", "existing");
+  const result = await destinationOperation(f, "update", { kind: "ticket", id: "existing", expected_sha256: before.sha256, sections: { "Acceptance criteria": "Reopen the retained canonical record." } });
+  expect(result).toMatchObject({ ok: true, tickets: [{ id: "existing", state: "unclaimed" }] });
+  const saved = await readDestination(f, "ticket", "existing");
+  expect(saved.source).toContain(before.source);
+  expect(saved.source).toContain("## Acceptance criteria\n\nReopen the retained canonical record.");
+}, 30_000);
+
+test("public ticket batch CLI preserves operation identity, parentless status and fresh discovery", async () => {
+  const f = await fixture();
+  const request = path.join(f.root, "batch.json");
+  await fs.writeFile(request, JSON.stringify({ destinations: [plannedTicket("first"), plannedTicket("second", ["first"])] }));
+  const result = spawnSync(cli, ["destination", "batch", "--repository", f.repository, "--shared-context-base", f.sharedContextBase, "--request", request], { encoding: "utf8" });
+  expect(result.status).toBe(0);
+  expect(JSON.parse(result.stdout)).toMatchObject({ operation: "destination batch", ok: true, tickets: [{ id: "first", state: "unclaimed" }, { id: "second", state: "unclaimed", blocked_by: ["first"] }], initiatives: [] });
+  expect((await readDestination(f, "ticket", "first")).source).not.toContain("parent:");
+  expect((await checkRecord(f, "ticket", "second")).graph).toContain("first");
+}, 30_000);
 
 for (const kind of ["initiative", "ticket"] as const) test(`all-concept gate blocks ${kind} writes and partial selections without destination mutation`, async () => {
   const f = await fixture();
