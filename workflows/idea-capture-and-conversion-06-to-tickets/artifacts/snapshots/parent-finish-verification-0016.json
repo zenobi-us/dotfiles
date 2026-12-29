@@ -1,0 +1,79 @@
+{
+  "observed_at": "2026-12-29T20:16:51.340Z",
+  "reviewed_source_commit": "f587fba992dd3013742f99e18f3016038884a036",
+  "reviewed_source_tree": "7006819d4f7b6ae30cff83939a4894b976e6a383",
+  "integration_method": "squash",
+  "merged_commit": "04ec99b47c6cd0efd704e036e287f7132d38b2bc",
+  "merged_tree": "094f8f4c2f3d20cf76108c6fa4c4f11497219372",
+  "merged_parents": [
+    "2ff0305bd9c4c480f5144d92fad7dd5c774189da"
+  ],
+  "expected_tree_verified": true,
+  "remote": "origin",
+  "remote_ref": "refs/heads/master",
+  "remote_observed_commit": "31cac17572928af7807470dd163226b7da59dba8",
+  "integration_ancestry_verified": true,
+  "tracker_commit": "2f9a938c9c20861bf0c828b4477374c6a07158bb",
+  "tracker_ancestry_verified": true,
+  "published_ticket_bytes_equal_validated_local": true,
+  "completed_record_check": {
+    "backend": "local-markdown",
+    "changes": null,
+    "coverage": "Resolved tracker collections; normal Markdown graph and explorer discovery",
+    "graph": "```worktree-task-dep\n# worktree-task-dep/v1\n# roots: idea-capture-and-conversion-01-capture, idea-capture-and-conversion-03-research, idea-capture-and-conversion-04-grilling, idea-capture-and-conversion-05-to-spec, idea-capture-and-conversion-06-to-tickets, idea-capture-and-conversion-07-corrections\n# initiative: idea-capture-and-conversion\nidea-capture-and-conversion-01-capture | enhancement | Capture and reopen an idea | COMPLETED\nidea-capture-and-conversion-03-research | enhancement | Research ideas and attach concept evidence | COMPLETED | blocked-by: idea-capture-and-conversion-01-capture\n  idea-capture-and-conversion-01-capture | enhancement | Capture and reopen an idea | COMPLETED\nidea-capture-and-conversion-04-grilling | enhancement | Grill concepts and resolve clarifications | COMPLETED | blocked-by: idea-capture-and-conversion-03-research\n  idea-capture-and-conversion-03-research | enhancement | Research ideas and attach concept evidence | COMPLETED | blocked-by: idea-capture-and-conversion-01-capture\nidea-capture-and-conversion-05-to-spec | enhancement | Convert an idea into an initiative | COMPLETED | blocked-by: idea-capture-and-conversion-04-grilling\n  idea-capture-and-conversion-04-grilling | enhancement | Grill concepts and resolve clarifications | COMPLETED | blocked-by: idea-capture-and-conversion-03-research\nidea-capture-and-conversion-06-to-tickets | enhancement | Convert an idea directly into tickets | COMPLETED | blocked-by: idea-capture-and-conversion-05-to-spec\n  idea-capture-and-conversion-05-to-spec | enhancement | Convert an idea into an initiative | COMPLETED | blocked-by: idea-capture-and-conversion-04-grilling\nidea-capture-and-conversion-07-corrections | enhancement | Correct converted ideas without losing valid coverage | NOT STARTED | blocked-by: idea-capture-and-conversion-05-to-spec\n  idea-capture-and-conversion-05-to-spec | enhancement | Convert an idea into an initiative | COMPLETED | blocked-by: idea-capture-and-conversion-04-grilling\n```",
+    "graphScope": "initiative dependency graph",
+    "id": "idea-capture-and-conversion-06-to-tickets",
+    "initiatives": [],
+    "kind": "ticket",
+    "legacy": false,
+    "normalTrackerDiscovery": {
+      "initiatives": 15,
+      "tickets": 122
+    },
+    "ok": true,
+    "operation": "check",
+    "publication": null,
+    "recordSchema": "tracker-ticket/v2",
+    "ref": "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "rendered": "```worktree-task-dep\n# worktree-task-dep/v1\n# roots: idea-capture-and-conversion-01-capture, idea-capture-and-conversion-03-research, idea-capture-and-conversion-04-grilling, idea-capture-and-conversion-05-to-spec, idea-capture-and-conversion-06-to-tickets, idea-capture-and-conversion-07-corrections\n# initiative: idea-capture-and-conversion\nidea-capture-and-conversion-01-capture | enhancement | Capture and reopen an idea | COMPLETED\nidea-capture-and-conversion-03-research | enhancement | Research ideas and attach concept evidence | COMPLETED | blocked-by: idea-capture-and-conversion-01-capture\n  idea-capture-and-conversion-01-capture | enhancement | Capture and reopen an idea | COMPLETED\nidea-capture-and-conversion-04-grilling | enhancement | Grill concepts and resolve clarifications | COMPLETED | blocked-by: idea-capture-and-conversion-03-research\n  idea-capture-and-conversion-03-research | enhancement | Research ideas and attach concept evidence | COMPLETED | blocked-by: idea-capture-and-conversion-01-capture\nidea-capture-and-conversion-05-to-spec | enhancement | Convert an idea into an initiative | COMPLETED | blocked-by: idea-capture-and-conversion-04-grilling\n  idea-capture-and-conversion-04-grilling | enhancement | Grill concepts and resolve clarifications | COMPLETED | blocked-by: idea-capture-and-conversion-03-research\nidea-capture-and-conversion-06-to-tickets | enhancement | Convert an idea directly into tickets | COMPLETED | blocked-by: idea-capture-and-conversion-05-to-spec\n  idea-capture-and-conversion-05-to-spec | enhancement | Convert an idea into an initiative | COMPLETED | blocked-by: idea-capture-and-conversion-04-grilling\nidea-capture-and-conversion-07-corrections | enhancement | Correct converted ideas without losing valid coverage | NOT STARTED | blocked-by: idea-capture-and-conversion-05-to-spec\n  idea-capture-and-conversion-05-to-spec | enhancement | Convert an idea into an initiative | COMPLETED | blocked-by: idea-capture-and-conversion-04-grilling\n```",
+    "schemaVersion": "tracker-result/v2",
+    "tickets": [
+      {
+        "blocked_by": [
+          "idea-capture-and-conversion-05-to-spec"
+        ],
+        "id": "idea-capture-and-conversion-06-to-tickets",
+        "ref": "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+        "state": "completed",
+        "title": "Convert an idea directly into tickets"
+      }
+    ],
+    "validation": {
+      "details": [
+        "Validated the selected record through the normal graph and tracker explorer readers."
+      ],
+      "status": "passed"
+    }
+  },
+  "source_and_candidate_paths_absent": true,
+  "source_and_candidate_branches_absent": true,
+  "source_path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+  "candidate_path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-dc4c52fe-a845-4404-8d7c-2859300b23c4",
+  "candidate_branch": "integration/dc4c52fe-a845-4404-8d7c-2859300b23c4",
+  "worker_shutdown": "confirmed",
+  "current_main_head": "31cac17572928af7807470dd163226b7da59dba8",
+  "current_main_tree": "d98299fad9cafafe7f70476e0f8f6eb01ddb8bab",
+  "public_read_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/snapshots/parent-finish-public-read-0016.json",
+  "public_state": {
+    "status": "done",
+    "counts": {
+      "covered": 2,
+      "total": 2
+    }
+  },
+  "baseline_limitations": [
+    "Actual-module typing exited 2 with exactly the three unchanged preintegration.ts diagnostics; no new diagnostic.",
+    "Retained broader manifest typing and inherited legacy canonical-identity failures remain nonpassing, not successful validation.",
+    "Nine selected records callers passed with 33 filtered cases. This does not claim the full legacy file passed."
+  ]
+}

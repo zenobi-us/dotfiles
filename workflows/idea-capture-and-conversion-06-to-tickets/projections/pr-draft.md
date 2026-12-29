@@ -151,3 +151,8 @@ Product and canonical ticket completion are published to `origin/master`; ticket
 STD-002 remains Low and nonblocking. The three actual-module typing diagnostics, broader typing failure, and full legacy records failure remain nonpassing baselines; they were not relabeled green or rerun. Candidate logs retain every output field returned by the integration CLI, which omits successful child stderr. No test-case total is inferred from those logs.
 
 The dispatcher still owns independent verification, finish-worker shutdown, parent completion and acknowledgement. Earlier sections retain their historical state.
+
+## Verified finish — 2026-12-29T20:18:27.581Z
+
+Direct squash `04ec99b47c6cd0efd704e036e287f7132d38b2bc`, tree `094f8f4c2f3d20cf76108c6fa4c4f11497219372`; all14 candidate checks and normal hook passed. Product and completed tracker commit `2f9a938c9c20861bf0c828b4477374c6a07158bb` are published and ancestry verified; published ticket bytes equal validated local record. Owned source/candidate paths and branches absent; finish worker fully stopped and acknowledged. Parent current-main no-host public read returns done2/2. Terminal parent `finish-complete-0016`, fresh inspector complete/historyValid/finishVerified. Optional `STD-002` and all nonpassing baselines remain explicit. Ticket07 and final combined acceptance remain.
+

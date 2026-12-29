@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "dispatch_reconciled_0073",
+  "parent_event": "dispatch_observed_0072",
+  "kind": "dispatch_reconciled",
+  "created_at": "2026-12-29T20:18:27.579Z",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+  "phase": "finish",
+  "attempt": 1,
+  "dispatch_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0071.yaml",
+  "worker_run_id": "c31df6fb-f364-450b-8ebd-bf98273fb960",
+  "domain_status": "FINISHED",
+  "result_ref": "workflows/idea-capture-and-conversion-06-to-tickets/events/finish-result-c31df6fb-f364-450b-8ebd-bf98273fb960.yaml",
+  "complete_receipt_ref": "workflows/idea-capture-and-conversion-06-to-tickets/events/finish-complete-0016.yaml",
+  "source_commit": "f587fba992dd3013742f99e18f3016038884a036",
+  "source_tree": "7006819d4f7b6ae30cff83939a4894b976e6a383",
+  "merged_commit": "04ec99b47c6cd0efd704e036e287f7132d38b2bc",
+  "merged_tree": "094f8f4c2f3d20cf76108c6fa4c4f11497219372",
+  "tracker_commit": "2f9a938c9c20861bf0c828b4477374c6a07158bb",
+  "remote": "origin",
+  "remote_ref": "refs/heads/master",
+  "checks_passed": 15,
+  "worker_shutdown": "confirmed",
+  "acknowledged": true,
+  "dispatches_consumed": 21,
+  "remaining_dispatches": 9,
+  "fixes_consumed": {
+    "idea-capture-and-conversion-06-to-tickets": 2
+  },
+  "configured_token_budget": 2000000,
+  "outstanding_dispatches": [],
+  "proof_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/snapshots/parent-finish-verification-0016.json",
+  "baseline_limitations": [
+    "Actual-module typing exited 2 with exactly the three unchanged preintegration.ts diagnostics; no new diagnostic.",
+    "Retained broader manifest typing and inherited legacy canonical-identity failures remain nonpassing, not successful validation.",
+    "Nine selected records callers passed with 33 filtered cases. This does not claim the full legacy file passed."
+  ],
+  "nonblocking_finding_ids": [
+    "STD-002"
+  ],
+  "next_action": "Continue frozen corrections ticket07 after fresh canonical inspection/coordination, then final combined acceptance. No completed-goal claim yet."
+}
