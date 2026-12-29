@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "dispatch_observed_0057",
+  "parent_event": "dispatch_reserved_0056",
+  "kind": "dispatch_observed",
+  "created_at": "2026-12-29T07:58:07.974Z",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+  "phase": "review",
+  "attempt": 2,
+  "dispatch_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0056.yaml",
+  "phase_start_ref": "workflows/idea-capture-and-conversion-06-to-tickets/events/review-0007.yaml",
+  "worker_run_id": "20843fef-d03e-40fd-b439-1151bbc7eebb",
+  "worker_operation_id": "baf34916-1917-4de4-bca0-d9a7a88e0390",
+  "worker_pane_id": "20319490277378",
+  "delivery_context": "/var/home/zenobius/.local/state/result-delivery/runs/20843fef-d03e-40fd-b439-1151bbc7eebb/context.json",
+  "dispatches_consumed": 17,
+  "remaining_dispatches": 13,
+  "configured_token_budget": 2000000,
+  "outstanding_dispatches": [
+    "20843fef-d03e-40fd-b439-1151bbc7eebb"
+  ],
+  "prior_failed_before_allocation_dispatches": [
+    "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0054.yaml"
+  ]
+}
