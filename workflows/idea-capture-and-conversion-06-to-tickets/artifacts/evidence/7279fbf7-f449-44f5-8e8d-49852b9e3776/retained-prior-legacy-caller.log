@@ -1,0 +1,20 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts:
+180 |     const recovery: string[] = [];
+181 |     for (const entry of applied.reverse()) {
+182 |       try { await restoreChange(entry); } catch (rollbackError) { recovery.push(`${entry.oldRef}: ${message(rollbackError)}`); }
+183 |     }
+184 |     if (stateStarted) await appendState(directory, plan, recovery.length ? "recovery-required" : "rolled-back", message(error), recovery);
+185 |     throw new Error(`${message(error)}; ${recovery.length ? "manual recovery required; inspect migration events" : "partial writes rolled back"}`);
+                    ^
+error: Record identity does not match its canonical path.; partial writes rolled back
+      at applyMigration (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:185:15)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts:281:9)
+(fail) legacy ticket stamping preserves fields and initiative spec consolidation is separate [1818.83ms]
+
+ 0 pass
+ 41 filtered out
+ 1 fail
+ 4 expect() calls
+Ran 1 test across 1 file. [2.01s]

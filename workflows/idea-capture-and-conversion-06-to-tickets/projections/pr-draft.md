@@ -1,16 +1,17 @@
 ---
+receipt_id: start-result-7279fbf7-f449-44f5-8e8d-49852b9e3776
 schemaVersion: worktree-pr-draft/v1
-workflow_id: idea-capture-and-conversion-06-to-tickets
-receipt_id: start-result-9cc9a64b-e23a-4f83-93aa-7971c19fe3fb
 source_commit: 01fa62976d7344a981a2e8e0af8282cc1c83191a
 source_tree: 029e0677ffc36908471106aa682a7ea4886bd871
+workflow_id: idea-capture-and-conversion-06-to-tickets
 ---
+
 
 # Convert a canonical idea directly into tickets
 
 ## Ticket and problem
 
-[Canonical ticket](../../../tracker/tickets/idea-capture-and-conversion-06-to-tickets.md). Ideas need approved executable-ticket conversion without a forced initiative or implementation workflow.
+[Canonical ticket](../../../tracker/tickets/idea-capture-and-conversion-06-to-tickets.md). Ideas need approved executable-ticket conversion without a forced initiative or implementation workflow. The complete initiative specification remains in scope.
 
 ## Implementation
 
@@ -35,26 +36,52 @@ source_tree: 029e0677ffc36908471106aa682a7ea4886bd871
 - `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`
 - `mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json`
 
-## Validation
+## Recovered validation
 
-39 conversion/graph tests and five affected record callers pass. The actual CLI bundle, release metadata and owner contract checks pass. Genuine separate breakdown and coverage approvals produced done 2/2 through later public reads for parentless and existing-initiative mixed plans. All destination work states remain unclaimed. Acceptance is local-only, not remotely pushed. Actual-module typing retains three unchanged preintegration diagnostics. Full records legacy identity baseline was not rerun. See [immutable evidence](../artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/implementation-evidence.md).
+Recovery preserved exact source commit and tree. No source edits, refactors, dependency reinstalls, fixture rewrites, interviews or consent replays occurred. All 12 changed-file hashes match committed objects; all 131 retained artifact hashes match. The live fixture and sealed archive retain the original records and genuine answers.
+
+Retained final exact-source checks: 39 conversion/normal-graph tests, five affected records callers, CLI bundle and matching release metadata pass. These checks were not rerun. Five callers passed with 37 unrelated cases filtered; this is not a full records-suite pass.
+
+Fresh no-host public read, coverage status, normal initiative discovery and done-list all exit zero. They return done with 2/2 concepts, canonical ticket links, consistent membership and the approved direct blocker. Destination work states remain unclaimed. Acceptance remains committed local-only with no upstream push.
+
+## Nonpassing baseline limits
+
+Actual-module typing remains a NONPASSING BASELINE: exit 2, TS2345 at preintegration.ts87:106 and TS2339 at175:68 and175:98. That entire file is byte-equal to pinned pre-feature source. Earlier broad manifest typing also remains nonpassing with unchanged domain-modeling and prior grilling-test diagnostics. The inherited legacy records canonical-identity case remains nonpassing, exit 1, in retained prior05 evidence. None was rerun, suppressed or repaired.
+
+[Detailed verification](../artifacts/evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/recovery-verification-final.json); [Machine-visible nonpassing checks](../artifacts/evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/nonpassing-checks-final.json).
 
 ## Review history and findings
 
-Initial implementation-local review identified Markdown ownership and containing-initiative publication defects. Both were fixed and their regression cases pass. Final local Standards and Spec reviewers inspected 01fa62976d7344a981a2e8e0af8282cc1c83191a; both pass. Standards retains one optional low-severity parent-navigation duplication smell. No independent worktree review verdict exists. See [final local review](../artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/local-review-final.md).
+Initial implementation-local review found Markdown ownership and containing-initiative publication defects. The original worker fixed them and retained passing regressions before committing this source. Final local Standards and Spec reviews pass at this exact commit. One optional low-severity parent-navigation duplication smell remains. No independent phase review verdict exists; the parent retains that phase.
 
-## Open questions and merge state
+[Original final local review](../artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/local-review-final.md).
 
-No unresolved product questions. Source remains committed, clean, unintegrated and unpushed. Parent owns independent review and any later integration. No generated tickets were claimed, implemented, reviewed or finished.
+## Preserved failed result and recovery
 
-## Receipts and evidence
+Original result `start-result-9cc9a64b-e23a-4f83-93aa-7971c19fe3fb` reported completed but incorrectly placed a known exit-2 baseline in successful validation. Strict parent validation rejected success. Parent `start-complete-0003` is blocked; the original result remains immutable and unacknowledged. Its worker shutdown is retained. This recovery does not rewrite, redeliver or acknowledge it.
 
-- Authorized parent: start-0002.
-- Implementation result: ../events/start-result-9cc9a64b-e23a-4f83-93aa-7971c19fe3fb.yaml.
-- Genuine consent, requests, public readback, commands, logs, model releases, shutdowns and sealed fixture: ../artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/inventory.json.
-- Original preparation and failed dispatch43 remain immutable historical provenance; no new preparation is claimed.
+New authorized `start-0004` performs source-preserving verification only. Passing checks and nonpassing baselines are classified separately without narrowing any ticket requirement. No product question remains.
 
-## Parent validation — 2026-12-29T07:30:05.748Z
+## Merge and publication state
 
-Result `start-result-9cc9a64b-e23a-4f83-93aa-7971c19fe3fb` is unusable as success because its checks include exit2 actual-module typing. All3 diagnostics are the retained unchanged worktree/preintegration.ts baseline; failing source is unchanged against the pinned base. The44 passing feature/caller tests, build, actual approvals, archived fixture and fresh no-host public read remain retained. Parent `start-complete-0003` is **blocked**, original result unacknowledged, worker shutdown confirmed. Source `01fa62976d7344a981a2e8e0af8282cc1c83191a` remains clean and preserved. No merge/publication acceptance is claimed; fresh source-preserving verification is required.
+Source remains committed, clean, unintegrated and unpushed. No generated ticket was claimed, implemented, reviewed or finished. No test service or child phase was started. Parent owns independent validation, review, integration, shutdown and acknowledgement.
+
+## Receipts and artifacts
+
+- [Original rejected result](../events/start-result-9cc9a64b-e23a-4f83-93aa-7971c19fe3fb.yaml)
+- [Blocked parent closure](../events/start-complete-0003.yaml)
+- [Authorized recovery start](../events/start-0004.yaml)
+- [New recovery result](../events/start-result-7279fbf7-f449-44f5-8e8d-49852b9e3776.yaml)
+- [Original acceptance and commands](../artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/inventory-final.json)
+- [Source and artifact verification](../artifacts/evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/source-and-artifact-verification.json)
+- [Genuine approval provenance](../artifacts/evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/approval-provenance-verification.json)
+- [Fresh public checks](../artifacts/evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/fresh-public-checks-direct.json)
+
+## Verification environment correction
+
+The initial mise-based consumers passed, but a separate absence probe exited 1 because source-checkout configuration injected `TERN_CONFIG_DIR`. Those outputs remain retained. The final four public consumers use the resolved Bun executable directly with an allowlisted environment. A separate direct-Bun probe confirms no application, muxer or agent variables. All four consumers and that probe pass. This corrected verification execution, not product code or acceptance data.
+
+## Accepted verification recovery — 2026-12-29T07:47:44.065Z
+
+Parent `start-complete-0005` accepts the new source-preserving result `start-result-7279fbf7-f449-44f5-8e8d-49852b9e3776`. Source stays `01fa62976d7344a981a2e8e0af8282cc1c83191a`, tree `029e0677ffc36908471106aa682a7ea4886bd871`. Retained44 exact-source feature/caller passes and build were not rerun. New clean-environment public reads, coverage, discovery and done-filter checks passed; parent independently read done2/2. All3 nonpassing baseline categories remain explicit in the bound report. No source changes, repeated consent or baseline repair. All owned processes stopped; new result acknowledged. Original unusable result remains retained and unacknowledged. Independent review remains required.
 

@@ -18,3 +18,24 @@ Evidence: ../artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/inventory.j
 
 Result `start-result-9cc9a64b-e23a-4f83-93aa-7971c19fe3fb` is unusable as success because its checks include exit2 actual-module typing. All3 diagnostics are the retained unchanged worktree/preintegration.ts baseline; failing source is unchanged against the pinned base. The44 passing feature/caller tests, build, actual approvals, archived fixture and fresh no-host public read remain retained. Parent `start-complete-0003` is **blocked**, original result unacknowledged, worker shutdown confirmed. Source `01fa62976d7344a981a2e8e0af8282cc1c83191a` remains clean and preserved. No merge/publication acceptance is claimed; fresh source-preserving verification is required.
 
+
+
+## Source-preserving recovery — start-0004
+
+Recovery result `start-result-7279fbf7-f449-44f5-8e8d-49852b9e3776` preserves source 01fa62976d7344a981a2e8e0af8282cc1c83191a and tree 029e0677ffc36908471106aa682a7ea4886bd871. No source change or acceptance replay occurred. All 12 source-file hashes and 131 retained artifacts match. Genuine original breakdown and separate coverage answers match original session call/results.
+
+Retained 44 feature/caller tests and CLI bundle pass; they were not rerun. Fresh no-host public read/status/discovery/done-list pass and return done2/2 with valid membership and direct blocker. Live records and sealed archive remain unchanged. Local-only acceptance has no upstream push.
+
+Actual-module typing is a NONPASSING BASELINE, exit2. Its three preintegration diagnostics remain explicit in `../artifacts/evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/nonpassing-checks.json`. The entire file is unchanged from pinned pre-feature source. Earlier broad typing and inherited exit1 legacy records case remain nonpassing and were not rerun. No suppression or unrelated repair occurred.
+
+Original rejected result and blocked parent closure remain immutable/unacknowledged. Independent review, integration, worker shutdown and acknowledgement remain the parent's operations. No source merge/push/finish or generated work execution occurred.
+
+
+### Verification environment correction
+
+The first absence probe exited1: source-checkout mise configuration injected TERN_CONFIG_DIR. The initial passing reads remain retained but do not prove strict variable absence. Final direct-Bun read, status, normal discovery and done-list all pass with no application/muxer/agent variables; a separate environment probe confirms absence. No source, fixture, consent or records changed. Final reports: `../artifacts/evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/recovery-verification-final.json` and `nonpassing-checks-final.json`.
+
+## Accepted verification recovery — 2026-12-29T07:47:44.065Z
+
+Parent `start-complete-0005` accepts the new source-preserving result `start-result-7279fbf7-f449-44f5-8e8d-49852b9e3776`. Source stays `01fa62976d7344a981a2e8e0af8282cc1c83191a`, tree `029e0677ffc36908471106aa682a7ea4886bd871`. Retained44 exact-source feature/caller passes and build were not rerun. New clean-environment public reads, coverage, discovery and done-filter checks passed; parent independently read done2/2. All3 nonpassing baseline categories remain explicit in the bound report. No source changes, repeated consent or baseline repair. All owned processes stopped; new result acknowledged. Original unusable result remains retained and unacknowledged. Independent review remains required.
+

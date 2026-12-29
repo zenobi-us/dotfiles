@@ -1,0 +1,375 @@
+{
+  "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+  "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+  "source_branch": "feature/idea-capture-and-conversion-06-to-tickets",
+  "source_changes": false,
+  "scope": "Complete ticket acceptance; source-preserving verification only",
+  "retained_artifact_count": 131,
+  "all_retained_hashes_verified": true,
+  "all_12_changed_source_files_commit_bound": true,
+  "approval_provenance": "Archive original ask call/result records independently matched separate actual command/breakdown/coverage artifacts. No question or consent replay.",
+  "criteria": [
+    {
+      "requirement": "Explicit conversion",
+      "evidence": "Real command in original ask result; explicit-only idea playbook branch; negative invocation case.",
+      "retained_artifacts": [
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-breakdown-approval.json"
+      ],
+      "existing_behavior_cases": "related links, unapproved checkboxes, missing consent and stale destination proof cannot establish coverage",
+      "test_execution": "Retained final exact-source44 tests; NOT RERUN"
+    },
+    {
+      "requirement": "Shared pre-write gate",
+      "evidence": "All current concepts checked before a mixed update/create; missing grilling and unresolved clarification leave destinations unchanged.",
+      "retained_artifacts": [],
+      "existing_behavior_cases": "mixed ticket breakdown is wholly gated before existing updates or new writes; all-concept gate blocks initiative/ticket writes and partial selections; unresolved research still blocks writes",
+      "test_execution": "Retained final exact-source44 tests; NOT RERUN"
+    },
+    {
+      "requirement": "Approved complete breakdown",
+      "evidence": "Real numbered full vertical slices with direct blockers and separate user answer.",
+      "retained_artifacts": [
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-breakdown-approval.json",
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-a-confirm.json",
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-b-confirm.json"
+      ],
+      "existing_behavior_cases": "ticket breakdown requires its own approval; a coverage answer does not disclose slices",
+      "test_execution": "Retained final exact-source44 tests; NOT RERUN"
+    },
+    {
+      "requirement": "Parentless tickets-only path",
+      "evidence": "Real A completed2/2 with one unclaimed parentless ticket; no initiative created.",
+      "retained_artifacts": [
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-a-fresh-read.json",
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-a-write-result.json"
+      ],
+      "existing_behavior_cases": "public ticket batch CLI preserves operation identity, parentless status and fresh discovery; ticket-only confirmation completes conversion",
+      "test_execution": "Retained final exact-source44 tests; NOT RERUN"
+    },
+    {
+      "requirement": "Mixed existing destinations",
+      "evidence": "Real B preserves existing ID/title/work state/intent/comments and creates approved new ticket.",
+      "retained_artifacts": [
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-existing-before.json",
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-existing-after.json",
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-b-write-result-2.json"
+      ],
+      "existing_behavior_cases": "mixed new and existing tickets join an existing initiative without changing work state, specification or siblings",
+      "test_execution": "Retained final exact-source44 tests; NOT RERUN"
+    },
+    {
+      "requirement": "Complete optional membership and preservation",
+      "evidence": "Existing parent/index both validate; removing only approved new link is byte-equal; unrelated child/specification/discussion survive.",
+      "retained_artifacts": [
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-preservation-proof.json",
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-parent-before.json",
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-parent-after.json"
+      ],
+      "existing_behavior_cases": "inconsistent or missing optional membership rejects the whole mixed plan; partial membership write failure reports exactly persisted tickets",
+      "test_execution": "Retained final exact-source44 tests; NOT RERUN"
+    },
+    {
+      "requirement": "Direct DAG and display sequence",
+      "evidence": "Complete graph rejects duplicate/self/cycle/missing/ambiguous/outside-cycle; mixed test sequence9 before1 has only approved real blocker; fresh graph exposes retain-reopen-notes.",
+      "retained_artifacts": [
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-no-host-discovery.json"
+      ],
+      "existing_behavior_cases": "complete ticket breakdown rejects duplicate/self/cycle/missing/ambiguous/outside-cycle before any destination write",
+      "test_execution": "Retained final exact-source44 tests; NOT RERUN"
+    },
+    {
+      "requirement": "Confirmed persisted coverage",
+      "evidence": "Real proposals and distinct genuine answers verified against original archive session; public readback requires destination hashes and meanings.",
+      "retained_artifacts": [
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-a-confirm.json",
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-b-confirm.json",
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-b-confirm-result.json"
+      ],
+      "existing_behavior_cases": "related links, unapproved checkboxes, missing consent and stale destination proof cannot establish coverage",
+      "test_execution": "Retained final exact-source44 tests; NOT RERUN"
+    },
+    {
+      "requirement": "Ticket-only completion without implementation",
+      "evidence": "Real A and B fresh reads done2/2; graph keeps destination work states unclaimed.",
+      "retained_artifacts": [
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-a-fresh-read.json",
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-no-host-read.json"
+      ],
+      "existing_behavior_cases": "ticket-only confirmation completes conversion; partial coverage and later CLI reads stay authoritative",
+      "test_execution": "Retained final exact-source44 tests; NOT RERUN"
+    },
+    {
+      "requirement": "Failure integrity and required publication",
+      "evidence": "Real prewrite failure preserved then root fixed in original source; partial persisted records named; shared publication cannot advance coverage; same/split-store containing parent publication required.",
+      "retained_artifacts": [
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/logs/real-b-prewrite-failure.log",
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-b-write-result.json"
+      ],
+      "existing_behavior_cases": "partial membership write failure reports exactly persisted tickets and cannot complete coverage; ticket coverage requires published membership on both sides across stores; required publication through shared-store alias preserves pending state after failed push",
+      "test_execution": "Retained final exact-source44 tests; NOT RERUN"
+    },
+    {
+      "requirement": "Independent execution",
+      "evidence": "Retained genuine conversion and fresh recovery public CLI read/status/check/done-list use no app/muxer variables.",
+      "retained_artifacts": [
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-no-host-read.json",
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-no-host-status.json",
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-no-host-discovery.json"
+      ],
+      "existing_behavior_cases": "Fresh recovery public consumers all exit0",
+      "test_execution": "Retained final exact-source44 tests; NOT RERUN"
+    },
+    {
+      "requirement": "Ordinary input compatibility and unchanged claims",
+      "evidence": "Ordinary process remains its separate branch; normal graph tests and five affected owner callers passed; existing claimed-ticket state preserved by mixed test.",
+      "retained_artifacts": [
+        "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/logs/final-all-affected-records-tests.log"
+      ],
+      "existing_behavior_cases": "normal initiative update preserves unrelated sections, authored metadata, discussion and discovered children; dep-tree-markdown.test.ts normal cases",
+      "test_execution": "Retained final exact-source44 tests; NOT RERUN"
+    }
+  ],
+  "retained_passing_checks": [
+    {
+      "name": "conversion and normal graph cases",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/dep-tree-markdown.test.ts"
+      ],
+      "exit_code": 0,
+      "tests_passed": 39,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+      "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+      "ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/logs/final-all-conversion-tests.log",
+      "execution": "retained original exact-source execution; NOT RERUN"
+    },
+    {
+      "name": "affected records callers",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts",
+        "--test-name-pattern",
+        "actual initiative update|membership projection|selected record kind|ticket update and bulk|ticket updates support"
+      ],
+      "exit_code": 0,
+      "tests_passed": 5,
+      "filtered_out": 37,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+      "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+      "ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/logs/final-all-affected-records-tests.log",
+      "execution": "retained original exact-source execution; NOT RERUN"
+    },
+    {
+      "name": "actual CLI bundle",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "build",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+        "--target",
+        "bun",
+        "--outfile",
+        "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-worker.meMuAV/records.js"
+      ],
+      "exit_code": 0,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+      "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+      "ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/logs/final-all-cli-build.log",
+      "execution": "retained original exact-source execution; NOT RERUN"
+    },
+    {
+      "name": "release metadata",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "-e",
+        "const p=await Bun.file(\"mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json\").json(); const m=await Bun.file(\"mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\").json(); if(p.version!==m.plugins.find(x=>x.name===\"matt-pocock\").version)throw new Error(\"Release versions differ\"); console.log(\"Plugin and marketplace versions match:\",p.version);"
+      ],
+      "exit_code": 0,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+      "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+      "ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/logs/final-release-metadata.log",
+      "execution": "retained original exact-source execution; NOT RERUN"
+    },
+    {
+      "name": "real public owner operations",
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+        "read",
+        "--repository",
+        "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-real.7gfjwo",
+        "--idea",
+        "manual-notes"
+      ],
+      "exit_code": 0,
+      "classification": "actual genuine approvals; committed local-only; later fresh processes including env -i with no host/muxer metadata",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+      "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+      "environment": "env -i with PATH, HOME, TMPDIR and prompt-disabled Git variables only",
+      "ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-preservation-proof.json",
+      "execution": "retained original exact-source execution; NOT RERUN"
+    }
+  ],
+  "fresh_passing_checks": [
+    {
+      "name": "direct-no-host-read",
+      "argv": [
+        "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+        "read",
+        "--idea",
+        "manual-notes",
+        "--repository",
+        "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-real.7gfjwo"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "exit_code": 0,
+      "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+      "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+      "ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/direct-no-host-read.json",
+      "stderr_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/direct-no-host-read.json.stderr",
+      "environment_keys": [
+        "GCM_INTERACTIVE",
+        "GIT_ASKPASS",
+        "GIT_TERMINAL_PROMPT",
+        "HOME",
+        "LOGNAME",
+        "PATH",
+        "SSH_ASKPASS",
+        "TMPDIR",
+        "USER"
+      ]
+    },
+    {
+      "name": "direct-no-host-status",
+      "argv": [
+        "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+        "coverage",
+        "status",
+        "--request",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-selector.json",
+        "--repository",
+        "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-real.7gfjwo"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "exit_code": 0,
+      "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+      "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+      "ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/direct-no-host-status.json",
+      "stderr_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/direct-no-host-status.json.stderr",
+      "environment_keys": [
+        "GCM_INTERACTIVE",
+        "GIT_ASKPASS",
+        "GIT_TERMINAL_PROMPT",
+        "HOME",
+        "LOGNAME",
+        "PATH",
+        "SSH_ASKPASS",
+        "TMPDIR",
+        "USER"
+      ]
+    },
+    {
+      "name": "direct-no-host-discovery",
+      "argv": [
+        "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+        "check",
+        "--initiative",
+        "retained-interview-notes",
+        "--repository",
+        "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-real.7gfjwo"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "exit_code": 0,
+      "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+      "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+      "ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/direct-no-host-discovery.json",
+      "stderr_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/direct-no-host-discovery.json.stderr",
+      "environment_keys": [
+        "GCM_INTERACTIVE",
+        "GIT_ASKPASS",
+        "GIT_TERMINAL_PROMPT",
+        "HOME",
+        "LOGNAME",
+        "PATH",
+        "SSH_ASKPASS",
+        "TMPDIR",
+        "USER"
+      ]
+    },
+    {
+      "name": "direct-no-host-done-list",
+      "argv": [
+        "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+        "list",
+        "--ideas",
+        "--status",
+        "done",
+        "--repository",
+        "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-real.7gfjwo"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "exit_code": 0,
+      "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+      "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+      "ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/direct-no-host-done-list.json",
+      "stderr_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/direct-no-host-done-list.json.stderr",
+      "environment_keys": [
+        "GCM_INTERACTIVE",
+        "GIT_ASKPASS",
+        "GIT_TERMINAL_PROMPT",
+        "HOME",
+        "LOGNAME",
+        "PATH",
+        "SSH_ASKPASS",
+        "TMPDIR",
+        "USER"
+      ]
+    }
+  ],
+  "nonpassing_checks": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/nonpassing-checks-final.json",
+  "fresh_observation": {
+    "status": "done",
+    "covered": 2,
+    "total": 2,
+    "membership": "normal tracker check passed;2 existing-initiative children;3 discovered tickets",
+    "blocker": "verify-note-reopening directly blocked by retain-reopen-notes",
+    "work_states": "unclaimed",
+    "publication": "local-only; no upstream and not pushed"
+  },
+  "preservation": "Original archive, live records and genuine answers unchanged;14 known original records match archive before/after recovery reads.",
+  "review": "Original final local Standards and Spec pass at exact source; one optional low-severity parent-walk duplication smell. Independent phase review still required.",
+  "history": "Original rejected result remains immutable/unacknowledged; parent blocked closure preserved. This new result does not rewrite or accept it.",
+  "limits": [
+    "No typecheck, full records suite, interview, breakdown, coverage confirmation, dependency setup or implementation was rerun.",
+    "Actual-module stderr contains exactly TS2345 at87:106 and TS2339 at175:68 and175:98. No changed-feature diagnostics occur in that retained check.",
+    "The five affected records callers passing does not make the full records file green.",
+    "No suppression, shim, false replacement or unrelated baseline repair occurred.",
+    "The older broader typing run is retained separately; its full stderr has domain-modeling and grilling-test errors as well."
+  ],
+  "owned_resources": "No test services, child phases or new fixtures started. Pane shutdown/acknowledgement belong to parent.",
+  "fresh_environment_verification": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/no-host-environment-verification.json",
+  "fixture_all_files_verification": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/all-live-fixture-records-verification.json",
+  "verification_method_correction": "Initial mise-based reads pass but their configuration injected TERN_CONFIG_DIR. Initial probe exited1 and is retained. Final direct-Bun processes and separate probe have no application/muxer/agent variables; all pass. No product change or acceptance replay occurred."
+}

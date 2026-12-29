@@ -1,0 +1,78 @@
+---
+receipt_id: start-result-7279fbf7-f449-44f5-8e8d-49852b9e3776
+schemaVersion: worktree-pr-draft/v1
+source_commit: 01fa62976d7344a981a2e8e0af8282cc1c83191a
+source_tree: 029e0677ffc36908471106aa682a7ea4886bd871
+workflow_id: idea-capture-and-conversion-06-to-tickets
+---
+
+
+# Convert a canonical idea directly into tickets
+
+## Ticket and problem
+
+[Canonical ticket](../../../../tracker/tickets/idea-capture-and-conversion-06-to-tickets.md). Ideas need approved executable-ticket conversion without a forced initiative or implementation workflow. The complete initiative specification remains in scope.
+
+## Implementation
+
+- Add explicit canonical-idea /to-tickets conversion with complete breakdown approval, separate from persisted concept-coverage confirmation.
+- Extend the normal destination writer for whole-plan create/update, optional existing-initiative membership and exact partial persistence outcomes.
+- Reuse complete membership and dependency validators over proposed records before any write. Preserve existing IDs, work state, metadata, intent, comments, specification and unrelated children.
+- Require containing-initiative publication for ticket coverage, including split stores. Parentless tickets remain valid and need no initiative.
+- Fix the shared named-section updater so adding a missing section preserves frontmatter, intent and discussion.
+
+## Changed files
+
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/coverage.md`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/tasks/initiative.md`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.ts`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-tickets/references/idea-conversion.md`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-tickets/SKILL.md`
+- `mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json`
+- `mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json`
+
+## Recovered validation
+
+Recovery preserved exact source commit and tree. No source edits, refactors, dependency reinstalls, fixture rewrites, interviews or consent replays occurred. All 12 changed-file hashes match committed objects; all 131 retained artifact hashes match. The live fixture and sealed archive retain the original records and genuine answers.
+
+Retained final exact-source checks: 39 conversion/normal-graph tests, five affected records callers, CLI bundle and matching release metadata pass. These checks were not rerun. Five callers passed with 37 unrelated cases filtered; this is not a full records-suite pass.
+
+Fresh no-host public read, coverage status, normal initiative discovery and done-list all exit zero. They return done with 2/2 concepts, canonical ticket links, consistent membership and the approved direct blocker. Destination work states remain unclaimed. Acceptance remains committed local-only with no upstream push.
+
+## Nonpassing baseline limits
+
+Actual-module typing remains a NONPASSING BASELINE: exit 2, TS2345 at preintegration.ts87:106 and TS2339 at175:68 and175:98. That entire file is byte-equal to pinned pre-feature source. Earlier broad manifest typing also remains nonpassing with unchanged domain-modeling and prior grilling-test diagnostics. The inherited legacy records canonical-identity case remains nonpassing, exit 1, in retained prior05 evidence. None was rerun, suppressed or repaired.
+
+[Detailed verification](../evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/recovery-verification.json); [Machine-visible nonpassing checks](../evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/nonpassing-checks.json).
+
+## Review history and findings
+
+Initial implementation-local review found Markdown ownership and containing-initiative publication defects. The original worker fixed them and retained passing regressions before committing this source. Final local Standards and Spec reviews pass at this exact commit. One optional low-severity parent-navigation duplication smell remains. No independent phase review verdict exists; the parent retains that phase.
+
+[Original final local review](../evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/local-review-final.md).
+
+## Preserved failed result and recovery
+
+Original result `start-result-9cc9a64b-e23a-4f83-93aa-7971c19fe3fb` reported completed but incorrectly placed a known exit-2 baseline in successful validation. Strict parent validation rejected success. Parent `start-complete-0003` is blocked; the original result remains immutable and unacknowledged. Its worker shutdown is retained. This recovery does not rewrite, redeliver or acknowledge it.
+
+New authorized `start-0004` performs source-preserving verification only. Passing checks and nonpassing baselines are classified separately without narrowing any ticket requirement. No product question remains.
+
+## Merge and publication state
+
+Source remains committed, clean, unintegrated and unpushed. No generated ticket was claimed, implemented, reviewed or finished. No test service or child phase was started. Parent owns independent validation, review, integration, shutdown and acknowledgement.
+
+## Receipts and artifacts
+
+- [Original rejected result](../../events/start-result-9cc9a64b-e23a-4f83-93aa-7971c19fe3fb.yaml)
+- [Blocked parent closure](../../events/start-complete-0003.yaml)
+- [Authorized recovery start](../../events/start-0004.yaml)
+- [New recovery result](../../events/start-result-7279fbf7-f449-44f5-8e8d-49852b9e3776.yaml)
+- [Original acceptance and commands](../evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/inventory-final.json)
+- [Source and artifact verification](../evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/source-and-artifact-verification.json)
+- [Genuine approval provenance](../evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/approval-provenance-verification.json)
+- [Fresh public checks](../evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/fresh-public-checks.json)

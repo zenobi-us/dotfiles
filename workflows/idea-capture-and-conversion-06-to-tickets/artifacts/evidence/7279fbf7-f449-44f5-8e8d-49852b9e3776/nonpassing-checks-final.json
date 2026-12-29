@@ -1,0 +1,112 @@
+{
+  "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+  "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+  "classification": "NONPASSING BASELINE; never successful validation",
+  "checks": [
+    {
+      "name": "actual changed modules typing",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--project",
+        "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-worker.meMuAV/actual-modules.json"
+      ],
+      "exit_code": 2,
+      "classification": "unchanged prior baseline; exactly3 worktree/preintegration diagnostics",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+      "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+      "ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/logs/final-all-actual-module-typecheck.log",
+      "execution": "retained original; NOT RERUN",
+      "status": "NONPASSING BASELINE",
+      "diagnostics": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.ts(87,106): error TS2345: Argument of type 'Fields | undefined' is not assignable to parameter of type 'Fields'.\n  Type 'undefined' is not assignable to type 'Fields'.\nmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.ts(175,68): error TS2339: Property 'length' does not exist on type '{}'.\nmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.ts(175,98): error TS2339: Property 'some' does not exist on type '{}'.\n"
+    },
+    {
+      "name": "inherited legacy records canonical-identity case",
+      "status": "NONPASSING BASELINE",
+      "execution": "retained prior05 actual run; NOT RERUN in original06 or recovery",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "15000",
+        "--test-name-pattern",
+        "legacy ticket stamping preserves fields and initiative spec consolidation is separate",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "source_commit": "3c551e1f82c635ebbb5dd8efcee88f426367eeab",
+      "exit_code": 1,
+      "ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/retained-prior-legacy-caller.log",
+      "observed_error": "Record identity does not match its canonical path.; partial writes rolled back"
+    },
+    {
+      "name": "earlier broad manifest typing",
+      "status": "NONPASSING BASELINE",
+      "execution": "retained pre-final check; NOT RERUN",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock",
+      "exit_code": 2,
+      "source_binding": "Earlier worker execution; not claimed as final-source passing evidence. Every diagnostic source file is byte-equal at the pinned prior and final feature commits.",
+      "ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/logs/typecheck.log"
+    }
+  ],
+  "unchanged_diagnostic_files": [
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.ts",
+      "prior_commit": "5a002c954d08856560809931f4b2e4c69a6d4a31",
+      "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+      "sha256": "31081d46e1209724b2884895323265e7369a342420b4e2d95e3d775beeaac56f",
+      "bytes": 20875,
+      "prior_source_and_working_bytes_equal": true
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/owner.ts",
+      "prior_commit": "5a002c954d08856560809931f4b2e4c69a6d4a31",
+      "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+      "sha256": "ae257841ee5291bd1bd4bc8349a61bf19d414cb7ce5077fadff14eafd4d28ad9",
+      "bytes": 12131,
+      "prior_source_and_working_bytes_equal": true
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts",
+      "prior_commit": "5a002c954d08856560809931f4b2e4c69a6d4a31",
+      "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+      "sha256": "b85db338e522089e14981613a643dc885d56ed1816cdda8a90bc77a40ec98c18",
+      "bytes": 20128,
+      "prior_source_and_working_bytes_equal": true
+    }
+  ],
+  "limits": [
+    "No typecheck, full records suite, interview, breakdown, coverage confirmation, dependency setup or implementation was rerun.",
+    "Actual-module stderr contains exactly TS2345 at87:106 and TS2339 at175:68 and175:98. No changed-feature diagnostics occur in that retained check.",
+    "The five affected records callers passing does not make the full records file green.",
+    "No suppression, shim, false replacement or unrelated baseline repair occurred.",
+    "The older broader typing run is retained separately; its full stderr has domain-modeling and grilling-test errors as well."
+  ],
+  "verification_method_failures": [
+    {
+      "name": "mise app-variable absence probe",
+      "exit_code": 1,
+      "status": "RESOLVED VERIFICATION METHOD FAILURE; not a product regression",
+      "ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/mise-environment-probe.json",
+      "cause": "Source-checkout mise configuration injects TERN_CONFIG_DIR despite a clean initial environment.",
+      "resolution": "Resolved Bun executable invoked directly with allowlisted environment. New app-variable probe and all four actual consumer commands pass.",
+      "passing_replacement": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/no-host-environment-verification.json"
+    }
+  ]
+}

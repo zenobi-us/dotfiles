@@ -1,0 +1,26 @@
+{
+  "original_session": "01a2be6d-0fbd-710c-bcd5-83be8fb99b42",
+  "retained_actual_exit_outputs": [
+    {
+      "entry": null,
+      "at": "2026-12-28T21:00:57.957Z",
+      "kind": "result",
+      "text": "## Completed (1)\n\n### mise-exec [bash] \u2014 completed\nIntent: Running conversion and caller checks\nLabel: export TMPDIR=/var/home/zenobius/.cache/idea-goal.FYfrvk export GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/usr/bin/false SSH_...\nDelivery: handed over by this snapshot (it finished 3.1s before this call) \u2014 this snapshot superseded its queued completion push.\n```\nconversion_tests_exit=1\naffected_records_tests_exit=0\ntypecheck_exit=2\ncli_build_exit=0\n\n\n[took 75.19s]\n```",
+      "tool": "wait",
+      "callId": "call_3f8135731cf24e4c9806939b2c1081d7|fc_03ee1e02fceb8b13016b32ce03bf2887d08a292158cf1ea4b3",
+      "args": null,
+      "isError": false
+    },
+    {
+      "entry": null,
+      "at": "2026-12-29T05:30:53.225Z",
+      "kind": "result",
+      "text": "{\n  \"ok\": true,\n  \"ideas\": [\n    {\n      \"ref\": \"tracker/ideas/manual-notes.md\",\n      \"status\": \"done\",\n      \"counts\": {\n        \"covered\": 2,\n        \"total\": 2\n      },\n      \"coverage\": {\n        \"concepts\": [\n          {\n            \"checked\": true,\n            \"destinations\": [\n              {\n                \"id\": \"retain-reopen-notes\",\n                \"kind\": \"ticket\",\n                \"ref\": \"tracker/tickets/retain-reopen-notes.md\",\n                \"sha256\": \"cedfd05f267dae13e38bbae1ed38afa318da24744adb37e1e4f309ad570b8d24\"\n              }\n            ],\n            \"id\": \"retention\"\n          },\n          {\n            \"checked\": true,\n            \"destinations\": [\n              {\n                \"id\": \"retain-reopen-notes\",\n                \"kind\": \"ticket\",\n                \"ref\": \"tracker/tickets/retain-reopen-notes.md\",\n                \"sha256\": \"cedfd05f267dae13e38bbae1ed38afa318da24744adb37e1e4f309ad570b8d24\"\n              }\n            ],\n            \"id\": \"reopening\"\n          }\n        ],\n        \"counts\": {\n          \"covered\": 2,\n          \"total\": 2\n        },\n        \"status\": \"done\"\n      }\n    }\n  ]\n}\nactual_module_typecheck_exit=2\n\n\n[took 6.02s]",
+      "tool": "bash",
+      "callId": "call_f78af5d67dfa41f9ac4682bd027aa2ed|fc_00c7a08441917870016b33457cde8087d0b93fd0d2cd10456a",
+      "args": null,
+      "isError": false
+    }
+  ],
+  "rerun": false
+}

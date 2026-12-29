@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+    "-e",
+    "const names=Object.keys(process.env).filter(k=>/^(TERN|HERDR|TMUX|ZELLIJ|DISPLAY$|WAYLAND_DISPLAY$|RESULT_DELIVERY|OMPCODE$|OMP_|PI_CODING_AGENT$|AI_AGENT$|AGENT$)/.test(k));console.log(JSON.stringify({application_muxer_agent_keys:names}));if(names.length)process.exit(1);"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+  "environment_keys": [
+    "GCM_INTERACTIVE",
+    "GIT_ASKPASS",
+    "GIT_TERMINAL_PROMPT",
+    "HOME",
+    "LOGNAME",
+    "PATH",
+    "SSH_ASKPASS",
+    "TMPDIR",
+    "USER"
+  ],
+  "exit_code": 0,
+  "result": {
+    "application_muxer_agent_keys": []
+  },
+  "stderr": "",
+  "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+  "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+  "bun_resolution": {
+    "argv": [
+      "mise",
+      "which",
+      "bun"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+    "exit_code": 0,
+    "stdout": "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun\n",
+    "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+  }
+}
