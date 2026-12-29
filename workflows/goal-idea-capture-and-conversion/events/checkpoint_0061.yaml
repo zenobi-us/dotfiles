@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "checkpoint_0061",
+  "parent_event": "dispatch_reserved_0060",
+  "kind": "checkpoint",
+  "created_at": "2026-12-29T08:26:21.078Z",
+  "reason": "Fix dispatch18 failed before phase-start or worker allocation because owning normalized84 references exceed the narrative classifier limit. No product source changed. Separate approval required for worktree tool repair because it is an explicit ticket non-goal.",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+  "phase": "fix",
+  "attempt": 1,
+  "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+  "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+  "selected_finding_ids": [
+    "STD-001",
+    "SPEC-001"
+  ],
+  "dispatches_consumed": 18,
+  "remaining_dispatches": 12,
+  "fixes_consumed": {
+    "idea-capture-and-conversion-06-to-tickets": 1
+  },
+  "remaining_fix_cycles": 1,
+  "configured_token_budget": 2000000,
+  "omp_accounting": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "tokens_used": 1795012,
+    "configured_run_total": 2000000,
+    "remaining_at_observation": 204988,
+    "source": "goal.get immediately before tool-blocked approval pause"
+  },
+  "active_agents": [],
+  "outstanding_dispatches": [
+    "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0060.yaml"
+  ],
+  "outstanding_status": "Known failed before publication/allocation; retained consumed reservation, not a live worker.",
+  "latest_valid_ticket_receipts": {
+    "idea-capture-and-conversion-06-to-tickets": "workflows/idea-capture-and-conversion-06-to-tickets/events/review-complete-0008.yaml",
+    "idea-capture-and-conversion-05-to-spec": "workflows/idea-capture-and-conversion-05-to-spec/events/finish-complete-0010.yaml"
+  },
+  "failure_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/snapshots/fix-0009-prepublication-failure.json",
+  "recovery_required": "Obtain separate narrow control-plane repair approval. Preserve failed policy/reservation/fix-cycle consumption and exact source; then fresh authorized fixer, never fake/truncate selection or rewrite old review."
+}

@@ -1,0 +1,23 @@
+{
+  "observed_at": "2026-12-29T08:26:21.077Z",
+  "canonical_ticket": "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+  "dispatch_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0060.yaml",
+  "source": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+    "branch": "feature/idea-capture-and-conversion-06-to-tickets",
+    "base_branch": "master",
+    "commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+    "tree": "029e0677ffc36908471106aa682a7ea4886bd871"
+  },
+  "error": "Receipt narrative is11895 bytes; limit8192. Move details into immutable artifacts and record references.",
+  "owner_normalized_selection_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/snapshots/fix-0009-normalized-selection.json",
+  "owner_consumed_reference_count": 84,
+  "consumed_refs_json_bytes": 10730,
+  "phase_start_written": false,
+  "policy_written": true,
+  "worker_allocated": false,
+  "source_changes": false,
+  "bug_reported": true,
+  "scope_blocker": "Ticket06 explicitly excludes worktree changes. Caller has no authorized way to reduce the owner-generated exact reference list without changing that protocol, rewriting immutable review evidence, or dropping required references.",
+  "requested_separate_prerequisite": "Narrow v4 receipt metadata-classification repair, scoped tests; preserve full references, per-string/total/narrative limits, authorization/source checks and all historical bytes."
+}
