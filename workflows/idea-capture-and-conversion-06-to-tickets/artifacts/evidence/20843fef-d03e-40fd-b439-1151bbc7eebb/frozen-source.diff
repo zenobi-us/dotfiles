@@ -1,0 +1,850 @@
+diff --git a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+index 2547fd5c..2032e3ce 100644
+--- a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
++++ b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+@@ -26,7 +26,7 @@
+       "name": "matt-pocock",
+       "source": "./matt-pocock",
+       "description": "Matt Pocock engineering workflow skills",
+-      "version": "0.1.56"
++      "version": "0.1.57"
+     },
+     {
+       "name": "platform",
+diff --git a/mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json b/mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json
+index 287149cd..df377bbc 100644
+--- a/mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json
++++ b/mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json
+@@ -1,5 +1,5 @@
+ {
+   "name": "matt-pocock",
+   "description": "Matt Pocock engineering workflow skills",
+-  "version": "0.1.56"
++  "version": "0.1.57"
+ }
+diff --git a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/coverage.md b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/coverage.md
+index 402d6c32..0e4073f4 100644
+--- a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/coverage.md
++++ b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/coverage.md
+@@ -1,20 +1,21 @@
+ # Coverage operations
+ 
+-The tracker owns current-meaning coverage for both initiative and executable-ticket destinations. Conversion does not mean implementation. Use only an explicit `/to-spec` or `/to-tickets` user invocation. This interface does not implement the to-tickets playbook.
++The tracker owns current-meaning coverage for both initiative and executable-ticket destinations. Conversion does not mean implementation. Use only an explicit `/to-spec` or `/to-tickets` user invocation. The to-tickets playbook owns breakdown interaction; this interface owns its complete pre-write transaction.
+ 
+ Resolve `TRACKER_SKILL_ROOT` to the installed reading-and-writing-tickets directory. From the target repository, invoke its absolute `scripts/records.ts` with absolute `--repository` and `--request` paths. Optional `--shared-context-base` selects an isolated store. Intermediate commands do not consume a parent handoff.
+ 
+ | Operation | Request | Effect |
+ | --- | --- | --- |
+ | `coverage status` | `idea_ref` | Current authoritative coverage, counts, status; no write |
+-| `coverage write` | `idea_ref`, `expected_sha256`, `invocation`, `destination` | Repeat all-concept grilling/clarification gate, then normal destination create/update |
++| `coverage write` | `idea_ref`, `expected_sha256`, `invocation`, `destination` for to-spec or `breakdown` for to-tickets | Repeat all-concept grilling/clarification gate, then normal destination create/update |
+ | `coverage propose` | Common fields plus `mappings` | Save a current-meaning mapping to validated, published destination bytes |
+ | `coverage confirm` | Common fields plus `proposal_id`, `confirmation` | Confirm the exact persisted proposal with one actual user response |
+ | `destination read` | `kind`, `id` | Normal schema and complete membership validation; canonical proof and publication |
+ | `destination create` | `kind`, `id`, `record`, `body` | Create a normal current-schema destination without overwriting |
+-| `destination update` | `kind`, `id`, `expected_sha256`, `sections` | Update only named specification sections; preserve metadata, discussion, and children |
++| `destination batch` | `destinations` | Validate the complete create/update graph and coordinated existing-initiative membership before any write |
++| `destination update` | `kind`, `id`, `expected_sha256`, `sections`, optional ticket `planning` | Update only named specification sections; preserve metadata, discussion, and children |
+ 
+-Common conversion fields are `idea_ref`, current `expected_sha256`, and `invocation` equal to the actual explicit command. A write destination adds `operation: "create"` or `"update"` to its normal destination request. `/to-spec` writes initiatives only. Ordinary destination operations have no idea gates. Parented ticket creation and membership changes use the existing coordinated membership procedure. Legacy destination updates require the normal owner upgrade, not implicit spec-ticket migration.
++Common conversion fields are `idea_ref`, current `expected_sha256`, and `invocation` equal to the actual explicit command. A write destination adds `operation: "create"` or `"update"` to its normal destination request. `/to-spec` writes initiatives only. Ordinary destination operations have no idea gates. For `/to-tickets`, supply `breakdown: {destinations, confirmation}`. The complete disclosed breakdown requires its own actual user approval with `{approved: true, question, answer: {text, source}}`, separate from coverage confirmation. Every destination is a ticket create/update. The owner validates all candidates together before any write. Ordinary `destination batch` uses the same transaction without idea gates. Ticket create permits an optional existing initiative parent. Ticket update permits approved `planning` changes to `parent`, `sequence`, and `blocked_by`; it preserves work status and identity. The owner coordinates parent fields and initiative links through the normal membership validators. Existing hierarchy changes require separate reparenting authority, not conversion. Missing parents never cause initiative creation. Duplicate destinations, ambiguous or missing blockers, self-edges, cycles, and inconsistent membership reject the complete plan. Sequence never creates an edge. Legacy destination updates require the normal owner upgrade, not implicit spec-ticket migration.
+ 
+ A mapping is `{concept_id, explanation, destinations: [{kind, id, ref}]}`. References must match normal discovery. Proposed mappings can cover a subset, but every current concept must pass grilling and clarification checks before any conversion write. The saved proposal receives an ID, current meaning hashes, and exact destination hashes. An ordinary relationship establishes none of these.
+ 
+@@ -24,9 +25,9 @@ Confirm with `{approved: true, question, answer: {text, source}}`. One answer ca
+ 
+ For a non-Git store, persisted validated bytes are local-only. A Git store requires a local commit. With an upstream, publication requires observing that configured remote branch and exact committed destination bytes. No operation pushes, changes remotes, or creates an upstream. Without an upstream, a committed record remains local-only under shared-context publication rules. Missing credentials or a failed observation blocks the operation; stop rather than retry or change authentication.
+ 
+-Confirmations persist before required idea publication. They remain pending until their exact saved proposal is present in the observed published idea snapshot. Existing published confirmations remain valid while later pending changes are saved. Public reads revalidate current meanings, destinations, and published confirmations. Only their successful projection checks concepts and returns `done` when covered equals total. `record.status` for converted ideas and result `status`, `counts`, and `coverage` come from this authority. Raw authored checkbox fields are not completion authority. Source bytes need no read-time rewrite. Read/list do not migrate history. Default list selects open; use `--status done`, `archived`, or `all` explicitly.
++Confirmations persist before required idea publication. They remain pending until their exact saved proposal is present in the observed published idea snapshot. Existing published confirmations remain valid while later pending changes are saved. Public reads revalidate current meanings, destinations, and published confirmations. For a parented ticket, destination proof also requires publication of the containing initiative membership, including when the two records use different stores. Local membership alone cannot complete coverage. This requires no initiative concept mapping and adds no parent to a parentless ticket. Only their successful projection checks concepts and returns `done` when covered equals total. `record.status` for converted ideas and result `status`, `counts`, and `coverage` come from this authority. Raw authored checkbox fields are not completion authority. Source bytes need no read-time rewrite. Read/list do not migrate history. Default list selects open; use `--status done`, `archived`, or `all` explicitly.
+ 
+-Destination failures return `persisted` when bytes remain. Required publication is not successful publication. A failure cannot confirm new coverage. Preserve pending proposals, prior valid links/confirmations, and exact saved partial state; report each saved record. Never infer success from a process exit.
++Destination failures return `persisted` and exact `persisted_records` with canonical references and hashes when bytes remain. A multi-record failure can leave inconsistent membership; reconcile it before further conversion. Required publication is not successful publication. A failure cannot confirm new coverage. Preserve pending proposals, prior valid links/confirmations, and exact saved partial state; report each saved record. Never infer success from a process exit.
+ 
+ ## Contract inventory
+ 
+diff --git a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/tasks/initiative.md b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/tasks/initiative.md
+index cee4c5ee..6e4821a2 100644
+--- a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/tasks/initiative.md
++++ b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/tasks/initiative.md
+@@ -23,6 +23,8 @@ Read the full specification, recorded discussion, and canonical children through
+ 
+ ## Child membership
+ 
++For Local Markdown additions, use `scripts/records.ts destination batch` with the complete `destinations` create/update requests. Ticket create accepts an optional existing initiative `parent`; update uses current destination hash and `planning: {parent: ...}`. The owner validates the proposed full graph and both membership sides before any write. It preserves unrelated index content and reports exact persisted records on partial failure. Scalar `records.ts update` does not authorize membership. Reparenting and removal retain their separate approval procedure. Idea conversions call the same writer through `coverage write` after their shared gate and breakdown approval.
++
+ 1. Resolve the initiative and every child ticket before writing. Verify unique IDs, existing parent records, and no hierarchy cycles. A child's direct `parent` must be the initiative ID, not a specification ticket. For existing hierarchical tickets, require explicit reparenting approval rather than flattening them.
+ 2. For Local Markdown, child `parent` fields and ticket links under the initiative's `## Tickets` must agree. Read both before adding, removing, or reparenting a child. Reject unrelated pre-existing inconsistencies instead of guessing which side is authoritative.
+ 3. Generate local Markdown links relative to the resolved initiative index and actual resolved ticket files, including when the collections use different local stores. Verify the resulting links through tracker discovery. Keep canonical shared-context references in operation results. Before publication, apply the shared-context access-boundary rules; do not expose private records through public URLs. If a cross-store link cannot remain valid at its publication destination, report that blocker rather than inventing a portable link or declaring success.
+diff --git a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts
+index b13e29fc..879de3c9 100644
+--- a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts
++++ b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts
+@@ -1,5 +1,5 @@
+ // Exercise conversion through public tracker owners, never source-text assertions.
+-import { afterEach, expect, test } from "bun:test";
++import { afterEach, expect, spyOn, test } from "bun:test";
+ import { execFileSync, spawnSync } from "node:child_process";
+ import { promises as fs } from "node:fs";
+ import os from "node:os";
+@@ -10,6 +10,7 @@ import { explorationOperation, type Selection } from "./explorations.ts";
+ import type { Grilling } from "./grilling.ts";
+ import { coverageOperation } from "./coverage.ts";
+ import { destinationOperation, markdown, readDestination } from "./destinations.ts";
++import { checkRecord, updateRecord } from "./record-migration.ts";
+ 
+ const roots: string[] = [];
+ const cli = fileURLToPath(new URL("./records.ts", import.meta.url));
+@@ -30,6 +31,9 @@ async function fixture() {
+   const idea = (result.ideas as Idea[])[0]!;
+   return { ...options, root, ref: idea.ref, idea };
+ }
++function approvedBreakdown(destinations: unknown[]) {
++  return { destinations, confirmation: { approved: true, question: "Approve these exact simulated slices and direct blockers?", answer: { text: "Yes, this complete breakdown.", source: "simulated-test-breakdown-approval" } } };
++}
+ async function read(f: Fixture): Promise<Idea> {
+   const result = await ideaOperation(f, "read", "notes");
+   const ideas = result.ideas as Idea[];
+@@ -37,7 +41,12 @@ async function read(f: Fixture): Promise<Idea> {
+ }
+ async function call(f: Fixture, operation: string, input: Record<string, unknown> = {}) {
+   const idea = await read(f);
+-  return coverageOperation(f, operation, { idea_ref: f.ref, invocation: "/to-spec", expected_sha256: idea.sha256, ...input });
++  const request: Record<string, unknown> = { idea_ref: f.ref, invocation: "/to-spec", expected_sha256: idea.sha256, ...input };
++  if (operation === "write" && request.invocation === "/to-tickets" && input.destination) {
++    Object.assign(request, { breakdown: approvedBreakdown([input.destination]) });
++    delete request.destination;
++  }
++  return coverageOperation(f, operation, request);
+ }
+ async function grill(f: Fixture, ids = ["keep", "reopen"], prefix = "grill") {
+   const prepared = await explorationOperation(f, "prepare", { idea_ref: f.ref, concept_ids: ids });
+@@ -74,6 +83,180 @@ async function confirm(f: Fixture, proposed: Record<string, unknown>) {
+   return call(f, "confirm", { proposal_id: (proposed.proposal as { id: string }).id, confirmation: { approved: true, question: "Do these exact saved records cover these concepts?", answer: { text: "Yes, all mappings in this proposal.", source: "simulated-test-coverage-confirmation" } } });
+ }
+ 
++function plannedTicket(id: string, blocked_by: string[] = [], parent?: string) {
++  return { operation: "create", kind: "ticket", id, record: { schemaVersion: "tracker-ticket/v2", id, title: id, work_status: "unclaimed", blocked_by, ...(parent ? { parent } : {}) }, body: "\n## What to build\n\nKeep and reopen notes.\n\n## Acceptance criteria\n\nPersist and reopen by canonical reference.\n\n## Comments\n\nKeep this ticket discussion.\n" };
++}
++
++test("mixed ticket breakdown is wholly gated before existing updates or new writes", async () => {
++  const f = await fixture();
++  await destinationOperation(f, "create", plannedTicket("existing"));
++  const before = await readDestination(f, "ticket", "existing");
++  const breakdown = approvedBreakdown([{ operation: "update", kind: "ticket", id: "existing", expected_sha256: before.sha256, sections: { "What to build": "Retain every note." } }, plannedTicket("new")]);
++  expect(await call(f, "write", { invocation: "/to-tickets", breakdown })).toMatchObject({ ok: false, persisted: false, affected_concepts: ["keep", "reopen"] });
++  expect((await readDestination(f, "ticket", "existing")).source).toBe(before.source);
++  await expect(readDestination(f, "ticket", "new")).rejects.toThrow();
++}, 30_000);
++
++test("ticket breakdown requires its own approval; a coverage answer does not disclose slices", async () => {
++  const f = await fixture(); await grill(f);
++  const destinations = [plannedTicket("new")];
++  for (const confirmation of [{ approved: false }, { approved: true, question: "Approve?", answer: { text: "", source: "simulated" } }]) {
++    await expect(call(f, "write", { invocation: "/to-tickets", breakdown: { destinations, confirmation } })).rejects.toThrow();
++  }
++  await expect(call(f, "write", { invocation: "/to-tickets", confirmation: approvedBreakdown([]).confirmation })).rejects.toThrow();
++  await expect(readDestination(f, "ticket", "new")).rejects.toThrow();
++}, 30_000);
++
++for (const scenario of ["duplicate", "self", "cycle", "missing", "ambiguous", "outside-cycle"] as const) test(`complete ticket breakdown rejects ${scenario} before any destination write`, async () => {
++  const f = await fixture();
++  let destinations = [plannedTicket("a"), plannedTicket("b", ["a"])];
++  if (scenario === "duplicate") destinations.push(plannedTicket("a"));
++  if (scenario === "self") destinations[0] = plannedTicket("a", ["a"]);
++  if (scenario === "cycle") destinations[0] = plannedTicket("a", ["b"]);
++  if (scenario === "missing") destinations[0] = plannedTicket("a", ["missing"]);
++  if (scenario === "outside-cycle") {
++    await destinationOperation(f, "create", plannedTicket("outside"));
++    await destinationOperation(f, "create", plannedTicket("existing", ["outside"]));
++    const outside = await readDestination(f, "ticket", "outside");
++    destinations = [plannedTicket("a", ["existing"])];
++    const update = { operation: "update", kind: "ticket", id: "outside", expected_sha256: outside.sha256, planning: { blocked_by: ["a"] } };
++    await expect(destinationOperation(f, "batch", { destinations: [...destinations, update] })).rejects.toThrow("cycle");
++  } else {
++    if (scenario === "ambiguous") {
++      await destinationOperation(f, "create", plannedTicket("outside"));
++      const saved = await readDestination(f, "ticket", "outside");
++      markdown(["-I", "raw", "-F", "raw", "-o", path.join(path.dirname(saved.path), "alias.md"), 'import "github.com/harehare/okf.mq" | .'], saved.source);
++      destinations[0] = plannedTicket("a", ["outside"]);
++    }
++    await expect(destinationOperation(f, "batch", { destinations })).rejects.toThrow(/unique|duplicate|cycle|not found|ambiguous/);
++  }
++  await expect(readDestination(f, "ticket", "a")).rejects.toThrow();
++  expect(await read(f)).toMatchObject({ status: "open", counts: { covered: 0 } });
++}, 30_000);
++
++test("mixed new and existing tickets join an existing initiative without changing work state, specification or siblings", async () => {
++  const f = await fixture(); await grill(f);
++  const initiative = destination();
++  initiative.record = { ...initiative.record, custom: { retained: true } } as typeof initiative.record;
++  await destinationOperation(f, "create", initiative);
++  await destinationOperation(f, "create", plannedTicket("sibling", [], "notes"));
++  await destinationOperation(f, "create", plannedTicket("existing"));
++  await updateRecord(f, "ticket", "existing", { fields: { work_status: "claimed" } });
++  const before = await readDestination(f, "initiative", "notes");
++  const sibling = await readDestination(f, "ticket", "sibling");
++  const existing = await readDestination(f, "ticket", "existing");
++  const breakdown = approvedBreakdown([
++    { operation: "update", kind: "ticket", id: "existing", expected_sha256: existing.sha256, sections: { "What to build": "Retain every note until explicit deletion." }, planning: { parent: "notes", sequence: 9 } },
++    { ...plannedTicket("new", ["existing"], "notes"), record: { ...plannedTicket("new", ["existing"], "notes").record, sequence: 1 } },
++  ]);
++  const result = await call(f, "write", { invocation: "/to-tickets", breakdown });
++  expect(result).toMatchObject({ ok: true, persisted: true });
++  expect(result.tickets).toEqual(expect.arrayContaining([expect.objectContaining({ id: "existing", state: "claimed", blocked_by: [] }), expect.objectContaining({ id: "new", state: "unclaimed", blocked_by: ["existing"] })]));
++  expect((result.tickets as { id: string }[]).filter(ticket => ticket.id === "existing")).toHaveLength(1);
++  const after = await readDestination(f, "initiative", "notes");
++  expect(after.source).toContain("retained: true");
++  expect(after.source).toContain("Keep notes and reopen by canonical reference.");
++  expect(after.source).toContain("Search is not required.");
++  expect(after.source).toContain("Preserve this discussion.");
++  expect((await readDestination(f, "ticket", "sibling")).source).toBe(sibling.source);
++  expect(after.source).toContain("- [sibling](../../tickets/sibling.md)");
++  expect(after.source).toContain("- [existing](../../tickets/existing.md)");
++  expect(after.source).toContain("- [new](../../tickets/new.md)");
++  expect(before.source).not.toContain("- [new]");
++  expect((await readDestination(f, "ticket", "existing")).source).toContain("Keep this ticket discussion.");
++  expect(await checkRecord(f, "initiative", "notes")).toMatchObject({ initiatives: [{ children: expect.arrayContaining([expect.objectContaining({ id: "sibling" }), expect.objectContaining({ id: "existing" }), expect.objectContaining({ id: "new" })]) }] });
++  expect(await read(f)).toMatchObject({ status: "open", counts: { covered: 0 } });
++}, 30_000);
++
++test("inconsistent or missing optional membership rejects the whole mixed plan", async () => {
++  const f = await fixture();
++  await destinationOperation(f, "create", destination());
++  const parent = await readDestination(f, "initiative", "notes");
++  markdown(["-I", "raw", "-F", "raw", "-o", parent.path, 'import "github.com/harehare/okf.mq" | .'], parent.source.replace("## Tickets\n", "## Tickets\n\n- [Missing](../../tickets/missing.md)\n"));
++  const corrupted = await fs.readFile(parent.path, "utf8");
++  for (const id of ["notes", "absent"]) {
++    await expect(destinationOperation(f, "batch", { destinations: [plannedTicket("new", [], id), plannedTicket("independent")] })).rejects.toThrow();
++    await expect(readDestination(f, "ticket", "independent")).rejects.toThrow();
++  }
++  expect(await fs.readFile(parent.path, "utf8")).toBe(corrupted);
++}, 30_000);
++
++test("partial membership write failure reports exactly persisted tickets and cannot complete coverage", async () => {
++  const f = await fixture(); await grill(f);
++  await destinationOperation(f, "create", destination());
++  const parent = await readDestination(f, "initiative", "notes");
++  const rename = fs.rename.bind(fs);
++  const failure = spyOn(fs, "rename").mockImplementation(async (from, to) => {
++    if (to === parent.path) throw new Error("simulated membership persistence failure");
++    await rename(from, to);
++  });
++  let result: Record<string, unknown>;
++  try {
++    result = await call(f, "write", { invocation: "/to-tickets", breakdown: approvedBreakdown([plannedTicket("new", [], "notes")]) });
++  } finally { failure.mockRestore(); }
++  expect(result!).toMatchObject({ ok: false, persisted: true, persisted_records: [{ id: "new" }], validation: { status: "failed" } });
++  expect(result!.references).toEqual([(result!.persisted_records as { ref: string }[])[0]!.ref]);
++  expect(await fs.readFile(parent.path, "utf8")).toBe(parent.source);
++  expect(await read(f)).toMatchObject({ status: "open", counts: { covered: 0 } });
++  await expect(call(f, "propose", { mappings: [{ concept_id: "keep", explanation: "Cannot cover invalid membership.", destinations: [{ kind: "ticket", id: "new", ref: (result!.references as string[])[0] }] }] })).rejects.toThrow();
++}, 30_000);
++
++for (const split of [false, true]) test(`ticket coverage requires published membership on both sides${split ? " across stores" : ""}`, async () => {
++  const f = await fixture(); await grill(f);
++  if (split) {
++    const routes = path.join(f.repository, ".context-routes.toml");
++    await fs.writeFile(routes, (await fs.readFile(routes, "utf8")).replace('[records.tickets]\nadapter = "markdown"\nstore = "shared"', '[records.tickets]\nadapter = "markdown"\nstore = "repository"'));
++  }
++  await destinationOperation(f, "create", destination());
++  await destinationOperation(f, "create", plannedTicket("member", [], "notes"));
++  const parent = await readDestination(f, "initiative", "notes");
++  const child = await readDestination(f, "ticket", "member");
++  const git = (root: string, ...args: string[]) => execFileSync("git", ["-C", root, ...args], { stdio: "pipe" });
++  for (const root of new Set([parent.root, child.root])) {
++    git(root, "init", "-q"); git(root, "config", "user.email", "fixture@example.invalid"); git(root, "config", "user.name", "Fixture");
++  }
++  git(child.root, "add", path.relative(child.root, child.path)); git(child.root, "commit", "-qm", "publish ticket only");
++  const mappings = ["keep", "reopen"].map(concept_id => ({ concept_id, explanation: "The member ticket covers this concept.", destinations: [{ kind: "ticket", id: "member", ref: child.ref }] }));
++  expect((await readDestination(f, "ticket", "member")).publication).toMatchObject({ status: "required", membership: [{ status: "required" }] });
++  expect(await call(f, "propose", { invocation: "/to-tickets", mappings })).toMatchObject({ ok: false, persisted: false, publication: { status: "required" } });
++  expect(await read(f)).toMatchObject({ status: "open", counts: { covered: 0 } });
++  git(parent.root, "add", path.relative(parent.root, parent.path)); git(parent.root, "commit", "-qm", "publish initiative membership");
++  const proposed = await call(f, "propose", { invocation: "/to-tickets", mappings });
++  expect(proposed).toMatchObject({ ok: true });
++  await confirm(f, proposed);
++  git(parent.root, "add", "."); git(parent.root, "commit", "-qm", "publish confirmed idea");
++  expect(await read(f)).toMatchObject({ status: "done", counts: { covered: 2 } });
++  const current = await readDestination(f, "initiative", "notes");
++  await destinationOperation(f, "update", { kind: "initiative", id: "notes", expected_sha256: current.sha256, sections: { Solution: "Retain and reopen notes with the same child membership." } });
++  expect(await read(f)).toMatchObject({ status: "open", counts: { covered: 0 } });
++  git(parent.root, "add", path.relative(parent.root, parent.path)); git(parent.root, "commit", "-qm", "publish updated parent");
++  expect(await read(f)).toMatchObject({ status: "done", counts: { covered: 2 } });
++}, 30_000);
++
++test("adding a missing specification section preserves frontmatter, existing intent and discussion", async () => {
++  const f = await fixture();
++  const ticket = plannedTicket("existing");
++  ticket.body = "\n## What to build\nKeep the existing fixture intent.\n\n## Comments\nKeep the existing discussion.\n";
++  await destinationOperation(f, "create", ticket);
++  const before = await readDestination(f, "ticket", "existing");
++  const result = await destinationOperation(f, "update", { kind: "ticket", id: "existing", expected_sha256: before.sha256, sections: { "Acceptance criteria": "Reopen the retained canonical record." } });
++  expect(result).toMatchObject({ ok: true, tickets: [{ id: "existing", state: "unclaimed" }] });
++  const saved = await readDestination(f, "ticket", "existing");
++  expect(saved.source).toContain(before.source);
++  expect(saved.source).toContain("## Acceptance criteria\n\nReopen the retained canonical record.");
++}, 30_000);
++
++test("public ticket batch CLI preserves operation identity, parentless status and fresh discovery", async () => {
++  const f = await fixture();
++  const request = path.join(f.root, "batch.json");
++  await fs.writeFile(request, JSON.stringify({ destinations: [plannedTicket("first"), plannedTicket("second", ["first"])] }));
++  const result = spawnSync(cli, ["destination", "batch", "--repository", f.repository, "--shared-context-base", f.sharedContextBase, "--request", request], { encoding: "utf8" });
++  expect(result.status).toBe(0);
++  expect(JSON.parse(result.stdout)).toMatchObject({ operation: "destination batch", ok: true, tickets: [{ id: "first", state: "unclaimed" }, { id: "second", state: "unclaimed", blocked_by: ["first"] }], initiatives: [] });
++  expect((await readDestination(f, "ticket", "first")).source).not.toContain("parent:");
++  expect((await checkRecord(f, "ticket", "second")).graph).toContain("first");
++}, 30_000);
++
+ for (const kind of ["initiative", "ticket"] as const) test(`all-concept gate blocks ${kind} writes and partial selections without destination mutation`, async () => {
+   const f = await fixture();
+   const input = destination(kind);
+diff --git a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.ts b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.ts
+index e374d248..f1aedfd4 100644
+--- a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.ts
++++ b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.ts
+@@ -98,6 +98,14 @@ export async function coverageOperation(options: Options, operation: string, req
+       return { ok: false, affected_concepts: affected, persisted: false, changes: null, validation: { status: "blocked", details: [`Complete grilling and confirm all clarification resolutions for: ${affected.join(", ")}. Destinations remain unchanged. Do not start grilling automatically.`] } };
+     }
+     if (operation === "write") {
++      if (input.invocation === "/to-tickets") {
++        const breakdown = object(input.breakdown);
++        const confirmation = object(breakdown.confirmation);
++        const answer = object(confirmation.answer);
++        if (confirmation.approved !== true || [confirmation.question, answer.text, answer.source].some(value => typeof value !== "string" || !value.trim())) throw new Error("Ticket publication requires genuine approval of the complete disclosed breakdown, separate from coverage confirmation");
++        if (!Array.isArray(breakdown.destinations) || !breakdown.destinations.length || breakdown.destinations.some(value => object(value).kind !== "ticket")) throw new Error("/to-tickets writes the complete approved ticket breakdown, with optional existing initiative membership");
++        return await destinationOperation(options, "batch", { destinations: breakdown.destinations });
++      }
+       const destination = object(input.destination);
+       if (input.invocation === "/to-spec" && destination.kind !== "initiative") throw new Error("/to-spec writes an initiative");
+       if (!["create", "update"].includes(String(destination.operation))) throw new Error("Select a normal destination create or update operation");
+diff --git a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts
+index 7b0231b7..729831b2 100644
+--- a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts
++++ b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts
+@@ -2,16 +2,17 @@
+ import { spawnSync } from "node:child_process";
+ import { createHash, randomUUID } from "node:crypto";
+ import { promises as fs, realpathSync } from "node:fs";
++import type { FileHandle } from "node:fs/promises";
+ import path from "node:path";
+ import { fileURLToPath } from "node:url";
+ import { parseDocument, stringify } from "yaml@^2.8.1";
+ import { resolveSharedContext, resolveContextRecord, type ResolvedRecord } from "../../../../agent-core/skills/shared-context/scripts/shared-context/lib.ts";
+ import { validateStorePath } from "../../../../agent-core/skills/shared-context/scripts/shared-context/layout.ts";
+-import { checkRecord, validateDestinationCandidate, type Options } from "./record-migration.ts";
++import { checkRecord, validateDestinationCandidates, type Options } from "./record-migration.ts";
+ import { assertRecord } from "./record-schema.ts";
+ 
+ const lockfile = fileURLToPath(new URL("../mq.lock", import.meta.url));
+-export type Destination = { kind: "initiative" | "ticket"; id: string; ref: string; path: string; root: string; sha256: string; source: string; publication: { status: string; commit?: string; remote?: string } };
++export type Destination = { kind: "initiative" | "ticket"; id: string; ref: string; path: string; root: string; sha256: string; source: string; records: { initiatives: Record<string, unknown>[]; tickets: Record<string, unknown>[] }; publication: { status: string; commit?: string; remote?: string; membership?: { ref: string; status: string }[] } };
+ export function digest(source: string): string { return createHash("sha256").update(source).digest("hex"); }
+ export async function recordTarget(options: Options, kind: "idea" | "initiative" | "ticket" | "alignment", id?: string): Promise<ResolvedRecord> {
+   const context = await resolveSharedContext(async (command, args, cwd) => {
+@@ -78,62 +79,173 @@ export async function readDestination(options: Options, kind: "initiative" | "ti
+   await validateStorePath(target.root!, path.relative(target.root!, filename));
+   const source = await fs.readFile(filename, "utf8");
+   const record = (checked[kind === "initiative" ? "initiatives" : "tickets"] as { ref: string }[])[0]!;
+-  return { kind, id, ref: record.ref, path: filename, root: target.root!, sha256: digest(source), source, publication: publication(target.root!, filename, source) };
++  const observed = publication(target.root!, filename, source);
++  if (kind === "ticket") {
++    let parent = fields(source).parent;
++    const visited = new Set([id]);
++    while (typeof parent === "string" && parent) {
++      if (visited.has(parent)) throw new Error("Ticket parent membership contains a cycle");
++      visited.add(parent);
++      const initiative = await recordTarget(options, "initiative", parent);
++      const index = path.join(initiative.path!, "index.md");
++      await validateStorePath(initiative.root!, path.relative(initiative.root!, index));
++      let parentSource: string;
++      try { parentSource = await fs.readFile(index, "utf8"); }
++      catch (error) {
++        if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
++        const ancestor = await recordTarget(options, "ticket", parent);
++        await validateStorePath(ancestor.root!, path.relative(ancestor.root!, ancestor.path!));
++        parent = fields(await fs.readFile(ancestor.path!, "utf8")).parent;
++        continue;
++      }
++      // Local membership is not enough: the initiative side must also be published.
++      const membership = publication(initiative.root!, index, parentSource);
++      observed.membership = [{ ref: `${initiative.ref}/index.md`, status: membership.status }];
++      if (membership.status === "required") observed.status = "required";
++      break;
++    }
++  }
++  return { kind, id, ref: record.ref, path: filename, root: target.root!, sha256: digest(source), source, records: { initiatives: checked.initiatives as Record<string, unknown>[], tickets: checked.tickets as Record<string, unknown>[] }, publication: observed };
++}
++
++type Candidate = { kind: "initiative" | "ticket"; id: string; ref: string; path: string; root: string; source: string; before?: Destination };
++const markdownHelper = fileURLToPath(new URL("./record-markdown.mq", import.meta.url));
++function fields(source: string): Record<string, unknown> {
++  return JSON.parse(markdown(["-I", "raw", "-F", "json", 'import "github.com/harehare/okf.mq" | okf::okf_parse(.)["frontmatter"]'], source));
++}
++function rewrite(source: string, operation: string, name: string, value: unknown): string {
++  return markdown(["-I", "raw", "-F", "raw", "--argjson", name, JSON.stringify(value), "--argjson", "operation", JSON.stringify(operation), "--from-file", markdownHelper], source);
+ }
+ 
+ export async function destinationOperation(options: Options, operation: string, request: unknown): Promise<Record<string, unknown>> {
+   const input = object(request);
+-  if (!["initiative", "ticket"].includes(String(input.kind)) || typeof input.id !== "string") throw new Error("Select destination kind and id");
+-  const kind = input.kind as "initiative" | "ticket";
+-  const id = input.id;
+   const alignment = await recordTarget(options, "alignment");
+   const configuration = path.join(alignment.path!, "docs/agents/issue-tracker.md");
+   await validateStorePath(alignment.root!, path.relative(alignment.root!, configuration));
+-  const definition = JSON.parse(markdown(["-I", "raw", "-F", "json", 'import "github.com/harehare/okf.mq" | okf::okf_parse(.)["frontmatter"]'], await fs.readFile(configuration, "utf8")));
+-  if (definition.backend !== "local-markdown") throw new Error("Use the configured backend's native destination mapping; no Local Markdown fallback is authorized");
+-  if (operation === "read") return { ok: true, destination: await readDestination(options, kind, id), changes: null };
+-  if (!["create", "update"].includes(operation)) throw new Error("Unsupported destination operation");
+-  const target = await recordTarget(options, kind, id);
+-  const filename = kind === "initiative" ? path.join(target.path!, "index.md") : target.path!;
+-  await validateStorePath(target.root!, path.relative(target.root!, filename));
+-  await fs.mkdir(path.dirname(filename), { recursive: true });
+-  const lock = await fs.open(`${filename}.lock`, "wx");
+-  let persisted = false;
+-  try {
+-    let source: string;
++  if (fields(await fs.readFile(configuration, "utf8")).backend !== "local-markdown") throw new Error("Use the configured backend's native destination mapping; no Local Markdown fallback is authorized");
++  if (operation === "read") {
++    if (!["initiative", "ticket"].includes(String(input.kind)) || typeof input.id !== "string") throw new Error("Select destination kind and id");
++    return { ok: true, destination: await readDestination(options, input.kind as "initiative" | "ticket", input.id), changes: null };
++  }
++  if (!["create", "update", "batch"].includes(operation)) throw new Error("Unsupported destination operation");
++  const requests = operation === "batch" ? input.destinations : [{ ...input, operation }];
++  if (!Array.isArray(requests) || !requests.length) throw new Error("Supply the complete nonempty destination breakdown");
++  const candidates = new Map<string, Candidate>();
++  const memberships = new Map<string, Candidate[]>();
++  for (const value of requests) {
++    const item = object(value);
++    if (!["initiative", "ticket"].includes(String(item.kind)) || typeof item.id !== "string" || !["create", "update"].includes(String(item.operation))) throw new Error("Select destination kind, id and create or update");
++    const kind = item.kind as Candidate["kind"];
++    const id = item.id;
++    const target = await recordTarget(options, kind, id);
++    const filename = kind === "initiative" ? path.join(target.path!, "index.md") : target.path!;
++    await validateStorePath(target.root!, path.relative(target.root!, filename));
++    if (candidates.has(filename)) throw new Error("Select unique destinations; duplicate destination in breakdown");
+     let before: Destination | undefined;
+-    if (operation === "create") {
+-      const fields = object(input.record);
+-      assertRecord(fields, kind, { expectedId: id });
+-      if (fields.schemaVersion !== `tracker-${kind}/v2`) throw new Error("Create requires the current destination schema");
+-      if (kind === "ticket" && fields.parent !== undefined) throw new Error("Use the coordinated membership owner to create a parented ticket");
+-      if (typeof input.body !== "string" || !input.body.trim()) throw new Error("Supply the complete destination specification");
+-      source = `---\n${stringify(fields)}---\n${input.body}`;
++    let source: string;
++    let record: Record<string, unknown>;
++    if (item.operation === "create") {
++      try { await fs.lstat(filename); throw new Error("Destination already exists; explicitly approve an update"); }
++      catch (error) { if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error; }
++      record = object(item.record);
++      assertRecord(record, kind, { expectedId: id });
++      if (record.schemaVersion !== `tracker-${kind}/v2`) throw new Error("Create requires the current destination schema");
++      if (kind === "ticket" && record.work_status !== "unclaimed") throw new Error("New planned tickets must remain unclaimed");
++      if (typeof item.body !== "string" || !item.body.trim()) throw new Error("Supply the complete destination specification");
++      source = `---\n${stringify(record)}---\n${item.body}`;
+     } else {
+       before = await readDestination(options, kind, id);
+-      if (input.expected_sha256 !== before.sha256) throw new Error("Destination changed; read it before updating");
+-      const fields = JSON.parse(markdown(["-I", "raw", "-F", "json", 'import "github.com/harehare/okf.mq" | okf::okf_parse(.)["frontmatter"]'], before.source));
+-      if (fields.schemaVersion !== `tracker-${kind}/v2`) throw new Error("Legacy destination changes require the normal explicit upgrade procedure");
+-      const sections = object(input.sections);
+-      if (!Object.keys(sections).length || Object.entries(sections).some(([heading, text]) => !heading.trim() || /[\r\n]/.test(heading) || ["Tickets", "Comments"].includes(heading) || typeof text !== "string" || !text.trim())) throw new Error("Update named specification sections only; preserve Tickets and Comments");
+-      source = markdown(["-I", "raw", "-F", "raw", "--argjson", "sections", JSON.stringify(sections), "--argjson", "operation", '"sections"', "--from-file", fileURLToPath(new URL("./record-markdown.mq", import.meta.url))], before.source);
++      if (item.expected_sha256 !== before.sha256) throw new Error("Destination changed; read it before updating");
++      record = fields(before.source);
++      if (record.schemaVersion !== `tracker-${kind}/v2`) throw new Error("Legacy destination changes require the normal explicit upgrade procedure");
++      source = before.source;
++      if (item.sections !== undefined) {
++        const sections = object(item.sections);
++        if (!Object.keys(sections).length || Object.entries(sections).some(([heading, text]) => !heading.trim() || /[\r\n]/.test(heading) || ["Tickets", "Comments"].includes(heading) || typeof text !== "string" || !text.trim())) throw new Error("Update named specification sections only; preserve Tickets and Comments");
++        source = rewrite(source, "sections", "sections", sections);
++      }
++      if (item.planning !== undefined) {
++        const planning = object(item.planning);
++        if (kind !== "ticket" || !Object.keys(planning).length || Object.keys(planning).some(key => !["parent", "sequence", "blocked_by"].includes(key))) throw new Error("Planning updates accept ticket parent, sequence and direct blockers only");
++        if (planning.parent !== undefined && record.parent !== undefined && planning.parent !== record.parent) throw new Error("Existing hierarchy requires separately approved reparenting; conversion preserves it");
++        // The YAML owner keeps comments, unknown metadata and existing work state.
++        const envelope = JSON.parse(markdown(["-I", "raw", "-F", "json", "--argjson", "operation", '"envelope"', "--from-file", markdownHelper], source)) as { frontmatter: string };
++        const document = parseDocument(envelope.frontmatter);
++        for (const [key, value] of Object.entries(planning)) document.set(key, value);
++        source = rewrite(source, "frontmatter", "yamlSource", document.toString());
++        record = { ...record, ...planning };
++        assertRecord(record, kind, { expectedId: id });
++      }
++      if (item.sections === undefined && item.planning === undefined) throw new Error("Select specification sections or planning changes");
++    }
++    const candidate: Candidate = { kind, id, ref: kind === "initiative" ? `${target.ref}/index.md` : target.ref, path: filename, root: target.root!, source, before };
++    candidates.set(filename, candidate);
++    if (kind === "ticket" && typeof record.parent === "string" && (!before || fields(before.source).parent !== record.parent)) {
++      const children = memberships.get(record.parent) ?? [];
++      children.push(candidate);
++      memberships.set(record.parent, children);
++    }
++  }
++  for (const [id, children] of memberships) {
++    // Conversion can join an existing initiative; creating an implicit parent is never authorized.
++    const before = await readDestination(options, "initiative", id);
++    if (fields(before.source).schemaVersion !== "tracker-initiative/v2") throw new Error("Upgrade the existing initiative through its owner before membership changes");
++    const existing = candidates.get(before.path);
++    const parent: Candidate = existing ?? { ...before, before };
++    parent.source = rewrite(parent.source, "membership", "entries", children.map(child => ({
++      text: String(fields(child.source).title),
++      url: path.relative(path.dirname(before.path), child.path).split(path.sep).join("/"),
++    })));
++    candidates.set(parent.path, parent);
++  }
++  const selected = [...candidates.values()];
++  await validateDestinationCandidates(options, selected);
++  const locks: { file: string; handle: FileHandle }[] = [];
++  const persisted: { kind: string; id: string; ref: string; sha256: string }[] = [];
++  const changes = { fields: {} as Record<string, unknown>, dependency_edges_added: [] as { from: string; to: string }[], dependency_edges_removed: [] as { from: string; to: string }[] };
++  for (const item of selected) {
++    changes.fields[item.ref] = { operation: item.before ? "update" : "create", before_sha256: item.before?.sha256 ?? null, after_sha256: digest(item.source) };
++    if (item.kind === "ticket") {
++      const previous = (item.before ? fields(item.before.source).blocked_by : []) as string[];
++      const next = fields(item.source).blocked_by as string[];
++      for (const to of next) if (!previous.includes(to)) changes.dependency_edges_added.push({ from: item.id, to });
++      for (const to of previous) if (!next.includes(to)) changes.dependency_edges_removed.push({ from: item.id, to });
+     }
+-    await validateDestinationCandidate(options, kind, id, source);
+-    const temporary = `${filename}.${randomUUID()}.tmp`;
+-    try {
+-      markdown(["-I", "raw", "-F", "raw", "--no-clobber", "-o", temporary, 'import "github.com/harehare/okf.mq" | .'], source);
+-      await validateStorePath(target.root!, path.relative(target.root!, filename));
+-      if (before) {
+-        if (digest(await fs.readFile(filename, "utf8")) !== before.sha256) throw new Error("Destination changed during update");
+-        await fs.rename(temporary, filename);
+-      } else await fs.link(temporary, filename);
+-      persisted = true;
+-    } finally { await fs.rm(temporary, { force: true }); }
+-    const destination = await readDestination(options, kind, id);
+-    const checked = await checkRecord(options, kind, id);
+-    return { ok: true, persisted, destination, initiatives: checked.initiatives, tickets: checked.tickets, validation: checked.validation, changes: { fields: { [destination.ref]: { operation } }, dependency_edges_added: [], dependency_edges_removed: [] }, publication: destination.publication };
++  }
++  try {
++    for (const item of [...selected].sort((a, b) => a.path.localeCompare(b.path))) {
++      await fs.mkdir(path.dirname(item.path), { recursive: true });
++      locks.push({ file: `${item.path}.lock`, handle: await fs.open(`${item.path}.lock`, "wx") });
++    }
++    // Check every snapshot before the first write, then again at each write boundary.
++    for (const item of selected) if (item.before && digest(await fs.readFile(item.path, "utf8")) !== item.before.sha256) throw new Error("Destination changed during transaction");
++    for (const item of selected) {
++      const temporary = `${item.path}.${randomUUID()}.tmp`;
++      try {
++        markdown(["-I", "raw", "-F", "raw", "--no-clobber", "-o", temporary, 'import "github.com/harehare/okf.mq" | .'], item.source);
++        await validateStorePath(item.root, path.relative(item.root, item.path));
++        if (item.before) {
++          if (digest(await fs.readFile(item.path, "utf8")) !== item.before.sha256) throw new Error("Destination changed during update");
++          await fs.rename(temporary, item.path);
++        } else await fs.link(temporary, item.path);
++        persisted.push({ kind: item.kind, id: item.id, ref: item.ref, sha256: digest(item.source) });
++      } finally { await fs.rm(temporary, { force: true }); }
++    }
++    const destinations: Destination[] = [];
++    const initiatives: Record<string, unknown>[] = [];
++    const tickets: Record<string, unknown>[] = [];
++    for (const item of selected) {
++      const destination = await readDestination(options, item.kind, item.id);
++      destinations.push(destination);
++      for (const record of destination.records.initiatives) if (!initiatives.some(saved => saved.id === record.id)) initiatives.push(record);
++      for (const record of destination.records.tickets) if (!tickets.some(saved => saved.id === record.id)) tickets.push(record);
++    }
++    const required = destinations.some(item => item.publication.status === "required");
++    return { ok: true, persisted: true, persisted_records: persisted, destinations, ...(operation !== "batch" ? { destination: destinations[0] } : {}), initiatives, tickets, changes, validation: { status: "passed", details: ["Complete membership and direct dependency graph validated before writes and through normal discovery afterward. Conversion requires separate publication and coverage confirmation."] }, publication: { status: required ? "required" : destinations.every(item => item.publication.status === "published") ? "published" : "local-only", details: destinations.map(item => `${item.ref}: ${item.publication.status}`) } };
+   } catch (error) {
+-    if (!persisted) throw error;
+-    return { ok: false, persisted, references: [kind === "initiative" ? `${target.ref}/index.md` : target.ref], error: error instanceof Error ? error.message : String(error), validation: { status: "failed", details: ["Destination remains persisted; readback or publication failed. No coverage was recorded."] } };
+-  } finally { await lock.close(); await fs.unlink(`${filename}.lock`); }
++    if (!persisted.length) throw error;
++    return { ok: false, persisted: true, persisted_records: persisted, references: persisted.map(item => item.ref), changes: { ...changes, fields: Object.fromEntries(persisted.map(item => [item.ref, changes.fields[item.ref]])), dependency_edges_added: changes.dependency_edges_added.filter(edge => persisted.some(item => item.kind === "ticket" && item.id === edge.from)), dependency_edges_removed: changes.dependency_edges_removed.filter(edge => persisted.some(item => item.kind === "ticket" && item.id === edge.from)) }, error: error instanceof Error ? error.message : String(error), validation: { status: "failed", details: ["Exact saved records remain persisted. Readback, membership or publication did not complete. No coverage was recorded; inspect and reconcile these records before retrying."] } };
++  } finally {
++    for (const lock of locks.reverse()) { await lock.handle.close(); await fs.unlink(lock.file); }
++  }
+ }
+diff --git a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
+index b5e0dbee..e7980fd7 100644
+--- a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
++++ b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
+@@ -91,15 +91,25 @@ def specification_sections(source, sections):
+     | if (len(selected) > 1): error("Ambiguous specification section")
+       elif (len(selected) == 0): current + newline + "## " + heading + newline + newline + sections[heading] + newline
+       else:
+-        let selected_heading = selected[0]
+-        | let start = selected_heading.line - 1
+-        | let following = filter(headings, fn(node): node.line - 1 > start;)
+-        | let next_heading = following[0]
+-        | let finish = if (len(following) == 0): len(lines) else: next_heading.line - 1
+-        | join(slice(lines, 0, start + 1) + ["", sections[heading], ""] + skip(lines, finish), newline)
++        do
++          let selected_heading = selected[0]
++          | let start = selected_heading.line - 1
++          | let following = filter(headings, fn(node): !is_none(node) && node.line - 1 > start;)
++          | let next_heading = following[0]
++          | let finish = if (len(following) == 0): len(lines) else: next_heading.line - 1
++          | join(slice(lines, 0, start + 1) + ["", sections[heading], ""] + skip(lines, finish), newline)
++        end
+   ;)
+ end
+ 
++def envelope(source):
++  let newline = if (contains(source, "\r\n")): "\r\n" else: "\n"
++  | let lines = split(source, newline)
++  | let close = if (lines[0] == "---"): find_index(skip(lines, 1), fn(line): line == "---";) + 1 else: -1
++  | if (close < 1): error("Update requires a leading YAML frontmatter block")
++    else: {frontmatter: join(slice(lines, 1, close), newline), body: join(skip(lines, close + 1), newline), newline: newline}
++end
++
+ if (operation == "inspect"):
+   inspect(.)
+ elif (operation == "stamp"):
+@@ -110,5 +120,13 @@ elif (operation == "membership"):
+   membership(., entries)
+ elif (operation == "sections"):
+   specification_sections(., sections)
++elif (operation == "envelope"):
++  envelope(.)
++elif (operation == "frontmatter"):
++  do
++    let doc = envelope(.)
++    | let newline = doc["newline"]
++    | "---" + newline + replace(yamlSource, "\n", newline) + "---" + newline + doc["body"]
++  end
+ else:
+   error("Unknown Markdown operation")
+diff --git a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts
+index 90ffc04c..67e30593 100644
+--- a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts
++++ b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts
+@@ -251,8 +251,11 @@ export async function checkRecord(options: Options, kind: "ticket" | "initiative
+ 
+ function dependencyReader(env: Environment, documents: Document[]): LoadTicket {
+   return async (ticketId) => {
+-    const record = documents.find((candidate) => within(requiredPath(env.tickets), candidate.path) && candidate.fields.id === ticketId);
++    const matches = documents.filter((candidate) => within(requiredPath(env.tickets), candidate.path) && candidate.fields.id === ticketId);
++    if (matches.length > 1) throw new Error(`Dependency ticket ${ticketId} is ambiguous`);
++    const record = matches[0];
+     if (!record) throw new Error(`Dependency ticket ${ticketId} was not found`);
++    if (record.path !== path.join(requiredPath(env.tickets), `${ticketId}.md`)) throw new Error(`Dependency ticket ${ticketId} has a noncanonical path`);
+     assertRecord(record.fields, "ticket", { allowLegacy: true });
+     const blockers = record.fields.blocked_by ?? [];
+     if (!Array.isArray(blockers) || blockers.some((blocker) => typeof blocker !== "string")) throw new Error("Legacy dependency blocked_by must be a list of ticket IDs");
+@@ -260,25 +263,32 @@ function dependencyReader(env: Environment, documents: Document[]): LoadTicket {
+   };
+ }
+ 
+-// Destination writers validate proposed content through the same complete membership reader.
+-export async function validateDestinationCandidate(options: Options, kind: "ticket" | "initiative", id: string, source: string): Promise<RecordProjection> {
++// Validate the whole proposed transaction without exposing a half-written membership.
++export async function validateDestinationCandidates(options: Options, candidates: { kind: "ticket" | "initiative"; id: string; source: string }[]): Promise<void> {
+   const env = await environment(options);
+-  const target = await resolveContextRecord(env.context, { kind, id });
+-  const artifact = kind === "initiative" ? path.join(requiredPath(target), "index.md") : requiredPath(target);
+-  await validateStorePath(target.root!, path.relative(target.root!, artifact));
+-  const inspected = inspect(source);
+-  const fields = inspected.fields;
+-  assertRecord(fields, kind, { expectedId: id });
+-  if (fields.schemaVersion !== (kind === "initiative" ? INITIATIVE_SCHEMA : TICKET_SCHEMA)) throw new Error("Candidate writes require the current destination schema");
+-  const projection = await recordResult(env, kind, fields, target, artifact, source);
+-  const children = projection.initiatives[0]?.children as { id: string }[] | undefined;
+-  const roots = kind === "ticket" ? [id] : children!.map(child => child.id);
+-  if (roots.length) {
+-    const documents = (await discover(env)).filter(document => document.path !== artifact);
+-    documents.push({ path: artifact, root: target.root!, ref: reference(target, artifact), text: source, ...inspected });
+-    await buildDependencyForest(roots, dependencyReader(env, documents));
++  const documents = await discover(env);
++  const selected = new Map<string, { kind: "ticket" | "initiative"; target: ResolvedRecord; document: Document }>();
++  for (const { kind, id, source } of candidates) {
++    const target = await resolveContextRecord(env.context, { kind, id });
++    const artifact = kind === "initiative" ? path.join(requiredPath(target), "index.md") : requiredPath(target);
++    if (selected.has(artifact)) throw new Error("Select unique destination identities");
++    await validateStorePath(target.root!, path.relative(target.root!, artifact));
++    const inspected = inspect(source);
++    assertRecord(inspected.fields, kind, { expectedId: id });
++    if (inspected.fields.schemaVersion !== (kind === "initiative" ? INITIATIVE_SCHEMA : TICKET_SCHEMA)) throw new Error("Candidate writes require the current destination schema");
++    const document = { path: artifact, root: target.root!, ref: reference(target, artifact), text: source, ...inspected };
++    const index = documents.findIndex(item => item.path === artifact);
++    if (index === -1) documents.push(document);
++    else documents[index] = document;
++    selected.set(artifact, { kind, target, document });
+   }
+-  return projection;
++  const roots = new Set<string>();
++  for (const { kind, target, document } of selected.values()) {
++    const projection = await recordResult(env, kind, document.fields, target, document.path, document.text, documents);
++    if (kind === "ticket") roots.add(String(document.fields.id));
++    else for (const child of projection.initiatives[0]!.children as { id: string }[]) roots.add(child.id);
++  }
++  if (roots.size) await buildDependencyForest([...roots], dependencyReader(env, documents));
+ }
+ 
+ export async function updateRecord(options: Options, kind: "ticket" | "initiative", id: string, request: unknown): Promise<Record<string, unknown>> {
+@@ -344,13 +354,13 @@ export async function upgradeRecords(options: Options, artifacts: unknown): Prom
+   return { schemaVersion: RESULT_SCHEMA, operation: "upgrade", backend: "local-markdown", ok: upgraded.status === "completed", initiatives, tickets, upgrade: upgraded, changes: changed.length ? { fields: Object.fromEntries(changed.map((result) => [result.artifact, { from: "from" in result ? result.from : null, to: "to" in result ? result.to : null }])), dependency_edges_added: [], dependency_edges_removed: [] } : null, validation: { status: upgraded.status === "completed" ? "passed" : upgraded.status, details: upgraded.results.filter((result) => result.status === "failed").flatMap((result) => "error" in result ? [result.error] : result.cleanup_errors ?? []) }, publication: changed.length ? { status: "required", details: ["Each item commits independently; publish all changed records. Failed items are not represented as upgraded."] } : null, rendered: null };
+ }
+ 
+-async function recordResult(env: Environment, kind: "ticket" | "initiative", fields: Record<string, unknown>, target: ResolvedRecord, artifact: string, sourceOverride: string | null = null): Promise<RecordProjection> {
++async function recordResult(env: Environment, kind: "ticket" | "initiative", fields: Record<string, unknown>, target: ResolvedRecord, artifact: string, sourceOverride: string | null = null, documents?: Document[]): Promise<RecordProjection> {
+   const expectedId = kind === "ticket" ? path.basename(artifact, ".md") : path.basename(path.dirname(artifact));
+   assertRecord(fields, kind, { allowLegacy: true, expectedId });
+   if (fields.id !== expectedId) throw new Error("Record identity does not match its canonical path.");
+   const record = { id: String(fields.id), title: String(fields.title), ref: reference(target, artifact) };
+   if (kind === "ticket") {
+-    await validateTicketParent(env, fields);
++    await validateTicketParent(env, fields, documents);
+     return { initiatives: [], tickets: [{ ...record, state: fields.work_status, blocked_by: fields.blocked_by }] };
+   }
+   const links = mq<{ url: string }[]>(`import "section" | let source = if (is_none(sourceOverride)): read_file(filename) else: sourceOverride | let doc = okf::okf_parse(source) | ${INITIATIVE_LINKS_QUERY}`, "", { filename: artifact, sourceOverride }, path.dirname(artifact), false);
+@@ -362,13 +372,15 @@ async function recordResult(env: Environment, kind: "ticket" | "initiative", fie
+       throw new Error("Initiative membership must link to a canonical ticket in the resolved live collection");
+     }
+     await validateStorePath(env.tickets.root!, path.relative(env.tickets.root!, filename));
+-    const child = inspect(mq<string>("read_file(filename)", "", { filename }, path.dirname(filename), false)).fields;
++    const child = documents ? requiredDocument(documents, filename).fields : inspect(mq<string>("read_file(filename)", "", { filename }, path.dirname(filename), false)).fields;
+     assertRecord(child, "ticket", { allowLegacy: true, expectedId: path.basename(filename, ".md") });
+     if (typeof child.id !== "string" || child.parent !== fields.id) throw new Error("Initiative membership does not match the ticket's id and direct parent");
+     children.push({ id: child.id, ref: reference(env.tickets, filename) });
+   }
+   const ticketRoot = requiredPath(env.tickets);
+-  const direct = await exists(ticketRoot) ? mq<{ path: string; fields: Record<string, unknown> }[]>('map(walk_files(root, "*.md"), fn(file): {path: file, fields: okf::okf_parse(read_file(root + "/" + file))["frontmatter"]};)', "", { root: ticketRoot }, ticketRoot, false).filter(row => row.fields.parent === fields.id) : [];
++  const direct = documents
++    ? documents.filter(row => path.dirname(row.path) === ticketRoot && row.fields.parent === fields.id)
++    : await exists(ticketRoot) ? mq<{ path: string; fields: Record<string, unknown> }[]>('map(walk_files(root, "*.md"), fn(file): {path: file, fields: okf::okf_parse(read_file(root + "/" + file))["frontmatter"]};)', "", { root: ticketRoot }, ticketRoot, false).filter(row => row.fields.parent === fields.id) : [];
+   for (const row of direct) {
+     assertRecord(row.fields, "ticket", { allowLegacy: true, expectedId: path.basename(row.path, ".md") });
+     if (row.fields.id !== path.basename(row.path, ".md")) throw new Error("Direct child identity does not match its canonical path.");
+@@ -378,7 +390,13 @@ async function recordResult(env: Environment, kind: "ticket" | "initiative", fie
+   return { initiatives: [{ ...record, children }], tickets: [] };
+ }
+ 
+-async function validateTicketParent(env: Environment, fields: Record<string, unknown>): Promise<void> {
++function requiredDocument(documents: Document[], filename: string): Document {
++  const document = documents.find(item => item.path === filename);
++  if (!document) throw new Error(`Membership record ${filename} was not found`);
++  return document;
++}
++
++async function validateTicketParent(env: Environment, fields: Record<string, unknown>, documents?: Document[]): Promise<void> {
+   const visited = new Set([String(fields.id)]);
+   let parent = fields.parent;
+   while (typeof parent === "string" && parent) {
+@@ -386,17 +404,18 @@ async function validateTicketParent(env: Environment, fields: Record<string, unk
+     visited.add(parent);
+     const target = await resolveContextRecord(env.context, { kind: "initiative", id: parent });
+     const index = path.join(requiredPath(target), "index.md");
+-    if (await exists(index)) {
++    if (documents ? documents.some(item => item.path === index) : await exists(index)) {
+       await validateStorePath(target.root!, path.relative(target.root!, index));
+-      const initiative = inspect(mq<string>("read_file(filename)", "", { filename: index }, path.dirname(index), false)).fields;
+-      await recordResult(env, "initiative", initiative, target, index);
++      const document = documents?.find(item => item.path === index);
++      const initiative = document ? document.fields : inspect(mq<string>("read_file(filename)", "", { filename: index }, path.dirname(index), false)).fields;
++      await recordResult(env, "initiative", initiative, target, index, document?.text ?? null, documents);
+       return;
+     }
+     const ticket = await resolveContextRecord(env.context, { kind: "ticket", id: parent });
+     const filename = requiredPath(ticket);
+-    if (!await exists(filename)) return;
++    if (documents ? !documents.some(item => item.path === filename) : !await exists(filename)) return;
+     await validateStorePath(ticket.root!, path.relative(ticket.root!, filename));
+-    const ancestor = inspect(mq<string>("read_file(filename)", "", { filename }, path.dirname(filename), false)).fields;
++    const ancestor = documents ? requiredDocument(documents, filename).fields : inspect(mq<string>("read_file(filename)", "", { filename }, path.dirname(filename), false)).fields;
+     assertRecord(ancestor, "ticket", { allowLegacy: true, expectedId: parent });
+     if (ancestor.id !== parent) throw new Error("Parent ticket identity does not match its canonical path.");
+     parent = ancestor.parent;
+diff --git a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts
+index 048e2645..44638e79 100755
+--- a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts
++++ b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts
+@@ -13,7 +13,7 @@ import { destinationOperation } from "./destinations.ts";
+ 
+ const help = `Usage:
+   records.ts coverage <write|propose|confirm|status> --repository <absolute-path> --request <coverage-request.json>
+-  records.ts destination <create|update|read> --repository <absolute-path> --request <destination-request.json>
++  records.ts destination <create|update|batch|read> --repository <absolute-path> --request <destination-request.json>
+   records.ts list --repository <absolute-path> --ideas [--status open|done|archived|all]
+   records.ts exploration prepare --repository <absolute-path> --request <selection-request.json>
+   records.ts exploration persist --repository <absolute-path> --request <research-request.json>
+@@ -117,7 +117,7 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
+   const permitted: Record<string, string[]> = {
+     create: ["idea", "request"], read: ["idea"], list: ["ideas", "status"],
+     "coverage write": ["request"], "coverage propose": ["request"], "coverage confirm": ["request"], "coverage status": ["request"],
+-    "destination create": ["request"], "destination update": ["request"], "destination read": ["request"],
++    "destination create": ["request"], "destination update": ["request"], "destination batch": ["request"], "destination read": ["request"],
+     "exploration prepare": ["request"], "exploration persist": ["request"], "exploration read": ["request"], "exploration attach": ["request"], "exploration resolve": ["request"], "exploration status": ["request"],
+     check: ["ticket", "initiative", "idea"], update: ["ticket", "initiative", "idea", "request"], upgrade: ["artifacts"], "migrate plan": ["ticket", "spec-ticket", "initiative-spec", "output"],
+     "migrate apply": ["plan"], "migrate check": ["migration"],
+diff --git a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-tickets/SKILL.md b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-tickets/SKILL.md
+index cb44a80e..3a85b4b1 100644
+--- a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-tickets/SKILL.md
++++ b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-tickets/SKILL.md
+@@ -1,6 +1,7 @@
+ ---
+ name: to-tickets
+-description: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).
++description: Convert an explicitly selected idea, plan, specification, or conversation into approved tracer-bullet tickets with direct blockers.
++disable-model-invocation: true
+ user-invocable: true
+ ---
+ 
+@@ -37,6 +38,10 @@ Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet ver
+ 
+ The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+ 
++## Select the input
++
++Only an explicit user `/to-tickets` invocation authorizes conversion. Capture, research, grilling, and advice do not invoke this skill. For a canonical idea reference, follow [Idea conversion](references/idea-conversion.md) instead of the ordinary Process below. Keep ordinary conversation and initiative behavior unchanged. Do not create a source idea for ordinary input.
++
+ ## Process
+ 
+ ### 1. Gather context
+@@ -111,8 +116,8 @@ Iterate until the user approves the breakdown.
+ 
+ After the user approves the breakdown, use `/reading-and-writing-tickets` to publish any approved new initiative and create its child tickets. Pass the initiative ID as each child's parent, plus the approved title, end-to-end behaviour, acceptance criteria, ticket type, sequence, and direct blocking edges. Ask that skill to update the initiative's child links and validate both sides of membership through normal tracker discovery. That skill owns schema, paths, fields, labels, dependency validation, and publication. Creating children authorizes membership updates only; preserve the specification and discussion, and do not close the initiative.
+ 
+-Request `tracker-ticket/v1` for new Local Markdown children and `tracker-initiative/v1` for a new parent. The ticket skill validates these contracts and produces `tracker-result/v1`. Use the agent-core `result-delivery` skill for the result. Show a human session the created records, dependency summary, validation and publication state. Preserve required parent handoffs; do not paste raw JSON unless the selected machine output requires it. Legacy parent or membership records require an approved migration before publication; ticket-decomposition approval is not migration approval.
++Request `tracker-ticket/v2` for new Local Markdown children and `tracker-initiative/v2` for a new parent. The ticket skill validates these contracts and produces `tracker-result/v2`. Use the agent-core `result-delivery` skill for the result. Show a human session the created records, dependency summary, validation and publication state. Preserve required parent handoffs; do not paste raw JSON unless the selected machine output requires it. Legacy parent or membership records require an approved migration before publication; ticket-decomposition approval is not migration approval.
+ 
+-Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
++Report the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
+ 
+ Ticket bodies should describe user-facing behaviour and acceptance criteria. Avoid specific file paths or code snippets because they go stale. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+diff --git a/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-tickets/references/idea-conversion.md b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-tickets/references/idea-conversion.md
+new file mode 100644
+index 00000000..f4966cfa
+--- /dev/null
++++ b/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-tickets/references/idea-conversion.md
+@@ -0,0 +1,31 @@
++# Convert a canonical idea into tickets
++
++Run this branch only after the user explicitly invokes `/to-tickets` with a canonical idea reference. Use skill interaction and public tracker operations. No application shell, graphical interface, multiplexer, or worktree is required.
++
++## Read and gate
++
++1. Resolve the current repository and idea through shared-context. Read the tracker owner's idea, grilling, coverage, initiative, and store references. Resolve its installed directory as `TRACKER_SKILL_ROOT`. Invoke its absolute `scripts/records.ts` with an absolute `--repository`. Use the actual routed store; never construct paths.
++2. Read the idea through `records.ts read --idea <id>`. Verify its canonical reference. Read linked explorations through `exploration read`. Current concepts define scope. Retain the exact original sentence and confirmed conclusions. Unapproved suggestions are not requirements.
++3. Run `exploration status` with `idea_ref`. Every current concept must pass completed grilling and clarification checks, including concepts outside a proposed partial conversion. If the gate fails, report affected concepts and leave every destination unchanged. Do not start grilling automatically or publish a partial plan.
++
++## Present the complete breakdown
++
++1. Reuse the ordinary vertical-slice rules and documentation assessment. Each slice must deliver complete, independently verifiable behavior. Include its title, new or existing identity, intended content changes, acceptance criteria, and direct start-time blockers. Sequence is display order only. Do not infer edges from shared files or display order.
++2. For existing destinations, read their full intent, metadata, work state, comments, blockers, and membership through normal discovery. Preserve everything outside approved changes. Keep IDs. Do not silently migrate legacy records or reparent an existing hierarchy.
++3. Tickets-only is valid. Do not create an initiative or force a parent. If the user selects an existing initiative, disclose the membership change in the breakdown. Preserve its specification, discussion, unknown metadata, and unrelated children.
++4. Present the COMPLETE numbered breakdown, including direct edges and membership. Ask the ordinary granularity, merge/split, and dependency questions. Iterate until the actual user approves it. Retain the exact question, answer, and conversation reference. Coverage approval cannot retroactively approve undisclosed slices. A default, grilling answer, agent suggestion, or simulated test response is not user approval.
++
++## Write through the normal owner
++
++1. Read the current idea hash. Use `records.ts coverage write` with `idea_ref`, `expected_sha256`, `invocation: "/to-tickets"`, and `breakdown: {destinations, confirmation}`. The confirmation is `{approved: true, question, answer: {text, source}}` from the actual breakdown approval. Send the whole approved plan once. The owner repeats the all-concept gate before any destination write.
++2. Each create destination has `operation: "create"`, `kind: "ticket"`, stable `id`, current `record` metadata, and complete `body`. New tickets remain `unclaimed`; parent is optional. Each update has `operation: "update"`, the existing identity and destination `expected_sha256`, plus approved `sections` and optional `planning`. Sections update named specification sections, not Comments or Tickets. Planning permits only `blocked_by`, `sequence`, and approved membership in an existing initiative. Preserve existing work state and unrelated intent.
++3. The tracker owns coordinated membership and full-graph validation. It rejects duplicate destinations, missing or ambiguous blockers, self-edges, cycles, and inconsistent membership before writing any destination. It updates both child parent fields and initiative ticket links. Scalar `records.ts update` is not a membership transaction. Do not add raw file writes or another graph/schema implementation.
++4. Inspect `persisted_records`, validation, and publication separately. On partial failure, report the exact saved references and hashes. Preserve pending state; do not retry an exclusive create or infer success. Follow normal store publication rules for every affected ticket and initiative. `publication: required` is not publication. Then read every destination through `destination read` and normal graph discovery. Required publication or membership failure blocks new coverage.
++
++## Confirm coverage separately
++
++1. Use the shared `coverage propose` operation with current idea hash and explicit invocation. Map current concept IDs to canonical persisted ticket references and explain coverage. The owner binds exact destination bytes and current meanings. A related record does not establish coverage.
++2. Show the saved proposal, actual ticket references, concept meanings, and coverage explanations. Ask the user whether those exact saved tickets cover those concepts. Obtain a SEPARATE genuine coverage answer after publication. One answer can confirm multiple mappings. Breakdown approval, prior grilling consent, defaults, and simulated answers cannot substitute.
++3. Use `coverage confirm` for the persisted proposal ID, latest idea hash, and actual confirmation provenance. If destination bytes or concept meanings changed, propose again and obtain fresh confirmation.
++4. Publish the changed idea when required. Reopen through fresh `read`, `coverage status`, and `list --ideas --status done` operations. Report authoritative status, counts, canonical links, publication, and incomplete work. Full confirmed ticket coverage marks the idea done immediately. No initiative, implementation, claim, review, merge, or finish is required. Partial coverage stays open.
++5. Deliver the owner's current `tracker-result/v2` through result-delivery only at the required final boundary. Never claim, implement, review, or finish generated tickets as part of conversion.

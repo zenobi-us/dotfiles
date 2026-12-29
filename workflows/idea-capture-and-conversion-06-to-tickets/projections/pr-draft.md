@@ -85,3 +85,8 @@ The initial mise-based consumers passed, but a separate absence probe exited 1 b
 
 Parent `start-complete-0005` accepts the new source-preserving result `start-result-7279fbf7-f449-44f5-8e8d-49852b9e3776`. Source stays `01fa62976d7344a981a2e8e0af8282cc1c83191a`, tree `029e0677ffc36908471106aa682a7ea4886bd871`. Retained44 exact-source feature/caller passes and build were not rerun. New clean-environment public reads, coverage, discovery and done-filter checks passed; parent independently read done2/2. All3 nonpassing baseline categories remain explicit in the bound report. No source changes, repeated consent or baseline repair. All owned processes stopped; new result acknowledged. Original unusable result remains retained and unacknowledged. Independent review remains required.
 
+
+## Independent review — 2026-12-29T08:10:44.317Z
+
+**FAILURE** for `01fa62976d7344a981a2e8e0af8282cc1c83191a`, tree `029e0677ffc36908471106aa682a7ea4886bd871`. [Immutable review](../artifacts/reviews/review-review-result-20843fef-d03e-40fd-b439-1151bbc7eebb.md). Blocking IDs: `STD-001`, `SPEC-001` (both Medium); no nonblocking findings. Parent `review-complete-0008` validated/acknowledged actual verdict and full worker shutdown. Ordinary public read still passes; it does not disprove either exceptional path. No merge. Next: first blocking-fix cycle, then fresh exact-source review.
+

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "STD-001",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+      "--test-name-pattern",
+      "published cross-store membership rejects unresolvable repository links"
+    ],
+    "execution": "Proposed regression name. Add this behavior case before this command can prove the fix. Not run."
+  },
+  {
+    "id": "SPEC-001",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+      "--test-name-pattern",
+      "lock cleanup failure preserves exact persisted ticket results"
+    ],
+    "execution": "Proposed regression name. Add this behavior case before this command can prove the fix. Not run."
+  }
+]

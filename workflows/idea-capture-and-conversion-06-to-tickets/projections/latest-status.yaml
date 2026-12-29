@@ -2,10 +2,26 @@
   schemaVersion: worktree-latest-status/v2,
   workflow_id: idea-capture-and-conversion-06-to-tickets,
   ticket: tracker/tickets/idea-capture-and-conversion-06-to-tickets.md,
-  state: IMPLEMENTED,
-  latest_receipt: start-complete-0005,
+  state: REVIEW_FAILED,
+  latest_receipt: review-complete-0008,
   latest_source_commit: 01fa62976d7344a981a2e8e0af8282cc1c83191a,
   latest_source_tree: 029e0677ffc36908471106aa682a7ea4886bd871,
-  latest_review_verdict: null,
-  open_findings: []
+  latest_review_verdict: FAILURE,
+  open_findings:
+    [
+      {
+          file: mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts,
+          id: STD-001,
+          line: 196,
+          ref: workflows/idea-capture-and-conversion-06-to-tickets/artifacts/reviews/review-review-result-20843fef-d03e-40fd-b439-1151bbc7eebb.md,
+          severity: medium
+        },
+      {
+          file: mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts,
+          id: SPEC-001,
+          line: 249,
+          ref: workflows/idea-capture-and-conversion-06-to-tickets/artifacts/reviews/review-review-result-20843fef-d03e-40fd-b439-1151bbc7eebb.md,
+          severity: medium
+        }
+    ]
 }

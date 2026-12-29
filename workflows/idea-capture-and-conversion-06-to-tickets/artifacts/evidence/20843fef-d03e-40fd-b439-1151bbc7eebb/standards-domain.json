@@ -1,0 +1,15 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "initiatives": [],
+  "ok": true,
+  "operation": "code-review-standards",
+  "publication": null,
+  "rendered": "## Standards\n\nTicket: idea-capture-and-conversion-06-to-tickets (`tracker/tickets/idea-capture-and-conversion-06-to-tickets.md`). Reviewed commit: 01fa62976d7344a981a2e8e0af8282cc1c83191a, branch feature/idea-capture-and-conversion-06-to-tickets, against dfcc85b8f6881671fa6b9adf24b07c76aaf765ef. Scope: all 12 frozen paths, public records/coverage callers, and ordinary to-spec/to-tickets consumers.\n\n**STD-001 — Medium — documented violation.** `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:196`. The new membership writer uses `url: path.relative(path.dirname(before.path), child.path)` without checking whether that link remains valid after publication. The candidate validator checks local resolved files; publication checks compare Git bytes. Neither check establishes remote link validity. With initiatives and tickets in separate Git repositories, a workstation-relative link can validate locally and later receive successful publication/coverage results, although it cannot address the other repository. Standard: `reading-and-writing-tickets/references/tasks/initiative.md`, Child membership rule 3, requires a blocker when cross-store links cannot remain valid at their publication destination. **NO ADR applies.** Required change: check publication-boundary link validity and report the blocker before accepting such membership as publishable; preserve supported local-only split stores. Targeted check: separate initiative/ticket repositories with configured publication destinations must not produce successful published membership or completed coverage for an unresolvable relative link. Retain same-store and local-only split-store cases.\n\nNo additional baseline smell warrants a finding. The root tracker document's older v1 wording predates this diff; current new-record declarations follow the shared v2 owner.\n\nValidation: static review only; no tests or typing checks rerun. Supplied test evidence is not an independent green result. Known typing and canonical-identity failures remain baseline limitations.\n\nVerdict: changes required for STD-001. Timestamp: 2026-12-29.",
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [],
+    "status": "passed"
+  }
+}
