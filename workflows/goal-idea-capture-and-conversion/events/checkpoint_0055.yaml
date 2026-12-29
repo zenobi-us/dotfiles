@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "checkpoint_0055",
+  "parent_event": "dispatch_reserved_0054",
+  "kind": "checkpoint",
+  "created_at": "2026-12-29T07:56:04.918Z",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+  "reason": "Independent review preflight rejected omitted scoped authority binding before policy, phase-start or worker allocation. Original through-finish approval explicitly covers review; retain failure and bind it for a fresh attempt.",
+  "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+  "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+  "dispatches_consumed": 16,
+  "remaining_dispatches": 14,
+  "configured_token_budget": 2000000,
+  "active_agents": [],
+  "outstanding_dispatches": [
+    "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0054.yaml"
+  ],
+  "known_failed_before_allocation": true,
+  "failure_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/snapshots/review-0006-preflight-failure.json",
+  "approval_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/snapshots/start-0002-original-approval.json",
+  "omp_accounting": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "tokens_used": 1679738,
+    "configured_run_total": 2000000,
+    "source": "Last exact goal.get before this preflight; not a new usage sample"
+  }
+}

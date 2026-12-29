@@ -1,0 +1,20 @@
+{
+  "observed_at": "2026-12-29T07:56:04.916Z",
+  "dispatch_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0054.yaml",
+  "error": "Dispatch requires recorded scoped recovery approval",
+  "failed_before_policy": true,
+  "phase_start_written": false,
+  "policy_written": false,
+  "worker_allocated": false,
+  "source": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+    "branch": "feature/idea-capture-and-conversion-06-to-tickets",
+    "base_branch": "master",
+    "commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+    "tree": "029e0677ffc36908471106aa682a7ea4886bd871"
+  },
+  "source_unchanged": true,
+  "existing_authority_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/snapshots/start-0002-original-approval.json",
+  "reason": "Required explicit binding of the already approved independent-review operation to known coordinator-held source was omitted from launch outcome; no new operation or source is requested.",
+  "failed_reservation_remains_consumed": true
+}
