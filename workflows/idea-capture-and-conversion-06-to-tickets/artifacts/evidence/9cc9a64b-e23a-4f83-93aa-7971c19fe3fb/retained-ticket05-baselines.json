@@ -1,0 +1,50 @@
+{
+  "observed_at": "2026-12-28T06:49:17.681Z",
+  "source_commit": "4a69f862e628a0185bec420be1d1619d237adbb6",
+  "source_tree": "73a65cbf2b774b7c72bf223c5f52c8d6ea132445",
+  "child_status": "blocked",
+  "prior_code_baseline": {
+    "commit": "3c551e1f82c635ebbb5dd8efcee88f426367eeab",
+    "execution_checkout": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "code_equality_scope": "mise/conf.d/devtools-agent/bundles",
+    "code_equality_verified": true,
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "15000",
+      "--test-name-pattern",
+      "legacy ticket stamping preserves fields and initiative spec consolidation is separate",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts"
+    ],
+    "exit_code": 1,
+    "ref": "workflows/idea-capture-and-conversion-05-to-spec/artifacts/snapshots/parent-prior-code-caller-0002.log",
+    "observed_error": "Record identity does not match its canonical path.; partial writes rolled back",
+    "assessment": "Identical failure is observed in the unchanged prior product code. It is pre-existing, not a newly introduced coverage regression. Do not repair this unrelated legacy migration fixture or claim it passed."
+  },
+  "feature_evidence": {
+    "tests_passed": 126,
+    "files": 9,
+    "public_coverage": {
+      "covered": 2,
+      "total": 2,
+      "status": "done",
+      "ref": "workflows/idea-capture-and-conversion-05-to-spec/artifacts/snapshots/parent-public-coverage-0002.json"
+    },
+    "source_unchanged": true
+  },
+  "fixture_packaging": {
+    "original_prefix": "workflows/idea-capture-and-conversion-05-to-spec/artifacts/evidence/start-0001/candidate-real-353ec8e1/fixture",
+    "archive_ref": "workflows/idea-capture-and-conversion-05-to-spec/artifacts/snapshots/parent-real-fixture-0002.tar",
+    "archive_prefix": "fixture/",
+    "archive_compared_equal": true,
+    "original_modes_preserved": true,
+    "preserved_hold": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git/idea-goal-tmp.Uac8Gq/spec-sealed-fixture-hold/fixture",
+    "reason": "Retain exact genuine records and Git metadata in a checksum-bound archive, not an embedded Git submodule. The sealed fixture was relocated without deleting records. Historical file inventories can validate archived members."
+  },
+  "worker_shutdown": "confirmed",
+  "next_action": "Shared inspector governs fresh implementation recovery; the valid blocked child result is not promoted to completed."
+}
