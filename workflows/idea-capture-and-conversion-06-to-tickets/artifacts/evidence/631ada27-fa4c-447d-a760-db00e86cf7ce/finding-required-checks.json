@@ -1,0 +1,26 @@
+{
+  "finding": "STD-002",
+  "severity": "low",
+  "classification": "nonblocking",
+  "source_commit": "f587fba992dd3013742f99e18f3016038884a036",
+  "source_tree": "7006819d4f7b6ae30cff83939a4894b976e6a383",
+  "execution": "proposed after an optional authorized refactor, not run now",
+  "cases": [
+    "parentless ticket",
+    "direct initiative membership",
+    "legacy ticket ancestry",
+    "missing parent",
+    "cycle"
+  ],
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "test",
+    "--timeout",
+    "30000",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/dep-tree-markdown.test.ts"
+  ]
+}

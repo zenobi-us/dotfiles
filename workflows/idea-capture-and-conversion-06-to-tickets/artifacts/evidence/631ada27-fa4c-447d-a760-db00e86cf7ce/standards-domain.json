@@ -1,0 +1,15 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "initiatives": [],
+  "ok": true,
+  "operation": "code-review-standards",
+  "publication": null,
+  "rendered": "## Standards\n\nPASS with one nonblocking heuristic. No documented-standard violation found across all 13 changed paths at f587fba992dd3013742f99e18f3016038884a036. Standards and contracts came from the canonical Dotfiles checkout, not the reviewed source copies.\n\nSTD-002 — Low severity; nonblocking; possible Duplicated Code, not a hard violation. Under mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/, destinations.ts:82–105 and record-migration.ts:410–435 independently walk parent chains using `while (typeof parent === \"string\" && parent)`, visited-ID sets, initiative lookup, and ticket fallback. Rule: code-review/SKILL.md, smell baseline, Duplicated Code. NO ADR. Consider one owner traversal that returns the containing initiative for publication checks. Preserve operation-specific missing-parent behavior. Check parentless tickets, direct initiative membership, legacy ticket ancestry, missing parents, and cycles after extraction.\n\nMembership publication: record-migration.ts:380,397–404 applies the same Git-tree boundary during candidate validation and normal discovery. destinations.ts:100–103 additionally requires containing-initiative publication for ticket coverage. coverage.ts reuses that read for proposal, confirmation, and projection. This follows canonical reading-and-writing-tickets/references/tasks/initiative.md, Child membership rules 2–5 and Verification. No remaining violation identified at this boundary.\n\nCleanup: record-locks.ts:22–40 attempts close and unlink independently for every acquired lock, merges nested cleanup errors, preserves returned persistence/change evidence, and retains primary errors. destinations.ts:246–248 retains exact saved-record results before outer cleanup. coverage.ts:91–92 uses the same owner for the idea lock. No remaining violation identified in the reviewed cleanup paths.\n\nThe metadata versions agree. CLI routing, ordinary destination consumers, Markdown section preservation, conversion instructions, tracker-owned validators, and added behavioral cases were inspected. Canonical to-spec and ordinary to-tickets continue to delegate schemas, membership, publication, and results to the tracker owner.\n\nADR 0001-pi-ink-cleanup-trust-boundary concerns a bounded tablet SSH operation; it does not govern these tracker locks.\n\nValidation: static review only; no suites or acceptance conversations rerun. LSP initialization failed because the workspace had no valid TypeScript installation; no repair attempted. This report does not claim typing or the full legacy records file passes.",
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [],
+    "status": "passed"
+  }
+}

@@ -2,10 +2,19 @@
   schemaVersion: worktree-latest-status/v2,
   workflow_id: idea-capture-and-conversion-06-to-tickets,
   ticket: tracker/tickets/idea-capture-and-conversion-06-to-tickets.md,
-  state: FIXED,
-  latest_receipt: fix-complete-0012,
+  state: REVIEW_PASSED,
+  latest_receipt: review-complete-0014,
   latest_source_commit: f587fba992dd3013742f99e18f3016038884a036,
   latest_source_tree: 7006819d4f7b6ae30cff83939a4894b976e6a383,
-  latest_review_verdict: null,
-  open_findings: []
+  latest_review_verdict: SUCCESS,
+  open_findings:
+    [
+      {
+          file: mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts,
+          id: STD-002,
+          line: 82,
+          ref: workflows/idea-capture-and-conversion-06-to-tickets/artifacts/reviews/review-review-result-631ada27-fa4c-447d-a760-db00e86cf7ce.md,
+          severity: low
+        }
+    ]
 }

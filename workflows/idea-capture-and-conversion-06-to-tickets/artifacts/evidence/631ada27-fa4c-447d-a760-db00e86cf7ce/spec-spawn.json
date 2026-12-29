@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "muxer-spawn/v2",
+  "runId": "a705c56c-67f9-4da8-aa5a-743d50fb788b",
+  "target": "20413979557890",
+  "parentRunId": "631ada27-fa4c-447d-a760-db00e86cf7ce",
+  "operationId": "a705c56c-67f9-4da8-aa5a-743d50fb788b",
+  "contextFile": "/var/home/zenobius/.local/state/result-delivery/runs/a705c56c-67f9-4da8-aa5a-743d50fb788b/context.json",
+  "deliveryContext": {
+    "schemaVersion": "result-delivery/v2",
+    "kind": "context",
+    "audience": "agent",
+    "mode": "artifact-reference",
+    "runId": "a705c56c-67f9-4da8-aa5a-743d50fb788b",
+    "operationId": "a705c56c-67f9-4da8-aa5a-743d50fb788b",
+    "target": {
+      "path": "/var/home/zenobius/.local/state/result-delivery/runs/a705c56c-67f9-4da8-aa5a-743d50fb788b/result.json",
+      "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/a705c56c-67f9-4da8-aa5a-743d50fb788b/result.json",
+      "schema": "tracker-result/v2"
+    }
+  },
+  "resultTarget": {
+    "path": "/var/home/zenobius/.local/state/result-delivery/runs/a705c56c-67f9-4da8-aa5a-743d50fb788b/result.json",
+    "ref": "file:///var/home/zenobius/.local/state/result-delivery/runs/a705c56c-67f9-4da8-aa5a-743d50fb788b/result.json",
+    "schema": "tracker-result/v2"
+  },
+  "selectionEvidence": "/home/zenobius/.local/state/muxer-subagents/runs/a705c56c-67f9-4da8-aa5a-743d50fb788b/selection.json",
+  "muxer": "tern",
+  "agent": "omp",
+  "depth": 2
+}
