@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "dispatch_observed_0065",
+  "parent_event": "dispatch_reserved_0064",
+  "kind": "dispatch_observed",
+  "created_at": "2026-12-29T19:14:03.073Z",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+  "phase": "fix",
+  "attempt": 2,
+  "dispatch_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0064.yaml",
+  "phase_start_ref": "workflows/idea-capture-and-conversion-06-to-tickets/events/fix-0010.yaml",
+  "worker_run_id": "723accea-74b4-4662-aef7-8d323cccb434",
+  "worker_operation_id": "697bc63b-e271-44b6-b97d-2aaff292828d",
+  "worker_pane_id": "20375324852226",
+  "delivery_context": "/var/home/zenobius/.local/state/result-delivery/runs/723accea-74b4-4662-aef7-8d323cccb434/context.json",
+  "dispatches_consumed": 19,
+  "remaining_dispatches": 11,
+  "fixes_consumed": {
+    "idea-capture-and-conversion-06-to-tickets": 2
+  },
+  "remaining_fix_cycles": 0,
+  "configured_token_budget": 2000000,
+  "outstanding_dispatches": [
+    "723accea-74b4-4662-aef7-8d323cccb434"
+  ],
+  "prior_failed_before_allocation_dispatches": [
+    "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0060.yaml"
+  ]
+}
