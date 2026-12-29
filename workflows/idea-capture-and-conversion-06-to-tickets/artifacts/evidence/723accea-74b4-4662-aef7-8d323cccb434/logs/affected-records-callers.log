@@ -1,0 +1,33 @@
+bun test v1.4.4 (38afee6c8)
+Error: mq::runtime
+
+  × Runtime error: Failed to read file /var/home/zenobius/.cache/idea-
+  │ goal.FYfrvk/records-migration-jGCiOM/repository/records/issues/
+  │ missing.md: /var/home/zenobius/.cache/idea-goal.FYfrvk/records-migration-
+  │ jGCiOM/repository/records/issues/missing.md not found
+   ╭─[:1:39]
+ 1 │ import "github.com/harehare/okf.mq" | read_file(filename)
+   ·                                       ────┬────
+   ·                                           ╰── error occurred here
+   ╰────
+  help: A runtime error occurred during evaluation.
+
+Error: mq::runtime
+
+  × Runtime error: Failed to read file /var/home/zenobius/.cache/idea-
+  │ goal.FYfrvk/records-migration-jGCiOM/repository/records/issues/
+  │ missing.md: /var/home/zenobius/.cache/idea-goal.FYfrvk/records-migration-
+  │ jGCiOM/repository/records/issues/missing.md not found
+   ╭─[:1:39]
+ 1 │ import "github.com/harehare/okf.mq" | read_file(filename)
+   ·                                       ────┬────
+   ·                                           ╰── error occurred here
+   ╰────
+  help: A runtime error occurred during evaluation.
+
+
+ 9 pass
+ 33 filtered out
+ 0 fail
+ 81 expect() calls
+Ran 9 tests across 1 file. [23.98s]

@@ -2,26 +2,10 @@
   schemaVersion: worktree-latest-status/v2,
   workflow_id: idea-capture-and-conversion-06-to-tickets,
   ticket: tracker/tickets/idea-capture-and-conversion-06-to-tickets.md,
-  state: REVIEW_FAILED,
-  latest_receipt: review-complete-0008,
-  latest_source_commit: 01fa62976d7344a981a2e8e0af8282cc1c83191a,
-  latest_source_tree: 029e0677ffc36908471106aa682a7ea4886bd871,
-  latest_review_verdict: FAILURE,
-  open_findings:
-    [
-      {
-          file: mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts,
-          id: STD-001,
-          line: 196,
-          ref: workflows/idea-capture-and-conversion-06-to-tickets/artifacts/reviews/review-review-result-20843fef-d03e-40fd-b439-1151bbc7eebb.md,
-          severity: medium
-        },
-      {
-          file: mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts,
-          id: SPEC-001,
-          line: 249,
-          ref: workflows/idea-capture-and-conversion-06-to-tickets/artifacts/reviews/review-review-result-20843fef-d03e-40fd-b439-1151bbc7eebb.md,
-          severity: medium
-        }
-    ]
+  state: FIXED,
+  latest_receipt: fix-complete-0012,
+  latest_source_commit: f587fba992dd3013742f99e18f3016038884a036,
+  latest_source_tree: 7006819d4f7b6ae30cff83939a4894b976e6a383,
+  latest_review_verdict: null,
+  open_findings: []
 }

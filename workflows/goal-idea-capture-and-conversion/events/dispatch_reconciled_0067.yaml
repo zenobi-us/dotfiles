@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "dispatch_reconciled_0067",
+  "parent_event": "dispatch_reconciled_0066",
+  "kind": "dispatch_reconciled",
+  "created_at": "2026-12-29T19:32:30.154Z",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+  "phase": "fix",
+  "attempt": 1,
+  "dispatch_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0060.yaml",
+  "domain_status": "failed_before_start",
+  "worker_run_id": null,
+  "result_ref": null,
+  "complete_receipt_ref": "workflows/idea-capture-and-conversion-06-to-tickets/events/fix-complete-0012.yaml",
+  "successor_dispatch_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0064.yaml",
+  "successor_result_ref": "workflows/idea-capture-and-conversion-06-to-tickets/events/fix-result-723accea-74b4-4662-aef7-8d323cccb434.yaml",
+  "source_commit": "f587fba992dd3013742f99e18f3016038884a036",
+  "source_tree": "7006819d4f7b6ae30cff83939a4894b976e6a383",
+  "acknowledged": false,
+  "worker_shutdown": "not_launched",
+  "dispatches_consumed": 19,
+  "remaining_dispatches": 11,
+  "fixes_consumed": {
+    "idea-capture-and-conversion-06-to-tickets": 2
+  },
+  "remaining_fix_cycles": 0,
+  "configured_token_budget": 2000000,
+  "outstanding_dispatches": [],
+  "failure_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/snapshots/fix-0009-prepublication-failure.json",
+  "reconciliation_basis": "Failed18 never published a start or allocated a worker. Approved separate classifier repair enabled fresh19 with the same full selection. Its actual fixed-source parent completion now reconciles the prior preparation effects. No original fixer/result is invented, all consumption/policy/reference evidence remains intact."
+}

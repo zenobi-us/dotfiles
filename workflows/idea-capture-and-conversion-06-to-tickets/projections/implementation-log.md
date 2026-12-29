@@ -44,3 +44,14 @@ Parent `start-complete-0005` accepts the new source-preserving result `start-res
 
 **FAILURE** for `01fa62976d7344a981a2e8e0af8282cc1c83191a`, tree `029e0677ffc36908471106aa682a7ea4886bd871`. [Immutable review](../artifacts/reviews/review-review-result-20843fef-d03e-40fd-b439-1151bbc7eebb.md). Blocking IDs: `STD-001`, `SPEC-001` (both Medium); no nonblocking findings. Parent `review-complete-0008` validated/acknowledged actual verdict and full worker shutdown. Ordinary public read still passes; it does not disprove either exceptional path. No merge. Next: first blocking-fix cycle, then fresh exact-source review.
 
+
+## Authorized fix fix-result-723accea-74b4-4662-aef7-8d323cccb434
+
+Source `f587fba992dd3013742f99e18f3016038884a036`, tree `7006819d4f7b6ae30cff83939a4894b976e6a383`. Resolve `STD-001` and `SPEC-001`; preserve original review and failed-cycle history. All47 coverage/graph cases, nine selected records callers, both required regressions and CLI build pass. Actual-module typing retains exactly three baseline errors. Fresh real public read remains done2/2, local-only. No approvals or fixture records changed.
+
+[Fix result](../events/fix-result-723accea-74b4-4662-aef7-8d323cccb434.yaml). [Checks and exact limits](../artifacts/evidence/723accea-74b4-4662-aef7-8d323cccb434/fix-verification-final.json). [Nonpassing baselines](../artifacts/evidence/723accea-74b4-4662-aef7-8d323cccb434/nonpassing-checks-final.json). Fresh independent review is required.
+
+## Accepted blocking fix — 2026-12-29T19:32:30.154Z
+
+Parent `fix-complete-0012` accepts `fix-result-723accea-74b4-4662-aef7-8d323cccb434` at `f587fba992dd3013742f99e18f3016038884a036`, tree `7006819d4f7b6ae30cff83939a4894b976e6a383`. Both selected IDs `STD-001` and `SPEC-001` resolved; no unresolved or optional IDs.47 coverage/graph and9 scoped caller cases passed; parent independently ran all8 named exceptional-path cases successfully. CLI build and fresh real done2/2 read passed. All baseline failures remain explicit. Original review stays FAILURE for01fa only. Fixer fully stopped and acknowledged. All84 selection references preserved; parent consumes the authoritative child record rather than duplicating its complete input list. Rejected oversized parent wrote no event. Fresh independent review is mandatory; no merge.
+

@@ -1,0 +1,11 @@
+{
+  "stage": "artifact validation before authoritative event or transport publication",
+  "exit_code": 1,
+  "error": "Artifact reference must name a file under the resolved workflow artifacts or evidence run.",
+  "cause": "Generated projections and manifest were incorrectly labelled as immutable artifacts.",
+  "correction": "Keep their exact hashes but use projection and generated-view reference kinds. Immutable evidence remains under artifacts.",
+  "source_commit": "f587fba992dd3013742f99e18f3016038884a036",
+  "source_tree": "7006819d4f7b6ae30cff83939a4894b976e6a383",
+  "event_created": false,
+  "transport_created": false
+}

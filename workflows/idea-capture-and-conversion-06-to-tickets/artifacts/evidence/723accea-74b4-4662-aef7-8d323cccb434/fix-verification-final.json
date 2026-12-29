@@ -1,0 +1,173 @@
+{
+  "source_commit": "f587fba992dd3013742f99e18f3016038884a036",
+  "source_tree": "7006819d4f7b6ae30cff83939a4894b976e6a383",
+  "resolved_finding_ids": [
+    "STD-001",
+    "SPEC-001"
+  ],
+  "unresolved_finding_ids": [],
+  "finding_resolution": [
+    {
+      "id": "STD-001",
+      "severity": "medium",
+      "classification": "blocking",
+      "producer": "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:381",
+      "change": "One membership validation rejects relative links outside a published initiative Git tree. Candidate writes and checkRecord readback use it. Coverage propose, confirm, and projection cannot accept the invalid membership. Same-tree publication and local-only split stores pass.",
+      "regression": "published cross-store membership rejects unresolvable repository links"
+    },
+    {
+      "id": "SPEC-001",
+      "severity": "medium",
+      "classification": "blocking",
+      "producer": "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-locks.ts:8",
+      "change": "The shared lock owner preserves operation results and primary errors while attempting close and unlink for every acquired lock. Destination and outer coverage locks use it. Real public CLI tests retain exact persisted refs, hashes, and changes with failed outcomes.",
+      "regression": "lock cleanup failure preserves exact persisted ticket results",
+      "executed_cases": [
+        "unlink after parentless persistence",
+        "close failure and remaining locks",
+        "close plus unlink failure",
+        "partial write plus cleanup failure",
+        "outer idea lock unlink",
+        "primary failure plus cleanup",
+        "acquisition failure plus cleanup",
+        "reverse acquired-lock close/unlink ordering"
+      ]
+    }
+  ],
+  "passing_checks": [
+    {
+      "name": "named publication and cleanup regressions",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+        "--test-name-pattern",
+        "published cross-store membership rejects unresolvable repository links|lock cleanup failure preserves exact persisted ticket results"
+      ],
+      "exit_code": 0,
+      "tests_passed": 8,
+      "filtered_out": 29,
+      "ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/723accea-74b4-4662-aef7-8d323cccb434/logs/named-regressions.log",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "source_commit": "f587fba992dd3013742f99e18f3016038884a036",
+      "source_tree": "7006819d4f7b6ae30cff83939a4894b976e6a383"
+    },
+    {
+      "name": "complete affected coverage and graph files",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/dep-tree-markdown.test.ts"
+      ],
+      "exit_code": 0,
+      "tests_passed": 47,
+      "ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/723accea-74b4-4662-aef7-8d323cccb434/logs/coverage-and-graph.log",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "source_commit": "f587fba992dd3013742f99e18f3016038884a036",
+      "source_tree": "7006819d4f7b6ae30cff83939a4894b976e6a383"
+    },
+    {
+      "name": "affected existing records callers, not the full legacy file",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts",
+        "--test-name-pattern",
+        "actual initiative update|membership projection|selected record kind|ticket update and bulk|ticket updates support|mixed stores keep|standalone ticket check|CLI failures retain|actual CLI plans"
+      ],
+      "exit_code": 0,
+      "tests_passed": 9,
+      "filtered_out": 33,
+      "ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/723accea-74b4-4662-aef7-8d323cccb434/logs/affected-records-callers.log",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "source_commit": "f587fba992dd3013742f99e18f3016038884a036",
+      "source_tree": "7006819d4f7b6ae30cff83939a4894b976e6a383"
+    },
+    {
+      "name": "actual public records CLI build",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "build",
+        "--target",
+        "bun",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+        "--outdir",
+        "/var/home/zenobius/.cache/idea-goal.FYfrvk/fix-0010-cli-build"
+      ],
+      "exit_code": 0,
+      "ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/723accea-74b4-4662-aef7-8d323cccb434/logs/cli-build.log",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "source_commit": "f587fba992dd3013742f99e18f3016038884a036",
+      "source_tree": "7006819d4f7b6ae30cff83939a4894b976e6a383"
+    },
+    {
+      "name": "fresh local-only real idea read without app or muxer environment",
+      "argv": [
+        "/home/zenobius/.local/share/mise/installs/bun/latest/bin/bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+        "read",
+        "--idea",
+        "manual-notes",
+        "--repository",
+        "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-real.7gfjwo"
+      ],
+      "exit_code": 0,
+      "ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/723accea-74b4-4662-aef7-8d323cccb434/public-read.json",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "source_commit": "f587fba992dd3013742f99e18f3016038884a036",
+      "source_tree": "7006819d4f7b6ae30cff83939a4894b976e6a383"
+    }
+  ],
+  "nonpassing_checks_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/723accea-74b4-4662-aef7-8d323cccb434/nonpassing-checks-final.json",
+  "source_files_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/723accea-74b4-4662-aef7-8d323cccb434/final-source-files.json",
+  "retained_input_verification_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/723accea-74b4-4662-aef7-8d323cccb434/retained-input-verification.json",
+  "fresh_real_fixture": {
+    "status": "done",
+    "counts": {
+      "covered": 2,
+      "total": 2
+    },
+    "publication": "local-only",
+    "records_mutated": false,
+    "approvals_replayed": false,
+    "environment_keys": [
+      "HOME",
+      "USER",
+      "LOGNAME",
+      "PATH",
+      "TMPDIR",
+      "GIT_TERMINAL_PROMPT",
+      "GIT_ASKPASS",
+      "SSH_ASKPASS",
+      "GCM_INTERACTIVE"
+    ],
+    "stdout_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/723accea-74b4-4662-aef7-8d323cccb434/public-read.json",
+    "stderr_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/723accea-74b4-4662-aef7-8d323cccb434/public-read.stderr",
+    "warning": "Retained stderr warns that DOTFILE_REPO_ROOT is unset; the public operation exited zero."
+  },
+  "boundaries": [
+    "Original review remains FAILURE for exact01fa only. Both findings remain Medium and blocking in that history.",
+    "New source requires a fresh independent review. No merge, source push, ticket completion, or phase dispatch occurred.",
+    "Failed fix cycle1 and attempt history remain untouched.",
+    "No verification service or child worker was started. The phase worker remains alive for parent shutdown."
+  ]
+}
