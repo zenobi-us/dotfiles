@@ -1,0 +1,37 @@
+{
+  "canonical_ticket": "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+  "operation": "start/takeover",
+  "source": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+    "branch": "feature/idea-capture-and-conversion-06-to-tickets",
+    "base_branch": "master",
+    "commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+    "tree": "029e0677ffc36908471106aa682a7ea4886bd871"
+  },
+  "prior_complete_receipt": "workflows/idea-capture-and-conversion-06-to-tickets/events/start-complete-0003.yaml",
+  "decision": "Allow one fresh source-preserving verification worker. All former owned processes stopped, both previous consumed reservations reconciled through actual successor closure, source clean and unchanged. Fresh inspector requires no new approval and history valid. Reuse genuine approvals and source-bound passes; preserve failed baseline explicitly without claiming green typing.",
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets",
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/package.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/extension.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-tickets",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec"
+  ],
+  "prior_result_unusable": true,
+  "prior_result_acknowledged": false,
+  "source_changes_authorized_only_for_actual_introduced_defect": true,
+  "uncertainty": "Inventory incomplete with overlapping tracker/schema/resolver streams; no hard blocker or proposed outstanding reservation. Future independent review and candidate assessment remain mandatory.",
+  "baseline_source_unchanged_against": "5a002c954d08856560809931f4b2e4c69a6d4a31",
+  "baseline_file": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.ts",
+  "actual_parent_public_read_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/snapshots/parent-public-read-0003.json",
+  "actual_parent_read_outcome": {
+    "ok": true,
+    "status": "done",
+    "covered": 2,
+    "total": 2
+  },
+  "user_approvals_repeated": false
+}
