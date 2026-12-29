@@ -1,0 +1,135 @@
+{
+  "source": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+    "branch": "feature/idea-capture-and-conversion-06-to-tickets",
+    "base_branch": "master",
+    "commit": "f587fba992dd3013742f99e18f3016038884a036",
+    "tree": "7006819d4f7b6ae30cff83939a4894b976e6a383"
+  },
+  "base_before": "2ff0305bd9c4c480f5144d92fad7dd5c774189da",
+  "remote_observed_commit": "0125e60ca9d3c0532ac88d0acb28054ae6d84399",
+  "remote_is_ancestor": true,
+  "review_base_commit": "7954db00c3ba4f98310a9da4d72932e76dfcbec8",
+  "affected_scope_drift": {
+    "argv": [
+      "git",
+      "diff",
+      "--name-only",
+      "7954db00c3ba4f98310a9da4d72932e76dfcbec8",
+      "2ff0305bd9c4c480f5144d92fad7dd5c774189da",
+      "--",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets",
+      "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/package.json",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/extension.json",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-tickets",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "base_since_parent_assessment": {
+    "argv": [
+      "git",
+      "log",
+      "--format=%H %s",
+      "38663ada0e003e4247f93ec1d67f539eebdf31ad..2ff0305bd9c4c480f5144d92fad7dd5c774189da"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout": "2ff0305bd9c4c480f5144d92fad7dd5c774189da chore(idea-capture-and-conversion-06-to-tickets): record reviewed finish\n1cd37c0bdafc9680ff3fb9d0e2775e77a5c62b7e chore(idea-capture-and-conversion-06-to-tickets): reserve reviewed finish\n",
+    "stderr": ""
+  },
+  "source_status": {
+    "argv": [
+      "git",
+      "-C",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "status",
+      "--porcelain=v1"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "coordination_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/c31df6fb-f364-450b-8ebd-bf98273fb960/coordination-current.json",
+  "inventoryComplete": false,
+  "hardBlockers": [],
+  "error_count": 55,
+  "reservations": [
+    {
+      "ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0043.yaml",
+      "phase": "start",
+      "reconciledReceipt": "workflows/idea-capture-and-conversion-06-to-tickets/events/start-complete-0003.yaml",
+      "ambiguous": false
+    },
+    {
+      "ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0047.yaml",
+      "phase": "start",
+      "reconciledReceipt": "workflows/idea-capture-and-conversion-06-to-tickets/events/start-complete-0003.yaml",
+      "ambiguous": false
+    },
+    {
+      "ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0051.yaml",
+      "phase": "start",
+      "reconciledReceipt": "workflows/idea-capture-and-conversion-06-to-tickets/events/start-complete-0005.yaml",
+      "ambiguous": false
+    },
+    {
+      "ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0054.yaml",
+      "phase": "review",
+      "reconciledReceipt": "workflows/idea-capture-and-conversion-06-to-tickets/events/review-complete-0008.yaml",
+      "ambiguous": false
+    },
+    {
+      "ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0056.yaml",
+      "phase": "review",
+      "reconciledReceipt": "workflows/idea-capture-and-conversion-06-to-tickets/events/review-complete-0008.yaml",
+      "ambiguous": false
+    },
+    {
+      "ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0060.yaml",
+      "phase": "fix",
+      "reconciledReceipt": "workflows/idea-capture-and-conversion-06-to-tickets/events/fix-complete-0012.yaml",
+      "ambiguous": false
+    },
+    {
+      "ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0064.yaml",
+      "phase": "fix",
+      "reconciledReceipt": "workflows/idea-capture-and-conversion-06-to-tickets/events/fix-complete-0012.yaml",
+      "ambiguous": false
+    },
+    {
+      "ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0068.yaml",
+      "phase": "review",
+      "reconciledReceipt": "workflows/idea-capture-and-conversion-06-to-tickets/events/review-complete-0014.yaml",
+      "ambiguous": false
+    },
+    {
+      "ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0071.yaml",
+      "phase": "finish",
+      "ambiguous": false
+    }
+  ],
+  "ownership": "Assigned exact released worker operation; parent authorization and prior shutdown retained. No takeover of unrelated resources.",
+  "decision": "Proceed with unchanged reviewed source against current accepted base. New drift is only phase reservation and launch evidence. No affected product, schema, dependency or release-metadata change since review. Normal hook policy and all fourteen checks remain required.",
+  "limits": [
+    "Actual-module typing exited 2 with exactly the three unchanged preintegration.ts diagnostics; no new diagnostic.",
+    "Retained broader manifest typing and inherited legacy canonical-identity failures remain nonpassing, not successful validation.",
+    "Nine selected records callers passed with 33 filtered cases. This does not claim the full legacy file passed."
+  ],
+  "nonblocking_findings": [
+    {
+      "file": "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts",
+      "id": "STD-002",
+      "line": 82,
+      "ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/reviews/review-review-result-631ada27-fa4c-447d-a760-db00e86cf7ce.md",
+      "severity": "low"
+    }
+  ]
+}

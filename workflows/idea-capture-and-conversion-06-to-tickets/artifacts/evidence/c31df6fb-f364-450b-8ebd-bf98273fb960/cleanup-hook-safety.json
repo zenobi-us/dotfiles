@@ -1,0 +1,64 @@
+[
+  {
+    "branch": "feature/idea-capture-and-conversion-06-to-tickets",
+    "workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+    "port": "17519",
+    "port_observation": {
+      "argv": [
+        "lsof",
+        "-nP",
+        "-iTCP:17519",
+        "-sTCP:LISTEN"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    "hook_preview": {
+      "argv": [
+        "wt",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+        "hook",
+        "pre-remove",
+        "--dry-run"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "○ pre-remove user:server would run:\n  lsof -ti :17519 -sTCP:LISTEN | xargs kill 2>/dev/null || true\n",
+      "stderr": ""
+    }
+  },
+  {
+    "branch": "integration/dc4c52fe-a845-4404-8d7c-2859300b23c4",
+    "workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-dc4c52fe-a845-4404-8d7c-2859300b23c4",
+    "port": "17823",
+    "port_observation": {
+      "argv": [
+        "lsof",
+        "-nP",
+        "-iTCP:17823",
+        "-sTCP:LISTEN"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    "hook_preview": {
+      "argv": [
+        "wt",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-dc4c52fe-a845-4404-8d7c-2859300b23c4",
+        "hook",
+        "pre-remove",
+        "--dry-run"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "○ pre-remove user:server would run:\n  lsof -ti :17823 -sTCP:LISTEN | xargs kill 2>/dev/null || true\n",
+      "stderr": ""
+    }
+  }
+]

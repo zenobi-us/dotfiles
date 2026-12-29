@@ -60,3 +60,14 @@ Parent `fix-complete-0012` accepts `fix-result-723accea-74b4-4662-aef7-8d323cccb
 
 **SUCCESS** for `f587fba992dd3013742f99e18f3016038884a036`, tree `7006819d4f7b6ae30cff83939a4894b976e6a383`. [Immutable review](../artifacts/reviews/review-review-result-631ada27-fa4c-447d-a760-db00e86cf7ce.md). Both original blockers independently resolved. No current blockers; optional Low `STD-002` remains. Parent `review-complete-0014` accepted/acknowledged after fresh public read and full worker shutdown. Nonpassing baselines remain explicit. No source change or merge. Next: current-base candidate checks and direct squash finish under existing authority.
 
+
+
+## Published finish — finish-0015
+
+[Terminal result](../events/finish-result-c31df6fb-f364-450b-8ebd-bf98273fb960.yaml). Independent review SUCCESS covers the unchanged source `f587fba992dd3013742f99e18f3016038884a036`. Direct squash `04ec99b47c6cd0efd704e036e287f7132d38b2bc` has tree `094f8f4c2f3d20cf76108c6fa4c4f11497219372` and parent `2ff0305bd9c4c480f5144d92fad7dd5c774189da`. All fourteen declared candidate commands and the normal pre-merge step exited 0. The explicit post-merge hook step exited 0.
+
+Product and canonical ticket completion are published to `origin/master`; ticket-only commit `2f9a938c9c20861bf0c828b4477374c6a07158bb` changes `work_status` from claimed to completed. Both exact authorized source/candidate branches and workspaces are physically absent. The reviewed Git objects remain retained under `refs/worktree-reviews/f587fba992dd3013742f99e18f3016038884a036`. Unrelated resources and genuine acceptance records remain unchanged.
+
+STD-002 remains Low and nonblocking. The three actual-module typing diagnostics, broader typing failure, and full legacy records failure remain nonpassing baselines; they were not relabeled green or rerun. Candidate logs retain every output field returned by the integration CLI, which omits successful child stderr. No test-case total is inferred from those logs.
+
+The dispatcher still owns independent verification, finish-worker shutdown, parent completion and acknowledgement. Earlier sections retain their historical state.

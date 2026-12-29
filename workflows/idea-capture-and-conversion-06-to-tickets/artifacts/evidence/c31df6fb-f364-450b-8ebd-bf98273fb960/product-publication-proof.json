@@ -1,0 +1,37 @@
+{
+  "remote": "origin",
+  "remote_ref": "refs/heads/master",
+  "remote_observed_commit": "04ec99b47c6cd0efd704e036e287f7132d38b2bc",
+  "merged_commit": "04ec99b47c6cd0efd704e036e287f7132d38b2bc",
+  "merged_tree": "094f8f4c2f3d20cf76108c6fa4c4f11497219372",
+  "ancestry": {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "04ec99b47c6cd0efd704e036e287f7132d38b2bc",
+      "04ec99b47c6cd0efd704e036e287f7132d38b2bc"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "post_merge_hook": {
+    "argv": [
+      "wt",
+      "hook",
+      "post-merge",
+      "--var",
+      "target=master",
+      "--var",
+      "target_worktree_path=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "▲ No post-merge hooks configured\n"
+  },
+  "helper_stderr_captured_separately": true,
+  "check_output_scope": "Logs preserve the complete output field returned by integration.ts. Its CLI discards successful child stderr; successful test logs therefore contain Bun stdout banner only. Exit codes and exact candidate identities are retained; no case-count claim derives from those logs."
+}

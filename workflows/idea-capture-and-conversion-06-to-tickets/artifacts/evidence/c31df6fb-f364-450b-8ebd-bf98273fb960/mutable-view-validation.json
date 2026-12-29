@@ -1,0 +1,37 @@
+{
+  "manifest": {
+    "schemaVersion": "worktree-view-result/v1",
+    "artifact": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-06-to-tickets/manifest.yaml",
+    "changed": true,
+    "from": "worktree-workflow/v3",
+    "to": "worktree-workflow/v3",
+    "status": "completed"
+  },
+  "latest_status": {
+    "schemaVersion": "worktree-view-result/v1",
+    "artifact": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-06-to-tickets/projections/latest-status.yaml",
+    "changed": true,
+    "from": "worktree-latest-status/v2",
+    "to": "worktree-latest-status/v2",
+    "status": "completed"
+  },
+  "markdown": [
+    {
+      "file": "workflows/idea-capture-and-conversion-06-to-tickets/projections/implementation-log.md",
+      "exit_code": 0,
+      "result": [
+        {
+          "rule": "missing_required_field",
+          "field": "type",
+          "message": "frontmatter must have a 'type' field, but it is missing"
+        }
+      ]
+    },
+    {
+      "file": "workflows/idea-capture-and-conversion-06-to-tickets/projections/pr-draft.md",
+      "exit_code": 0,
+      "result": []
+    }
+  ],
+  "classification": "pr-draft is valid OKF. implementation-log is ordinary Markdown without an independent schema under worktree receipts.md; its expected missing type is not converted into a new frontmatter contract."
+}
