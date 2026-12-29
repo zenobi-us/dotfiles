@@ -1,0 +1,48 @@
+{
+  "observed_at": "2026-12-29T21:20:31.282Z",
+  "canonical_ref": "tracker/tickets/idea-capture-and-conversion-07-corrections.md",
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/capturing-ideas",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-tickets",
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/package.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/extension.json"
+  ],
+  "inventory_complete": false,
+  "hard_blockers": [],
+  "ownership": "unknown",
+  "reservations": [],
+  "source_observations": [
+    {
+      "checkout": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "source": {
+        "state": "missing",
+        "candidates": 0
+      },
+      "errors": []
+    }
+  ],
+  "decision": "Initial begin: no pre-existing source candidate, owner or outstanding reservation. Prepare before claim, create clean pinned source through Worktrunk, then fresh implementation.",
+  "prerequisite_ref": "workflows/idea-capture-and-conversion-05-to-spec/events/finish-complete-0010.yaml",
+  "prerequisite_verified": "Canonical05 already verified finished, published and owned resources removed;06 also terminal16, but is not a07 dependency.",
+  "preserved_streams": "All unrelated active/damaged/unknown tracker, schema and resolver streams remain unchanged. Incomplete inventory and unknown ownership are remaining uncertainty, not blanket block or compatibility proof.",
+  "shared_contract_hazards": [
+    "Idea semantic identity and historical grilling/coverage authority",
+    "Public read/list/status, normal record operations and /to-spec/sharedcoverage callers",
+    "Historical format compatibility and explicit current user approval",
+    "Publication/content freshness distinct from destination implementation progress"
+  ],
+  "integration": "Fresh source review and current-base affected-interface drift/candidate checks are required before integration.",
+  "preparation_identity": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "branch": "feature/idea-capture-and-conversion-07-corrections",
+    "base_branch": "master",
+    "commit": "12493704aaa9b3bf8a23b1bf8f09ebf6c1aa9320",
+    "tree": "51dc534bafbf2b3d761ec232e962eeb562592d50"
+  }
+}

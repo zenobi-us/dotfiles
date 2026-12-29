@@ -1,0 +1,56 @@
+{
+  "backend": "local-markdown",
+  "changes": {
+    "dependency_edges_added": [],
+    "dependency_edges_removed": [],
+    "fields": {
+      "schema": {
+        "after": null,
+        "before": "tracker-ticket/v1"
+      },
+      "schemaVersion": {
+        "after": "tracker-ticket/v2",
+        "before": null
+      },
+      "work_status": {
+        "after": "claimed",
+        "before": "unclaimed"
+      }
+    }
+  },
+  "initiatives": [],
+  "ok": true,
+  "operation": "update",
+  "publication": {
+    "details": [
+      "Commit and publish the updated record if its store uses Git."
+    ],
+    "status": "required"
+  },
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [
+    {
+      "blocked_by": [
+        "idea-capture-and-conversion-05-to-spec"
+      ],
+      "id": "idea-capture-and-conversion-07-corrections",
+      "ref": "tracker/tickets/idea-capture-and-conversion-07-corrections.md",
+      "state": "claimed",
+      "title": "Correct converted ideas without losing valid coverage"
+    }
+  ],
+  "upgrade": {
+    "artifact": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/tracker/tickets/idea-capture-and-conversion-07-corrections.md",
+    "changed": true,
+    "from": "tracker-ticket/v1",
+    "status": "completed",
+    "to": "tracker-ticket/v2"
+  },
+  "validation": {
+    "details": [
+      "Validated source, lossless conversion and requested mutation before atomic persistence."
+    ],
+    "status": "passed"
+  }
+}

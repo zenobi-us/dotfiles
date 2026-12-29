@@ -1,14 +1,14 @@
 ---
+schemaVersion: tracker-ticket/v2
 blocked_by: 
   - idea-capture-and-conversion-05-to-spec
 id: idea-capture-and-conversion-07-corrections
 parent: idea-capture-and-conversion
-schema: tracker-ticket/v1
 sequence: 7
 title: Correct converted ideas without losing valid coverage
 triage: ready-for-agent
 type: enhancement
-work_status: unclaimed
+work_status: "claimed"
 ---
 
 ## What to build

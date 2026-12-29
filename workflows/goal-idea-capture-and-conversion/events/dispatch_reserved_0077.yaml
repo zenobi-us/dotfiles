@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "dispatch_reserved_0077",
+  "parent_event": "limits_renewed_0076",
+  "kind": "dispatch_reserved",
+  "created_at": "2026-12-29T21:21:58.448Z",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-07-corrections.md",
+  "phase": "start",
+  "attempt": 1,
+  "dispatch_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0077.yaml",
+  "phase_start_ref": "workflows/idea-capture-and-conversion-07-corrections/events/start-0001.yaml",
+  "source_commit": "12493704aaa9b3bf8a23b1bf8f09ebf6c1aa9320",
+  "source_tree": "51dc534bafbf2b3d761ec232e962eeb562592d50",
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/capturing-ideas",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-tickets",
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/package.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/extension.json"
+  ],
+  "coordination_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/start-0001-coordination.json",
+  "coordination_assessment_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/start-0001-assessment.json",
+  "initial_preparation_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/start-preparation-start-0001.json",
+  "approval_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/start-0001-goal-approval.json",
+  "dispatches_consumed": 22,
+  "remaining_dispatches": 8,
+  "fixes_consumed": {
+    "idea-capture-and-conversion-06-to-tickets": 2
+  },
+  "configured_token_budget": 3000000,
+  "outstanding_dispatches": [
+    "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0077.yaml"
+  ],
+  "reason": "Initial final frozen correction implementation; prerequisite05 terminal10 verified. No existing source/owner/reservation, caller-owned preparation, scoped canonical claim and clean pinned Worktrunk source."
+}
