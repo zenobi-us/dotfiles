@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "checkpoint_0075",
+  "parent_event": "checkpoint_0074",
+  "kind": "checkpoint",
+  "created_at": "2026-12-29T20:21:48.198Z",
+  "reason": "Correct the ticket05 terminal reference in checkpoint0074 without rewriting it. Preserve all completion, accounting and paused-boundary facts.",
+  "latest_valid_ticket_receipts": {
+    "idea-capture-and-conversion-01-capture": "workflows/idea-capture-and-conversion-01-capture/events/finish-complete-0054.yaml",
+    "idea-capture-and-conversion-03-research": "workflows/idea-capture-and-conversion-03-research/events/finish-complete-0008.yaml",
+    "idea-capture-and-conversion-04-grilling": "workflows/idea-capture-and-conversion-04-grilling/events/finish-complete-0009.yaml",
+    "idea-capture-and-conversion-05-to-spec": "workflows/idea-capture-and-conversion-05-to-spec/events/finish-complete-0010.yaml",
+    "idea-capture-and-conversion-06-to-tickets": "workflows/idea-capture-and-conversion-06-to-tickets/events/finish-complete-0016.yaml"
+  },
+  "remaining_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "remaining_deliverables": [
+    "Corrections ticket07 through independent review/publication/cleanup",
+    "Final integrated acceptance evidence"
+  ],
+  "dispatches_consumed": 21,
+  "remaining_dispatches": 9,
+  "fixes_consumed": {
+    "idea-capture-and-conversion-06-to-tickets": 2
+  },
+  "configured_token_budget": 2000000,
+  "omp_accounting": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "tokens_used": 1998068,
+    "configured_run_total": 2000000,
+    "remaining_at_observation": 1932,
+    "source": "goal.get before corrections preparation; no replacement goal or allowance reset"
+  },
+  "active_agents": [],
+  "outstanding_dispatches": [],
+  "next_action": "Request explicit renewal of the existing total allowance, then resume same goal/journal and inspect ticket07 afresh.",
+  "corrects_event": "checkpoint_0074"
+}
