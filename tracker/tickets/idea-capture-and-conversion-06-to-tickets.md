@@ -8,7 +8,7 @@ sequence: 6
 title: Convert an idea directly into tickets
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
