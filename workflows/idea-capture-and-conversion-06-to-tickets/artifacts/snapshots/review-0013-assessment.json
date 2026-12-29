@@ -1,0 +1,39 @@
+{
+  "source": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+    "branch": "feature/idea-capture-and-conversion-06-to-tickets",
+    "base_branch": "master",
+    "commit": "f587fba992dd3013742f99e18f3016038884a036",
+    "tree": "7006819d4f7b6ae30cff83939a4894b976e6a383"
+  },
+  "review_base_commit": "7954db00c3ba4f98310a9da4d72932e76dfcbec8",
+  "source_fork_base": "5a002c954d08856560809931f4b2e4c69a6d4a31",
+  "base_changed_affected_scope": [
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json"
+  ],
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets",
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/package.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/extension.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-tickets",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec"
+  ],
+  "decision": "Allow distinct fresh independent review of all13 feature+fix changes after accepted two-blocker fix and full fixer shutdown. No outstanding reservation. Old FAILURE covers01fa only. Current base has separately approved/verified classifier repair outside product scopes; no other affected-scope base drift.",
+  "original_review_ref": "workflows/idea-capture-and-conversion-06-to-tickets/events/review-result-20843fef-d03e-40fd-b439-1151bbc7eebb.yaml",
+  "accepted_fix_ref": "workflows/idea-capture-and-conversion-06-to-tickets/events/fix-complete-0012.yaml",
+  "resolved_prior_ids": [
+    "STD-001",
+    "SPEC-001"
+  ],
+  "baseline_limitations": [
+    "Actual-module typing exited 2 with exactly the three unchanged preintegration.ts diagnostics; no new diagnostic.",
+    "Retained broader manifest typing and inherited legacy canonical-identity failures remain nonpassing, not successful validation.",
+    "Nine selected records callers passed with 33 filtered cases. This does not claim the full legacy file passed."
+  ],
+  "tool_prerequisite_commit": "062d3f7f069ca1244229d01eb8ca0d097d70ee4f",
+  "uncertainty": "Inventory incomplete and overlaps with other tracker/schema/resolver streams remain risks, not global blockers or compatibility proof. Integration must reassess then-current base.",
+  "authority_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/snapshots/start-0002-original-approval.json"
+}

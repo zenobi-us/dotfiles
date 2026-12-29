@@ -1,0 +1,225 @@
+{
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "review_base_commit": "7954db00c3ba4f98310a9da4d72932e76dfcbec8",
+  "source": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+    "branch": "feature/idea-capture-and-conversion-06-to-tickets",
+    "base_branch": "master",
+    "commit": "f587fba992dd3013742f99e18f3016038884a036",
+    "tree": "7006819d4f7b6ae30cff83939a4894b976e6a383"
+  },
+  "changed_scope": [
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/coverage.md",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/tasks/initiative.md",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-locks.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-tickets/SKILL.md",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-tickets/references/idea-conversion.md"
+  ],
+  "affected_contracts": [
+    "Explicit canonical idea /to-tickets input with preserved ordinary conversation/initiative tracer-bullet behavior",
+    "All-current-concept grilling and clarification pre-write gate; complete genuinely approved breakdown separate from coverage consent",
+    "Normal destination whole-plan create/update, parentless tickets and optional complete initiative membership",
+    "Direct dependency graph validation, stable IDs/work state/metadata and exact partial-persistence/publication outcomes",
+    "Shared tracker-coverage/v1 proposed/current user-confirmed destination coverage and owner-derived counts/status/filtering",
+    "Containing-initiative publication proof for ticket coverage, including split stores; required-publication failure integrity",
+    "record-markdown.mq missing-section insertion preservation for normal destination and initiative consumers",
+    "Matt Pocock plugin and shared marketplace metadata",
+    "Publication-boundary membership validation shared by candidate writes, record readback and coverage propose/confirm/projection",
+    "Result-preserving cleanup of all destination and outer idea locks, including primary/acquisition/close/unlink failures"
+  ],
+  "integration_checks": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "install",
+        "--filter",
+        "@zenobis/agent-bundle-agent-core",
+        "--filter",
+        "@zenobis/agent-bundle-matt-pocock",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-schema.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-upgrade.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/dep-tree-markdown.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/layout.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/api.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts",
+        "--test-name-pattern",
+        "actual initiative update|membership projection|selected record kind|ticket update and bulk|ticket updates support|mixed stores keep|standalone ticket check|CLI failures retain|actual CLI plans"
+      ]
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "set -e; output=$(mktemp \"${TMPDIR:?}/idea-records.XXXXXX\"); trap 'rm -f \"$output\"' EXIT; mise exec -- bun build mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts --target bun --packages external --outfile \"$output\""
+      ]
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets"
+      ]
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec"
+      ]
+    }
+  ],
+  "accepted_fix_ref": "workflows/idea-capture-and-conversion-06-to-tickets/events/fix-complete-0012.yaml",
+  "fix_result_ref": "workflows/idea-capture-and-conversion-06-to-tickets/events/fix-result-723accea-74b4-4662-aef7-8d323cccb434.yaml",
+  "original_review_ref": "workflows/idea-capture-and-conversion-06-to-tickets/events/review-result-20843fef-d03e-40fd-b439-1151bbc7eebb.yaml",
+  "original_review_artifact_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/reviews/review-review-result-20843fef-d03e-40fd-b439-1151bbc7eebb.md",
+  "resolved_finding_ids": [
+    "STD-001",
+    "SPEC-001"
+  ],
+  "fix_report_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/723accea-74b4-4662-aef7-8d323cccb434/fix-verification-final.json",
+  "nonpassing_checks_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/723accea-74b4-4662-aef7-8d323cccb434/nonpassing-checks-final.json",
+  "baseline_limitations": [
+    "Actual-module typing exited 2 with exactly the three unchanged preintegration.ts diagnostics; no new diagnostic.",
+    "Retained broader manifest typing and inherited legacy canonical-identity failures remain nonpassing, not successful validation.",
+    "Nine selected records callers passed with 33 filtered cases. This does not claim the full legacy file passed."
+  ],
+  "original_real_acceptance_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-preservation-proof.json",
+  "new_public_read_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/723accea-74b4-4662-aef7-8d323cccb434/public-read.json",
+  "tool_prerequisite": {
+    "commit": "062d3f7f069ca1244229d01eb8ca0d097d70ee4f",
+    "separately_approved": true,
+    "base_only": true,
+    "verification_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/snapshots/receipt-tool-repair-verification-0001.json"
+  },
+  "contract_check_note": "No to-tickets contracts.json exists; validate existing tracker owner and affected to-spec normal-writer contract. Full legacy records file and typing are explicitly not green."
+}
