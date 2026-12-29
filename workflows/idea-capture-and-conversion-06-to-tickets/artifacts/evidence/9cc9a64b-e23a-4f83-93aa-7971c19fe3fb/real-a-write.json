@@ -1,0 +1,31 @@
+{
+  "idea_ref": "tracker/ideas/manual-notes.md",
+  "expected_sha256": "e53e464aec7f3c5ffa2857ef2e8b14e34be4b6cd97922789106afa4ca0b9342e",
+  "invocation": "/to-tickets",
+  "breakdown": {
+    "confirmation": {
+      "approved": true,
+      "question": "Approve Breakdown A: tickets only; no new initiative; the complete retain-reopen-notes slice, no parent, no blockers, sequence 1?",
+      "answer": {
+        "text": "approve",
+        "source": "session:01a2be6d-0fbd-710c-bcd5-83be8fb99b42/functions.ask:Requesting genuine conversion breakdown approval#breakdown_a"
+      }
+    },
+    "destinations": [
+      {
+        "operation": "create",
+        "kind": "ticket",
+        "id": "retain-reopen-notes",
+        "record": {
+          "schemaVersion": "tracker-ticket/v2",
+          "id": "retain-reopen-notes",
+          "title": "Retain and reopen interview notes",
+          "work_status": "unclaimed",
+          "blocked_by": [],
+          "sequence": 1
+        },
+        "body": "\n## What to build\n\nDeliver the complete path from saving interview notes to reopening their canonical idea and linked interview records in a later session.\n\n## Acceptance criteria\n\n- Preserve original questions, answers, conclusions, and provenance indefinitely.\n- Never delete notes, including after verification.\n- A fresh public process resolves the saved canonical idea and linked interview records.\n- No application UI or implementation dispatch is required.\n\n## Comments\n\nApproved as a complete tickets-only vertical slice. This record is planned work, not implemented work.\n"
+      }
+    ]
+  }
+}

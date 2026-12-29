@@ -1,0 +1,219 @@
+{
+  "backend": "local-markdown",
+  "changes": {
+    "dependency_edges_added": [
+      {
+        "from": "verify-note-reopening",
+        "to": "retain-reopen-notes"
+      }
+    ],
+    "dependency_edges_removed": [],
+    "fields": {
+      "tracker/initiatives/retained-interview-notes/index.md": {
+        "after_sha256": "d633b0de33b6925442b570463c2006a1d5137769bf740e8ccbc161cb827c60c2",
+        "before_sha256": "bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a",
+        "operation": "update"
+      },
+      "tracker/tickets/existing-note-fixture.md": {
+        "after_sha256": "226410c9d7c615a70305d8e6df5dd40c18338376a0a4eeb1764cf2d6cb0bf248",
+        "before_sha256": "8963f84eee5fd232fa4168aeb4a1c03cfda874483ff8e2f25d818df54cdcdb59",
+        "operation": "update"
+      },
+      "tracker/tickets/verify-note-reopening.md": {
+        "after_sha256": "cc81ccc68f9e3eb6b5673697f96eae790497054fac709d46a77cb4f695311d76",
+        "before_sha256": null,
+        "operation": "create"
+      }
+    }
+  },
+  "destinations": [
+    {
+      "id": "existing-note-fixture",
+      "kind": "ticket",
+      "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-real.7gfjwo/tracker/tickets/existing-note-fixture.md",
+      "publication": {
+        "commit": "88a174e88361d0dffbaa6cbaf4df2957d32a0f7f",
+        "membership": [
+          {
+            "ref": "tracker/initiatives/retained-interview-notes/index.md",
+            "status": "required"
+          }
+        ],
+        "status": "required"
+      },
+      "records": {
+        "initiatives": [],
+        "tickets": [
+          {
+            "blocked_by": [],
+            "id": "existing-note-fixture",
+            "ref": "tracker/tickets/existing-note-fixture.md",
+            "state": "unclaimed",
+            "title": "Existing fixture child"
+          }
+        ]
+      },
+      "ref": "tracker/tickets/existing-note-fixture.md",
+      "root": "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-real.7gfjwo",
+      "sha256": "226410c9d7c615a70305d8e6df5dd40c18338376a0a4eeb1764cf2d6cb0bf248",
+      "source": "---\nschemaVersion: tracker-ticket/v2\nid: existing-note-fixture\ntitle: Existing fixture child\nparent: retained-interview-notes\nwork_status: unclaimed\nblocked_by: []\nsequence: 1\n---\n\n## What to build\nThis deterministic fixture child already exists before conversion. It is not generated work.\n\n## Comments\nKeep this fixture note unchanged.\n\n## Acceptance criteria\n\nKeep this deterministic fixture note unchanged. A fresh public read resolves the canonical idea and linked interview records. Notes remain available indefinitely without deletion.\n"
+    },
+    {
+      "id": "verify-note-reopening",
+      "kind": "ticket",
+      "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-real.7gfjwo/tracker/tickets/verify-note-reopening.md",
+      "publication": {
+        "commit": "88a174e88361d0dffbaa6cbaf4df2957d32a0f7f",
+        "membership": [
+          {
+            "ref": "tracker/initiatives/retained-interview-notes/index.md",
+            "status": "required"
+          }
+        ],
+        "status": "required"
+      },
+      "records": {
+        "initiatives": [],
+        "tickets": [
+          {
+            "blocked_by": [
+              "retain-reopen-notes"
+            ],
+            "id": "verify-note-reopening",
+            "ref": "tracker/tickets/verify-note-reopening.md",
+            "state": "unclaimed",
+            "title": "Verify retained notes through fresh canonical reads"
+          }
+        ]
+      },
+      "ref": "tracker/tickets/verify-note-reopening.md",
+      "root": "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-real.7gfjwo",
+      "sha256": "cc81ccc68f9e3eb6b5673697f96eae790497054fac709d46a77cb4f695311d76",
+      "source": "---\nschemaVersion: tracker-ticket/v2\nid: verify-note-reopening\ntitle: Verify retained notes through fresh canonical reads\nwork_status: unclaimed\nparent: retained-interview-notes\nblocked_by:\n  - retain-reopen-notes\nsequence: 2\n---\n\n## What to build\n\nProvide a repeatable verification path for retained interview notes through fresh canonical public reads. Retained-note behavior must exist before this verification starts.\n\n## Acceptance criteria\n\n- Use a later process to read the canonical idea and both linked confirmed interview records.\n- Preserve exact original answers and provenance.\n- Verification does not delete notes.\n\n## Comments\n\nApproved as planned verification work; do not implement or claim it during conversion.\n"
+    },
+    {
+      "id": "retained-interview-notes",
+      "kind": "initiative",
+      "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-real.7gfjwo/tracker/initiatives/retained-interview-notes/index.md",
+      "publication": {
+        "commit": "88a174e88361d0dffbaa6cbaf4df2957d32a0f7f",
+        "status": "required"
+      },
+      "records": {
+        "initiatives": [
+          {
+            "children": [
+              {
+                "id": "existing-note-fixture",
+                "ref": "tracker/tickets/existing-note-fixture.md"
+              },
+              {
+                "id": "verify-note-reopening",
+                "ref": "tracker/tickets/verify-note-reopening.md"
+              }
+            ],
+            "id": "retained-interview-notes",
+            "ref": "tracker/initiatives/retained-interview-notes/index.md",
+            "title": "Retain and reopen interview notes"
+          }
+        ],
+        "tickets": [
+          {
+            "blocked_by": [],
+            "id": "existing-note-fixture",
+            "ref": "tracker/tickets/existing-note-fixture.md",
+            "state": "unclaimed",
+            "title": "Existing fixture child"
+          },
+          {
+            "blocked_by": [
+              "retain-reopen-notes"
+            ],
+            "id": "verify-note-reopening",
+            "ref": "tracker/tickets/verify-note-reopening.md",
+            "state": "unclaimed",
+            "title": "Verify retained notes through fresh canonical reads"
+          }
+        ]
+      },
+      "ref": "tracker/initiatives/retained-interview-notes/index.md",
+      "root": "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-real.7gfjwo",
+      "sha256": "d633b0de33b6925442b570463c2006a1d5137769bf740e8ccbc161cb827c60c2",
+      "source": "---\nschemaVersion: tracker-initiative/v2\nid: retained-interview-notes\ntitle: Retain and reopen interview notes\nfixture_marker: candidate-real-353ec8e1\n---\n\n## Problem Statement\nInterview notes must remain available when the operator returns in a later session.\n\n## Solution\nRetain the temporary interview notes indefinitely. Never delete the notes. Reopen them through the saved canonical idea reference and its linked interview records.\n\n## User Stories\n1. As the operator, I want to keep interview notes indefinitely so that the original answers remain available.\n2. As the operator, I want no automatic deletion after verification so that verification does not remove notes.\n3. As the operator, I want to reopen the saved canonical idea reference in a later session so that I can find its linked interview records.\n4. As the operator, I want the linked interview records to preserve questions, answers, conclusions, and provenance so that I can recover the decision.\n\n## Implementation Decisions\nUse persisted idea and exploration records. Preserve the original sentence, current concept meanings, research evidence, and explicit confirmations. Retain the notes indefinitely; do not implement note deletion. Use the canonical idea reference as the reopening entry point.\n\n## Testing Decisions\nUse the current public tracker operations to read the saved idea and its linked interview records in a fresh process. Check indefinite retention and canonical-reference reopening against the preserved operator conclusions. This conversion exercise does not implement an application or run a new interview.\n\n## Out of Scope\nApplication implementation, new interviews, note deletion, external publication, and work dispatch are outside this isolated conversion exercise.\n\n## Further Notes\n\nReuse the genuine retention and reopening interviews from run 2ecd2d9c-922a-4bda-8c6a-00ce2d9370ef. They are grilling evidence, not conversion coverage approval.\n\nThis named-section update preserves the original specification, the existing fixture discussion, and the discovered child membership. Notes remain retained indefinitely and reopen through the canonical idea reference.\n\n## Tickets\n- [Existing fixture child](../../tickets/existing-note-fixture.md)\n\n- [Verify retained notes through fresh canonical reads](../../tickets/verify-note-reopening.md)\n\n## Comments\nFixture setup discussion: retain this note and the existing child during specification updates. The child is deterministic setup, not generated implementation work.\n"
+    }
+  ],
+  "initiatives": [
+    {
+      "children": [
+        {
+          "id": "existing-note-fixture",
+          "ref": "tracker/tickets/existing-note-fixture.md"
+        },
+        {
+          "id": "verify-note-reopening",
+          "ref": "tracker/tickets/verify-note-reopening.md"
+        }
+      ],
+      "id": "retained-interview-notes",
+      "ref": "tracker/initiatives/retained-interview-notes/index.md",
+      "title": "Retain and reopen interview notes"
+    }
+  ],
+  "ok": true,
+  "operation": "coverage write",
+  "persisted": true,
+  "persisted_records": [
+    {
+      "id": "existing-note-fixture",
+      "kind": "ticket",
+      "ref": "tracker/tickets/existing-note-fixture.md",
+      "sha256": "226410c9d7c615a70305d8e6df5dd40c18338376a0a4eeb1764cf2d6cb0bf248"
+    },
+    {
+      "id": "verify-note-reopening",
+      "kind": "ticket",
+      "ref": "tracker/tickets/verify-note-reopening.md",
+      "sha256": "cc81ccc68f9e3eb6b5673697f96eae790497054fac709d46a77cb4f695311d76"
+    },
+    {
+      "id": "retained-interview-notes",
+      "kind": "initiative",
+      "ref": "tracker/initiatives/retained-interview-notes/index.md",
+      "sha256": "d633b0de33b6925442b570463c2006a1d5137769bf740e8ccbc161cb827c60c2"
+    }
+  ],
+  "publication": {
+    "details": [
+      "tracker/tickets/existing-note-fixture.md: required",
+      "tracker/tickets/verify-note-reopening.md: required",
+      "tracker/initiatives/retained-interview-notes/index.md: required"
+    ],
+    "status": "required"
+  },
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [
+    {
+      "blocked_by": [],
+      "id": "existing-note-fixture",
+      "ref": "tracker/tickets/existing-note-fixture.md",
+      "state": "unclaimed",
+      "title": "Existing fixture child"
+    },
+    {
+      "blocked_by": [
+        "retain-reopen-notes"
+      ],
+      "id": "verify-note-reopening",
+      "ref": "tracker/tickets/verify-note-reopening.md",
+      "state": "unclaimed",
+      "title": "Verify retained notes through fresh canonical reads"
+    }
+  ],
+  "validation": {
+    "details": [
+      "Complete membership and direct dependency graph validated before writes and through normal discovery afterward. Conversion requires separate publication and coverage confirmation."
+    ],
+    "status": "passed"
+  }
+}

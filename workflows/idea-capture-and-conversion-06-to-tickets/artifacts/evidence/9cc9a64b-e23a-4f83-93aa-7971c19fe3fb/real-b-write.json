@@ -1,0 +1,43 @@
+{
+  "idea_ref": "tracker/ideas/manual-notes.md",
+  "expected_sha256": "a3fd5eff28464bab3d992163fac0ae9e349124a30a7f4058039aeea3a8c47276",
+  "invocation": "/to-tickets",
+  "breakdown": {
+    "confirmation": {
+      "approved": true,
+      "question": "Approve Breakdown B: the exact existing-note-fixture acceptance-section update and new verify-note-reopening ticket, existing initiative membership, direct retain-reopen-notes blocker, and granularity?",
+      "answer": {
+        "text": "approve",
+        "source": "session:01a2be6d-0fbd-710c-bcd5-83be8fb99b42/functions.ask:Requesting genuine conversion breakdown approval#breakdown_b"
+      }
+    },
+    "destinations": [
+      {
+        "operation": "update",
+        "kind": "ticket",
+        "id": "existing-note-fixture",
+        "expected_sha256": "8963f84eee5fd232fa4168aeb4a1c03cfda874483ff8e2f25d818df54cdcdb59",
+        "sections": {
+          "Acceptance criteria": "Keep this deterministic fixture note unchanged. A fresh public read resolves the canonical idea and linked interview records. Notes remain available indefinitely without deletion."
+        }
+      },
+      {
+        "operation": "create",
+        "kind": "ticket",
+        "id": "verify-note-reopening",
+        "record": {
+          "schemaVersion": "tracker-ticket/v2",
+          "id": "verify-note-reopening",
+          "title": "Verify retained notes through fresh canonical reads",
+          "work_status": "unclaimed",
+          "parent": "retained-interview-notes",
+          "blocked_by": [
+            "retain-reopen-notes"
+          ],
+          "sequence": 2
+        },
+        "body": "\n## What to build\n\nProvide a repeatable verification path for retained interview notes through fresh canonical public reads. Retained-note behavior must exist before this verification starts.\n\n## Acceptance criteria\n\n- Use a later process to read the canonical idea and both linked confirmed interview records.\n- Preserve exact original answers and provenance.\n- Verification does not delete notes.\n\n## Comments\n\nApproved as planned verification work; do not implement or claim it during conversion.\n"
+      }
+    ]
+  }
+}

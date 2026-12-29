@@ -1,0 +1,15 @@
+{
+  "backend": null,
+  "changes": null,
+  "initiatives": [],
+  "ok": false,
+  "operation": "local standards review",
+  "publication": null,
+  "rendered": "## Documented standard violation\n\nP2 — mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:145–149 bypasses the Markdown owner for planning updates. It extracts frontmatter with a JavaScript regular expression and reconstructs the Markdown wrapper. AGENTS.md, “Local Markdown,” and mq-query require Markdown inspection and transformation through mq with OKF. Put the frontmatter boundary extraction and document reconstruction in the existing record-markdown.mq owner. Keep any required lossless YAML work behind that boundary.\n\n## Code-smell judgments\n\nDuplicated Code — destinations.ts:211–215 repeats complete discovery for each saved candidate. readDestination already calls checkRecord at line 74; the next statement calls it again. This inherited single-record duplication now runs across the batch. Return the checked projection with the destination read and reuse it. These calls can traverse the tracker and dependency graph; they are not simple getters.\n\nDivergent Change — destinations.ts:95–225 combines request dispatch, record construction, section edits, planning edits, membership expansion, locking, persistence, change accounting, and publication reporting. The batch extension adds several independent reasons to change destinationOperation. Extract candidate preparation and persistence/accounting helpers. Keep one transaction coordinator and the existing shared validators.\n\nRepeated Switches — record-migration.ts:375–418 repeatedly chooses between the proposed-document overlay and filesystem reads. The same choice controls child fields, direct children, parent existence, parent fields, and ancestor fields. A record reader for the selected snapshot would keep those reads consistent and remove repeated storage-selection branches. This is a maintainability recommendation, not a documented-rule failure.\n\n## Scope and limits\n\nReviewed the requested fixed-point, staged, and unstaged diffs plus the linked idea-conversion procedure. Canonical ticket and initiative requirements came from the designated publication root. No source or tracker mutations, commits, network operations, or tests ran. Deterministic approvals are not real user acceptance. Real interaction evidence remains pending with the caller. The reported TypeScript LSP limitation remains unresolved.",
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [],
+    "status": "failed"
+  }
+}

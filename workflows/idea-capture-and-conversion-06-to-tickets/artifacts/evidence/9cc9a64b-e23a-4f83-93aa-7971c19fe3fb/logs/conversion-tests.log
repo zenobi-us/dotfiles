@@ -1,0 +1,259 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:
+148 |   const breakdown = approvedBreakdown([
+149 |     { operation: "update", kind: "ticket", id: "existing", expected_sha256: existing.sha256, sections: { "What to build": "Retain every note until explicit deletion." }, planning: { parent: "notes", sequence: 9 } },
+150 |     { ...plannedTicket("new", ["existing"], "notes"), record: { ...plannedTicket("new", ["existing"], "notes").record, sequence: 1 } },
+151 |   ]);
+152 |   const result = await call(f, "write", { invocation: "/to-tickets", breakdown });
+153 |   expect(result).toMatchObject({ ok: true, persisted: true, tickets: [{ id: "existing", state: "claimed", blocked_by: [] }, { id: "new", state: "unclaimed", blocked_by: ["existing"] }] });
+                       ^
+error: expect(received).toMatchObject(expected)
+
+@@ -1,4 +1,192 @@
+  {
++   "changes": {
++     "dependency_edges_added": [
++       {
++         "from": "new",
++         "to": "existing",
++       },
++     ],
++     "dependency_edges_removed": [],
++     "fields": {
++       "shared://tracker/initiatives/notes/index.md": {
++         "after_sha256": "ce935bc3d9f1d73e7d1e058e1e3c24281819cc35a3f9888359be6ab826a59932",
++         "before_sha256": "635dcf31ea9207a098550c95c224ecfd4ca4c78ee75ebba3473f7334bc3a8ea4",
++         "operation": "update",
++       },
++       "shared://tracker/tickets/existing.md": {
++         "after_sha256": "2578805750a6ce79181e2c41004f9a5ee7249e330d73767230d41accd2f52c7e",
++         "before_sha256": "9c532d2a8b4704956e8596e0a8d4ef87ebd936f930df4256245efcc6b70cc5b6",
++         "operation": "update",
++       },
++       "shared://tracker/tickets/new.md": {
++         "after_sha256": "6a5968b388467125e080861b155444525783f00aadf2b4fa75a86f08bd235a25",
++         "before_sha256": null,
++         "operation": "create",
++       },
++     },
++   },
++   "destinations": [
++     {
++       "id": "existing",
++       "kind": "ticket",
++       "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/coverage-C2eRlt/shared/example-invalid-coverage-fixture--ea0f1331/tracker/tickets/existing.md",
++       "publication": {
++         "status": "local-only",
++       },
++       "ref": "shared://tracker/tickets/existing.md",
++       "root": "/var/home/zenobius/.cache/idea-goal.FYfrvk/coverage-C2eRlt/shared/example-invalid-coverage-fixture--ea0f1331",
++       "sha256": "2578805750a6ce79181e2c41004f9a5ee7249e330d73767230d41accd2f52c7e",
++       "source": 
++ "---
++ schemaVersion: tracker-ticket/v2
++ id: existing
++ title: existing
++ work_status: "claimed"
++ blocked_by: []
++ parent: notes
++ sequence: 9
++ ---
++ 
++ ## What to build
++ 
++ Retain every note until explicit deletion.
++ 
++ ## Acceptance criteria
++ 
++ Persist and reopen by canonical reference.
++ 
++ ## Comments
++ 
++ Keep this ticket discussion.
++ "
++ ,
++     },
++     {
++       "id": "new",
++       "kind": "ticket",
++       "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/coverage-C2eRlt/shared/example-invalid-coverage-fixture--ea0f1331/tracker/tickets/new.md",
++       "publication": {
++         "status": "local-only",
++       },
++       "ref": "shared://tracker/tickets/new.md",
++       "root": "/var/home/zenobius/.cache/idea-goal.FYfrvk/coverage-C2eRlt/shared/example-invalid-coverage-fixture--ea0f1331",
++       "sha256": "6a5968b388467125e080861b155444525783f00aadf2b4fa75a86f08bd235a25",
++       "source": 
++ "---
++ schemaVersion: tracker-ticket/v2
++ id: new
++ title: new
++ work_status: unclaimed
++ blocked_by:
++   - existing
++ parent: notes
++ sequence: 1
++ ---
++ 
++ ## What to build
++ 
++ Keep and reopen notes.
++ 
++ ## Acceptance criteria
++ 
++ Persist and reopen by canonical reference.
++ 
++ ## Comments
++ 
++ Keep this ticket discussion.
++ "
++ ,
++     },
++     {
++       "id": "notes",
++       "kind": "initiative",
++       "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/coverage-C2eRlt/shared/example-invalid-coverage-fixture--ea0f1331/tracker/initiatives/notes/index.md",
++       "publication": {
++         "status": "local-only",
++       },
++       "ref": "shared://tracker/initiatives/notes/index.md",
++       "root": "/var/home/zenobius/.cache/idea-goal.FYfrvk/coverage-C2eRlt/shared/example-invalid-coverage-fixture--ea0f1331",
++       "sha256": "ce935bc3d9f1d73e7d1e058e1e3c24281819cc35a3f9888359be6ab826a59932",
++       "source": 
++ "---
++ schemaVersion: tracker-initiative/v2
++ id: notes
++ title: Notes
++ custom:
++   retained: true
++ ---
++ 
++ ## Solution
++ 
++ Keep notes and reopen by canonical reference.
++ 
++ ## Out of Scope
++ 
++ Search is not required.
++ 
++ ## Tickets
++ 
++ - [sibling](../../tickets/sibling.md)
++ 
++ - [existing](../../tickets/existing.md)
++ - [new](../../tickets/new.md)
++ 
++ ## Comments
++ 
++ Preserve this discussion.
++ "
++ ,
++     },
++   ],
++   "initiatives": [
++     {
++       "children": [
++         {
++           "id": "existing",
++           "ref": "shared://tracker/tickets/existing.md",
++         },
++         {
++           "id": "new",
++           "ref": "shared://tracker/tickets/new.md",
++         },
++         {
++           "id": "sibling",
++           "ref": "shared://tracker/tickets/sibling.md",
++         },
++       ],
++       "id": "notes",
++       "ref": "shared://tracker/initiatives/notes/index.md",
++       "title": "Notes",
++     },
++   ],
+    "ok": true,
+    "persisted": true,
++   "persisted_records": [
++     {
++       "id": "existing",
++       "kind": "ticket",
++       "ref": "shared://tracker/tickets/existing.md",
++       "sha256": "2578805750a6ce79181e2c41004f9a5ee7249e330d73767230d41accd2f52c7e",
++     },
++     {
++       "id": "new",
++       "kind": "ticket",
++       "ref": "shared://tracker/tickets/new.md",
++       "sha256": "6a5968b388467125e080861b155444525783f00aadf2b4fa75a86f08bd235a25",
++     },
++     {
++       "id": "notes",
++       "kind": "initiative",
++       "ref": "shared://tracker/initiatives/notes/index.md",
++       "sha256": "ce935bc3d9f1d73e7d1e058e1e3c24281819cc35a3f9888359be6ab826a59932",
++     },
++   ],
++   "publication": {
++     "details": [
++       "shared://tracker/tickets/existing.md: local-only",
++       "shared://tracker/tickets/new.md: local-only",
++       "shared://tracker/initiatives/notes/index.md: local-only",
++     ],
++     "status": "local-only",
++   },
+    "tickets": [
+@@ -7,3 +195,5 @@
+        "id": "existing",
++       "ref": "shared://tracker/tickets/existing.md",
+        "state": "claimed",
++       "title": "existing",
+      },
+@@ -14,5 +204,36 @@
+        "id": "new",
++       "ref": "shared://tracker/tickets/new.md",
++       "state": "unclaimed",
++       "title": "new",
++     },
++     {
++       "blocked_by": [],
++       "id": "existing",
++       "ref": "shared://tracker/tickets/existing.md",
++       "state": "claimed",
++       "title": "existing",
++     },
++     {
++       "blocked_by": [
++         "existing",
++       ],
++       "id": "new",
++       "ref": "shared://tracker/tickets/new.md",
++       "state": "unclaimed",
++       "title": "new",
++     },
++     {
++       "blocked_by": [],
++       "id": "sibling",
++       "ref": "shared://tracker/tickets/sibling.md",
+        "state": "unclaimed",
++       "title": "sibling",
+      },
+    ],
++   "validation": {
++     "details": [
++       "Complete membership and direct dependency graph validated before writes and through normal discovery afterward. Conversion requires separate publication and coverage confirmation.",
++     ],
++     "status": "passed",
++   },
+  }
+
+- Expected  - 0
++ Received  + 221
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:153:18)
+(fail) mixed new and existing tickets join an existing initiative without changing work state, specification or siblings [6154.85ms]
+
+ 35 pass
+ 1 fail
+ 134 expect() calls
+Ran 36 tests across 2 files. [57.15s]

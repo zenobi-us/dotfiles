@@ -1,0 +1,29 @@
+{
+  "idea_ref": "tracker/ideas/manual-notes.md",
+  "expected_sha256": "e53e464aec7f3c5ffa2857ef2e8b14e34be4b6cd97922789106afa4ca0b9342e",
+  "invocation": "/to-tickets",
+  "mappings": [
+    {
+      "concept_id": "retention",
+      "explanation": "The persisted ticket requires indefinite retention of original questions, answers, conclusions, and provenance, and prohibits deletion including after verification.",
+      "destinations": [
+        {
+          "kind": "ticket",
+          "id": "retain-reopen-notes",
+          "ref": "tracker/tickets/retain-reopen-notes.md"
+        }
+      ]
+    },
+    {
+      "concept_id": "reopening",
+      "explanation": "The persisted ticket requires a fresh public process to reopen the canonical idea and its linked interview records in a later session.",
+      "destinations": [
+        {
+          "kind": "ticket",
+          "id": "retain-reopen-notes",
+          "ref": "tracker/tickets/retain-reopen-notes.md"
+        }
+      ]
+    }
+  ]
+}

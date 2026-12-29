@@ -1,0 +1,29 @@
+{
+  "idea_ref": "tracker/ideas/manual-notes.md",
+  "expected_sha256": "a3fd5eff28464bab3d992163fac0ae9e349124a30a7f4058039aeea3a8c47276",
+  "invocation": "/to-tickets",
+  "mappings": [
+    {
+      "concept_id": "retention",
+      "explanation": "The updated existing fixture ticket requires notes to remain available indefinitely without deletion, while preserving its existing fixture intent and discussion.",
+      "destinations": [
+        {
+          "kind": "ticket",
+          "id": "existing-note-fixture",
+          "ref": "tracker/tickets/existing-note-fixture.md"
+        }
+      ]
+    },
+    {
+      "concept_id": "reopening",
+      "explanation": "The new existing-initiative member requires later-process reads of the canonical idea and both linked confirmed interviews, with exact answers and provenance preserved and no deletion.",
+      "destinations": [
+        {
+          "kind": "ticket",
+          "id": "verify-note-reopening",
+          "ref": "tracker/tickets/verify-note-reopening.md"
+        }
+      ]
+    }
+  ]
+}

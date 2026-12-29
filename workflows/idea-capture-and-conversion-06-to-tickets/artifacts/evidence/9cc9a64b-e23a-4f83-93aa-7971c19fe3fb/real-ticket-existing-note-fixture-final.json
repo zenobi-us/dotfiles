@@ -1,0 +1,46 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "destination": {
+    "id": "existing-note-fixture",
+    "kind": "ticket",
+    "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-real.7gfjwo/tracker/tickets/existing-note-fixture.md",
+    "publication": {
+      "commit": "450438cae4c6e4e8f3f9b083458fdab815479efd",
+      "membership": [
+        {
+          "ref": "tracker/initiatives/retained-interview-notes/index.md",
+          "status": "local-only"
+        }
+      ],
+      "status": "local-only"
+    },
+    "records": {
+      "initiatives": [],
+      "tickets": [
+        {
+          "blocked_by": [],
+          "id": "existing-note-fixture",
+          "ref": "tracker/tickets/existing-note-fixture.md",
+          "state": "unclaimed",
+          "title": "Existing fixture child"
+        }
+      ]
+    },
+    "ref": "tracker/tickets/existing-note-fixture.md",
+    "root": "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-real.7gfjwo",
+    "sha256": "226410c9d7c615a70305d8e6df5dd40c18338376a0a4eeb1764cf2d6cb0bf248",
+    "source": "---\nschemaVersion: tracker-ticket/v2\nid: existing-note-fixture\ntitle: Existing fixture child\nparent: retained-interview-notes\nwork_status: unclaimed\nblocked_by: []\nsequence: 1\n---\n\n## What to build\nThis deterministic fixture child already exists before conversion. It is not generated work.\n\n## Comments\nKeep this fixture note unchanged.\n\n## Acceptance criteria\n\nKeep this deterministic fixture note unchanged. A fresh public read resolves the canonical idea and linked interview records. Notes remain available indefinitely without deletion.\n"
+  },
+  "initiatives": [],
+  "ok": true,
+  "operation": "destination read",
+  "publication": null,
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [],
+    "status": "passed"
+  }
+}

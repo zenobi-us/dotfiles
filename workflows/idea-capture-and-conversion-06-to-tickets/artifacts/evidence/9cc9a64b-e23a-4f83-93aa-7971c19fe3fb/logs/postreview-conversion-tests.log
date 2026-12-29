@@ -1,0 +1,1001 @@
+bun test v1.4.4 (38afee6c8)
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:
+498 |   const flags = ["--allow-http-import", "--lockfile", lockfile, "-I", useHelper ? "raw" : "null", "-F", "json"];
+499 |   if (readRoot) flags.push(`--allow-read=${readRoot}`);
+500 |   for (const [name, value] of Object.entries(args)) flags.push("--argjson", name, JSON.stringify(value));
+501 |   if (useHelper) flags.push("--from-file", helper);
+502 |   else flags.push(`import "github.com/harehare/okf.mq" | ${query}`);
+503 |   return JSON.parse(execFileSync(mqBinary, flags, { input, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+                          ^
+error: Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation "inspect" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+
+ signal: null,
+ status: 1,
+ output: [ null, "", "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n" ],
+    pid: 1630308,
+ stdout: "",
+ stderr: "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n",
+
+      at genericNodeError (node:child_process:1097:13)
+      at checkExecSyncError (node:child_process:504:27)
+      at execFileSync (node:child_process:301:31)
+      at mq (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:503:21)
+      at discover (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:481:24)
+      at async validateDestinationCandidates (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:269:27)
+      at async destinationOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:202:9)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:92:9)
+(fail) mixed ticket breakdown is wholly gated before existing updates or new writes [206.80ms]
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+126 |       await destinationOperation(f, "create", plannedTicket("outside"));
+127 |       const saved = await readDestination(f, "ticket", "outside");
+128 |       markdown(["-I", "raw", "-F", "raw", "-o", path.join(path.dirname(saved.path), "alias.md"), 'import "github.com/harehare/okf.mq" | .'], saved.source);
+129 |       destinations[0] = plannedTicket("a", ["outside"]);
+130 |     }
+131 |     await expect(destinationOperation(f, "batch", { destinations })).rejects.toThrow(/unique|duplicate|cycle|not found|ambiguous/);
+                                                                                   ^
+error: expect(received).toThrow(expected)
+
+Expected pattern: /unique|duplicate|cycle|not found|ambiguous/
+Received message: "Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation \"inspect\" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq\nError: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n"
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:131:78)
+(fail) complete ticket breakdown rejects self before any destination write [101.96ms]
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+126 |       await destinationOperation(f, "create", plannedTicket("outside"));
+127 |       const saved = await readDestination(f, "ticket", "outside");
+128 |       markdown(["-I", "raw", "-F", "raw", "-o", path.join(path.dirname(saved.path), "alias.md"), 'import "github.com/harehare/okf.mq" | .'], saved.source);
+129 |       destinations[0] = plannedTicket("a", ["outside"]);
+130 |     }
+131 |     await expect(destinationOperation(f, "batch", { destinations })).rejects.toThrow(/unique|duplicate|cycle|not found|ambiguous/);
+                                                                                   ^
+error: expect(received).toThrow(expected)
+
+Expected pattern: /unique|duplicate|cycle|not found|ambiguous/
+Received message: "Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation \"inspect\" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq\nError: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n"
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:131:78)
+(fail) complete ticket breakdown rejects cycle before any destination write [101.50ms]
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+126 |       await destinationOperation(f, "create", plannedTicket("outside"));
+127 |       const saved = await readDestination(f, "ticket", "outside");
+128 |       markdown(["-I", "raw", "-F", "raw", "-o", path.join(path.dirname(saved.path), "alias.md"), 'import "github.com/harehare/okf.mq" | .'], saved.source);
+129 |       destinations[0] = plannedTicket("a", ["outside"]);
+130 |     }
+131 |     await expect(destinationOperation(f, "batch", { destinations })).rejects.toThrow(/unique|duplicate|cycle|not found|ambiguous/);
+                                                                                   ^
+error: expect(received).toThrow(expected)
+
+Expected pattern: /unique|duplicate|cycle|not found|ambiguous/
+Received message: "Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation \"inspect\" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq\nError: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n"
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:131:78)
+(fail) complete ticket breakdown rejects missing before any destination write [99.26ms]
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+498 |   const flags = ["--allow-http-import", "--lockfile", lockfile, "-I", useHelper ? "raw" : "null", "-F", "json"];
+499 |   if (readRoot) flags.push(`--allow-read=${readRoot}`);
+500 |   for (const [name, value] of Object.entries(args)) flags.push("--argjson", name, JSON.stringify(value));
+501 |   if (useHelper) flags.push("--from-file", helper);
+502 |   else flags.push(`import "github.com/harehare/okf.mq" | ${query}`);
+503 |   return JSON.parse(execFileSync(mqBinary, flags, { input, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+                          ^
+error: Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation "inspect" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+
+ signal: null,
+ status: 1,
+ output: [ null, "", "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n" ],
+    pid: 1631180,
+ stdout: "",
+ stderr: "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n",
+
+      at genericNodeError (node:child_process:1097:13)
+      at checkExecSyncError (node:child_process:504:27)
+      at execFileSync (node:child_process:301:31)
+      at mq (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:503:21)
+      at discover (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:481:24)
+      at async validateDestinationCandidates (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:269:27)
+      at async destinationOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:202:9)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:126:13)
+(fail) complete ticket breakdown rejects ambiguous before any destination write [95.88ms]
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+498 |   const flags = ["--allow-http-import", "--lockfile", lockfile, "-I", useHelper ? "raw" : "null", "-F", "json"];
+499 |   if (readRoot) flags.push(`--allow-read=${readRoot}`);
+500 |   for (const [name, value] of Object.entries(args)) flags.push("--argjson", name, JSON.stringify(value));
+501 |   if (useHelper) flags.push("--from-file", helper);
+502 |   else flags.push(`import "github.com/harehare/okf.mq" | ${query}`);
+503 |   return JSON.parse(execFileSync(mqBinary, flags, { input, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+                          ^
+error: Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation "inspect" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+
+ signal: null,
+ status: 1,
+ output: [ null, "", "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n" ],
+    pid: 1631197,
+ stdout: "",
+ stderr: "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n",
+
+      at genericNodeError (node:child_process:1097:13)
+      at checkExecSyncError (node:child_process:504:27)
+      at execFileSync (node:child_process:301:31)
+      at mq (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:503:21)
+      at discover (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:481:24)
+      at async validateDestinationCandidates (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:269:27)
+      at async destinationOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:202:9)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:118:11)
+(fail) complete ticket breakdown rejects outside-cycle before any destination write [94.37ms]
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+498 |   const flags = ["--allow-http-import", "--lockfile", lockfile, "-I", useHelper ? "raw" : "null", "-F", "json"];
+499 |   if (readRoot) flags.push(`--allow-read=${readRoot}`);
+500 |   for (const [name, value] of Object.entries(args)) flags.push("--argjson", name, JSON.stringify(value));
+501 |   if (useHelper) flags.push("--from-file", helper);
+502 |   else flags.push(`import "github.com/harehare/okf.mq" | ${query}`);
+503 |   return JSON.parse(execFileSync(mqBinary, flags, { input, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+                          ^
+error: Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation "inspect" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+
+ signal: null,
+ status: 1,
+ output: [ null, "", "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n" ],
+    pid: 1631898,
+ stdout: "",
+ stderr: "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n",
+
+      at genericNodeError (node:child_process:1097:13)
+      at checkExecSyncError (node:child_process:504:27)
+      at execFileSync (node:child_process:301:31)
+      at mq (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:503:21)
+      at discover (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:481:24)
+      at async validateDestinationCandidates (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:269:27)
+      at async destinationOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:202:9)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:141:9)
+(fail) mixed new and existing tickets join an existing initiative without changing work state, specification or siblings [1254.42ms]
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+498 |   const flags = ["--allow-http-import", "--lockfile", lockfile, "-I", useHelper ? "raw" : "null", "-F", "json"];
+499 |   if (readRoot) flags.push(`--allow-read=${readRoot}`);
+500 |   for (const [name, value] of Object.entries(args)) flags.push("--argjson", name, JSON.stringify(value));
+501 |   if (useHelper) flags.push("--from-file", helper);
+502 |   else flags.push(`import "github.com/harehare/okf.mq" | ${query}`);
+503 |   return JSON.parse(execFileSync(mqBinary, flags, { input, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+                          ^
+error: Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation "inspect" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+
+ signal: null,
+ status: 1,
+ output: [ null, "", "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n" ],
+    pid: 1631915,
+ stdout: "",
+ stderr: "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n",
+
+      at genericNodeError (node:child_process:1097:13)
+      at checkExecSyncError (node:child_process:504:27)
+      at execFileSync (node:child_process:301:31)
+      at mq (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:503:21)
+      at discover (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:481:24)
+      at async validateDestinationCandidates (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:269:27)
+      at async destinationOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:202:9)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:173:9)
+(fail) inconsistent or missing optional membership rejects the whole mixed plan [95.19ms]
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+498 |   const flags = ["--allow-http-import", "--lockfile", lockfile, "-I", useHelper ? "raw" : "null", "-F", "json"];
+499 |   if (readRoot) flags.push(`--allow-read=${readRoot}`);
+500 |   for (const [name, value] of Object.entries(args)) flags.push("--argjson", name, JSON.stringify(value));
+501 |   if (useHelper) flags.push("--from-file", helper);
+502 |   else flags.push(`import "github.com/harehare/okf.mq" | ${query}`);
+503 |   return JSON.parse(execFileSync(mqBinary, flags, { input, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+                          ^
+error: Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation "inspect" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+
+ signal: null,
+ status: 1,
+ output: [ null, "", "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n" ],
+    pid: 1632113,
+ stdout: "",
+ stderr: "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n",
+
+      at genericNodeError (node:child_process:1097:13)
+      at checkExecSyncError (node:child_process:504:27)
+      at execFileSync (node:child_process:301:31)
+      at mq (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:503:21)
+      at discover (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:481:24)
+      at async validateDestinationCandidates (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:269:27)
+      at async destinationOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:202:9)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:186:9)
+(fail) partial membership write failure reports exactly persisted tickets and cannot complete coverage [1186.38ms]
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+498 |   const flags = ["--allow-http-import", "--lockfile", lockfile, "-I", useHelper ? "raw" : "null", "-F", "json"];
+499 |   if (readRoot) flags.push(`--allow-read=${readRoot}`);
+500 |   for (const [name, value] of Object.entries(args)) flags.push("--argjson", name, JSON.stringify(value));
+501 |   if (useHelper) flags.push("--from-file", helper);
+502 |   else flags.push(`import "github.com/harehare/okf.mq" | ${query}`);
+503 |   return JSON.parse(execFileSync(mqBinary, flags, { input, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+                          ^
+error: Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation "inspect" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+
+ signal: null,
+ status: 1,
+ output: [ null, "", "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n" ],
+    pid: 1632299,
+ stdout: "",
+ stderr: "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n",
+
+      at genericNodeError (node:child_process:1097:13)
+      at checkExecSyncError (node:child_process:504:27)
+      at execFileSync (node:child_process:301:31)
+      at mq (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:503:21)
+      at discover (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:481:24)
+      at async validateDestinationCandidates (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:269:27)
+      at async destinationOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:202:9)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:210:9)
+(fail) ticket coverage requires published membership on both sides [1180.87ms]
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+498 |   const flags = ["--allow-http-import", "--lockfile", lockfile, "-I", useHelper ? "raw" : "null", "-F", "json"];
+499 |   if (readRoot) flags.push(`--allow-read=${readRoot}`);
+500 |   for (const [name, value] of Object.entries(args)) flags.push("--argjson", name, JSON.stringify(value));
+501 |   if (useHelper) flags.push("--from-file", helper);
+502 |   else flags.push(`import "github.com/harehare/okf.mq" | ${query}`);
+503 |   return JSON.parse(execFileSync(mqBinary, flags, { input, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+                          ^
+error: Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation "inspect" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+
+ signal: null,
+ status: 1,
+ output: [ null, "", "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n" ],
+    pid: 1632490,
+ stdout: "",
+ stderr: "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n",
+
+      at genericNodeError (node:child_process:1097:13)
+      at checkExecSyncError (node:child_process:504:27)
+      at execFileSync (node:child_process:301:31)
+      at mq (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:503:21)
+      at validateDestinationCandidates (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:276:23)
+      at async destinationOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:202:9)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:210:9)
+(fail) ticket coverage requires published membership on both sides across stores [1183.71ms]
+236 | test("public ticket batch CLI preserves operation identity, parentless status and fresh discovery", async () => {
+237 |   const f = await fixture();
+238 |   const request = path.join(f.root, "batch.json");
+239 |   await fs.writeFile(request, JSON.stringify({ destinations: [plannedTicket("first"), plannedTicket("second", ["first"])] }));
+240 |   const result = spawnSync(cli, ["destination", "batch", "--repository", f.repository, "--shared-context-base", f.sharedContextBase, "--request", request], { encoding: "utf8" });
+241 |   expect(result.status).toBe(0);
+                              ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 1
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:241:25)
+(fail) public ticket batch CLI preserves operation identity, parentless status and fresh discovery [549.33ms]
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+498 |   const flags = ["--allow-http-import", "--lockfile", lockfile, "-I", useHelper ? "raw" : "null", "-F", "json"];
+499 |   if (readRoot) flags.push(`--allow-read=${readRoot}`);
+500 |   for (const [name, value] of Object.entries(args)) flags.push("--argjson", name, JSON.stringify(value));
+501 |   if (useHelper) flags.push("--from-file", helper);
+502 |   else flags.push(`import "github.com/harehare/okf.mq" | ${query}`);
+503 |   return JSON.parse(execFileSync(mqBinary, flags, { input, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+                          ^
+error: Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation "inspect" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+
+ signal: null,
+ status: 1,
+ output: [ null, "", "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n" ],
+    pid: 1633362,
+ stdout: "",
+ stderr: "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n",
+
+      at genericNodeError (node:child_process:1097:13)
+      at checkExecSyncError (node:child_process:504:27)
+      at execFileSync (node:child_process:301:31)
+      at mq (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:503:21)
+      at discover (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:481:24)
+      at async validateDestinationCandidates (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:269:27)
+      at async destinationOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:202:9)
+      at async coverageOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.ts:112:20)
+(fail) initiative-only confirmation completes conversion; partial coverage and later CLI reads stay authoritative [1364.53ms]
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+498 |   const flags = ["--allow-http-import", "--lockfile", lockfile, "-I", useHelper ? "raw" : "null", "-F", "json"];
+499 |   if (readRoot) flags.push(`--allow-read=${readRoot}`);
+500 |   for (const [name, value] of Object.entries(args)) flags.push("--argjson", name, JSON.stringify(value));
+501 |   if (useHelper) flags.push("--from-file", helper);
+502 |   else flags.push(`import "github.com/harehare/okf.mq" | ${query}`);
+503 |   return JSON.parse(execFileSync(mqBinary, flags, { input, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+                          ^
+error: Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation "inspect" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+
+ signal: null,
+ status: 1,
+ output: [ null, "", "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n" ],
+    pid: 1633600,
+ stdout: "",
+ stderr: "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n",
+
+      at genericNodeError (node:child_process:1097:13)
+      at checkExecSyncError (node:child_process:504:27)
+      at execFileSync (node:child_process:301:31)
+      at mq (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:503:21)
+      at discover (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:481:24)
+      at async validateDestinationCandidates (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:269:27)
+      at async destinationOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:202:9)
+      at async coverageOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.ts:107:22)
+(fail) ticket-only confirmation completes conversion; partial coverage and later CLI reads stay authoritative [1349.93ms]
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+498 |   const flags = ["--allow-http-import", "--lockfile", lockfile, "-I", useHelper ? "raw" : "null", "-F", "json"];
+499 |   if (readRoot) flags.push(`--allow-read=${readRoot}`);
+500 |   for (const [name, value] of Object.entries(args)) flags.push("--argjson", name, JSON.stringify(value));
+501 |   if (useHelper) flags.push("--from-file", helper);
+502 |   else flags.push(`import "github.com/harehare/okf.mq" | ${query}`);
+503 |   return JSON.parse(execFileSync(mqBinary, flags, { input, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+                          ^
+error: Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation "inspect" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+
+ signal: null,
+ status: 1,
+ output: [ null, "", "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n" ],
+    pid: 1633822,
+ stdout: "",
+ stderr: "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n",
+
+      at genericNodeError (node:child_process:1097:13)
+      at checkExecSyncError (node:child_process:504:27)
+      at execFileSync (node:child_process:301:31)
+      at mq (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:503:21)
+      at discover (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:481:24)
+      at async validateDestinationCandidates (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:269:27)
+      at async destinationOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:202:9)
+      at async coverageOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.ts:112:20)
+(fail) related links, unapproved checkboxes, missing consent and stale destination proof cannot establish coverage [1366.57ms]
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+498 |   const flags = ["--allow-http-import", "--lockfile", lockfile, "-I", useHelper ? "raw" : "null", "-F", "json"];
+499 |   if (readRoot) flags.push(`--allow-read=${readRoot}`);
+500 |   for (const [name, value] of Object.entries(args)) flags.push("--argjson", name, JSON.stringify(value));
+501 |   if (useHelper) flags.push("--from-file", helper);
+502 |   else flags.push(`import "github.com/harehare/okf.mq" | ${query}`);
+503 |   return JSON.parse(execFileSync(mqBinary, flags, { input, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+                          ^
+error: Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation "inspect" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+
+ signal: null,
+ status: 1,
+ output: [ null, "", "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n" ],
+    pid: 1634068,
+ stdout: "",
+ stderr: "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n",
+
+      at genericNodeError (node:child_process:1097:13)
+      at checkExecSyncError (node:child_process:504:27)
+      at execFileSync (node:child_process:301:31)
+      at mq (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:503:21)
+      at discover (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:481:24)
+      at async validateDestinationCandidates (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:269:27)
+      at async destinationOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:202:9)
+      at async coverageOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.ts:112:20)
+(fail) meaning changes and wording round trips invalidate only affected confirmations [1352.51ms]
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+498 |   const flags = ["--allow-http-import", "--lockfile", lockfile, "-I", useHelper ? "raw" : "null", "-F", "json"];
+499 |   if (readRoot) flags.push(`--allow-read=${readRoot}`);
+500 |   for (const [name, value] of Object.entries(args)) flags.push("--argjson", name, JSON.stringify(value));
+501 |   if (useHelper) flags.push("--from-file", helper);
+502 |   else flags.push(`import "github.com/harehare/okf.mq" | ${query}`);
+503 |   return JSON.parse(execFileSync(mqBinary, flags, { input, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+                          ^
+error: Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation "inspect" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+
+ signal: null,
+ status: 1,
+ output: [ null, "", "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n" ],
+    pid: 1634773,
+ stdout: "",
+ stderr: "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n",
+
+      at genericNodeError (node:child_process:1097:13)
+      at checkExecSyncError (node:child_process:504:27)
+      at execFileSync (node:child_process:301:31)
+      at mq (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:503:21)
+      at discover (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:481:24)
+      at async validateDestinationCandidates (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:269:27)
+      at async destinationOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:202:9)
+      at async coverageOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.ts:112:20)
+(fail) normal initiative update preserves unrelated sections, authored metadata, discussion and discovered children [1398.49ms]
+326 |   await grill(f);
+327 |   const idea = await read(f);
+328 |   const request = path.join(f.root, "conversion-request.json");
+329 |   await fs.writeFile(request, JSON.stringify({ idea_ref: f.ref, invocation: "/to-spec", expected_sha256: idea.sha256, destination: destination() }));
+330 |   const written = spawnSync(cli, ["coverage", "write", "--repository", f.repository, "--shared-context-base", f.sharedContextBase, "--request", request], { encoding: "utf8" });
+331 |   expect(written.status).toBe(0);
+                               ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 1
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:331:26)
+(fail) public write results retain the selected conversion operation identity [2000.01ms]
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+359 |   const f = await fixture();
+360 |   await grill(f);
+361 |   const original = destination("ticket");
+362 |   const input = { ...original, record: { ...original.record, blocked_by: blockers } };
+363 |   const before = await read(f);
+364 |   await expect(call(f, "write", { invocation: "/to-tickets", destination: input })).rejects.toThrow(/dependency cycle|not found/);
+                                                                                                  ^
+error: expect(received).toThrow(expected)
+
+Expected pattern: /dependency cycle|not found/
+Received message: "Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation \"inspect\" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq\nError: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n"
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:364:93)
+(fail) candidate ticket dependencies notes reject before persistence [1409.65ms]
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+359 |   const f = await fixture();
+360 |   await grill(f);
+361 |   const original = destination("ticket");
+362 |   const input = { ...original, record: { ...original.record, blocked_by: blockers } };
+363 |   const before = await read(f);
+364 |   await expect(call(f, "write", { invocation: "/to-tickets", destination: input })).rejects.toThrow(/dependency cycle|not found/);
+                                                                                                  ^
+error: expect(received).toThrow(expected)
+
+Expected pattern: /dependency cycle|not found/
+Received message: "Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation \"inspect\" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq\nError: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n"
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:364:93)
+(fail) candidate ticket dependencies missing reject before persistence [1785.69ms]
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+498 |   const flags = ["--allow-http-import", "--lockfile", lockfile, "-I", useHelper ? "raw" : "null", "-F", "json"];
+499 |   if (readRoot) flags.push(`--allow-read=${readRoot}`);
+500 |   for (const [name, value] of Object.entries(args)) flags.push("--argjson", name, JSON.stringify(value));
+501 |   if (useHelper) flags.push("--from-file", helper);
+502 |   else flags.push(`import "github.com/harehare/okf.mq" | ${query}`);
+503 |   return JSON.parse(execFileSync(mqBinary, flags, { input, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }));
+                          ^
+error: Command failed: /home/zenobius/.local/share/mise/installs/github-harehare-mq/latest/mq --allow-http-import --lockfile /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/mq.lock -I raw -F json --argjson operation "inspect" --from-file /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-markdown.mq
+Error: mq::syntax
+
+  × Unexpected token `else`
+     ╭─[:127:1]
+ 126 │   | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+ 127 │ else:
+     · ──┬─
+     ·   ╰── unexpected token
+ 128 │   error("Unknown Markdown operation")
+     ╰────
+  help: This token is not valid here. Check for typos, missing operators, or
+        misplaced punctuation.
+
+
+ signal: null,
+ status: 1,
+ output: [ null, "", "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n" ],
+    pid: 1636727,
+ stdout: "",
+ stderr: "Error: mq::syntax\n\n  × Unexpected token `else`\n     ╭─[:127:1]\n 126 │   | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n 127 │ else:\n     · ──┬─\n     ·   ╰── unexpected token\n 128 │   error(\"Unknown Markdown operation\")\n     ╰────\n  help: This token is not valid here. Check for typos, missing operators, or\n        misplaced punctuation.\n\n",
+
+      at genericNodeError (node:child_process:1097:13)
+      at checkExecSyncError (node:child_process:504:27)
+      at execFileSync (node:child_process:301:31)
+      at mq (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:503:21)
+      at discover (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:481:24)
+      at async validateDestinationCandidates (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-migration.ts:269:27)
+      at async destinationOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:202:9)
+      at async coverageOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.ts:112:20)
+(fail) required publication through a shared-store alias preserves pending state and prior coverage after a failed push [1433.22ms]
+
+ 17 pass
+ 21 fail
+ 58 expect() calls
+Ran 38 tests across 2 files. [27.92s]

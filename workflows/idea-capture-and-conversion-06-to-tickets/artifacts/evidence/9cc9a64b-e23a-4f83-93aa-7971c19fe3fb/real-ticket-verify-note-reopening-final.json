@@ -1,0 +1,48 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "destination": {
+    "id": "verify-note-reopening",
+    "kind": "ticket",
+    "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-real.7gfjwo/tracker/tickets/verify-note-reopening.md",
+    "publication": {
+      "commit": "450438cae4c6e4e8f3f9b083458fdab815479efd",
+      "membership": [
+        {
+          "ref": "tracker/initiatives/retained-interview-notes/index.md",
+          "status": "local-only"
+        }
+      ],
+      "status": "local-only"
+    },
+    "records": {
+      "initiatives": [],
+      "tickets": [
+        {
+          "blocked_by": [
+            "retain-reopen-notes"
+          ],
+          "id": "verify-note-reopening",
+          "ref": "tracker/tickets/verify-note-reopening.md",
+          "state": "unclaimed",
+          "title": "Verify retained notes through fresh canonical reads"
+        }
+      ]
+    },
+    "ref": "tracker/tickets/verify-note-reopening.md",
+    "root": "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-real.7gfjwo",
+    "sha256": "cc81ccc68f9e3eb6b5673697f96eae790497054fac709d46a77cb4f695311d76",
+    "source": "---\nschemaVersion: tracker-ticket/v2\nid: verify-note-reopening\ntitle: Verify retained notes through fresh canonical reads\nwork_status: unclaimed\nparent: retained-interview-notes\nblocked_by:\n  - retain-reopen-notes\nsequence: 2\n---\n\n## What to build\n\nProvide a repeatable verification path for retained interview notes through fresh canonical public reads. Retained-note behavior must exist before this verification starts.\n\n## Acceptance criteria\n\n- Use a later process to read the canonical idea and both linked confirmed interview records.\n- Preserve exact original answers and provenance.\n- Verification does not delete notes.\n\n## Comments\n\nApproved as planned verification work; do not implement or claim it during conversion.\n"
+  },
+  "initiatives": [],
+  "ok": true,
+  "operation": "destination read",
+  "publication": null,
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [],
+    "status": "passed"
+  }
+}

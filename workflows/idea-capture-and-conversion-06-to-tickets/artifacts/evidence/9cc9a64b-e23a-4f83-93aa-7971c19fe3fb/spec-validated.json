@@ -1,0 +1,15 @@
+{
+  "backend": null,
+  "changes": null,
+  "initiatives": [],
+  "ok": false,
+  "operation": "local spec review",
+  "publication": null,
+  "rendered": "## Local spec review\n\nScope: uncommitted source changes against 5a002c954d08856560809931f4b2e4c69a6d4a31. Read the full canonical ticket, tracker/tickets/idea-capture-and-conversion-06-to-tickets.md, and its initiative from the designated publication root.\n\n### Incorrect implementation\n\n**P2 — Coverage does not check publication of coordinated initiative membership.** Requirement: “Partial writes, invalid membership, dependency errors, or required publication failures cannot produce false complete conversion.”\n\nThe shared writer adds the changed initiative to its destinations and aggregate publication result (destinations.ts:162–175,218–219). However, coverage proposals, confirmations, and fresh coverage reads check publication only for each mapped ticket (coverage.ts:52–56,136–140,159–162). Ticket discovery validates local membership, not published initiative bytes.\n\n[INFERENCE] If ticket bytes are published but the initiative membership change remains unpublished, the public coverage operations can still confirm all concepts. Publishing that idea confirmation can project done despite the outstanding required initiative publication. This also applies when the ticket and initiative use different routed stores. The playbook instructs the agent to publish every affected record, but the authoritative coverage operation does not enforce this condition.\n\nRequire publication proof for the coordinated membership records before counting the ticket coverage. Do not require initiative concept coverage or create a parent for parentless tickets.\n\n### Missing evidence and scope\n\nGenuine user-approved conversion, existing-initiative membership, existing-ticket update, application-independent interaction, and later-session public reads remain pending. Simulated deterministic approvals do not prove those acceptance requirements.\n\nNo additional scope expansion found. This was a static review; no source or tracker changes, tests, commits, or network operations were performed. File references above are relative to reading-and-writing-tickets/scripts/.\n",
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [],
+    "status": "failed"
+  }
+}

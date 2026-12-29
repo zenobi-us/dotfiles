@@ -1,0 +1,43 @@
+{
+  "source": "session:01a2be6d-0fbd-710c-bcd5-83be8fb99b42/functions.ask:Requesting genuine conversion breakdown approval",
+  "actual_user_answer": {
+    "invocation": "/to-tickets tracker/ideas/manual-notes.md",
+    "breakdown_a": "approve",
+    "breakdown_b": "approve"
+  },
+  "fixture": "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-real.7gfjwo",
+  "original_archive": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-05-to-spec/artifacts/snapshots/parent-real-fixture-0002.tar",
+  "immutable_snapshot": "27948ec56c80a756937544dd335723f270999915",
+  "scope": "Isolated committed local-only acceptance. No upstream. Original archive unchanged. Exact repository, idea, meanings, grilling records and genuine answers preserved.",
+  "plans": {
+    "a": {
+      "title": "Retain and reopen interview notes",
+      "id": "retain-reopen-notes",
+      "operation": "create",
+      "parent": null,
+      "blocked_by": [],
+      "sequence": 1,
+      "behavior": "Complete save-to-reopen path. Preserve original questions, answers, conclusions and provenance indefinitely. Never delete notes, including after verification. A later public process resolves the canonical idea and linked interview records."
+    },
+    "b": {
+      "existing": {
+        "id": "existing-note-fixture",
+        "operation": "update",
+        "preserve": "identity, title, existing parent, unclaimed status, What to build, Comments, sequence 1, no blockers",
+        "acceptance": "Keep this deterministic fixture note unchanged; a fresh public read resolves the canonical idea and linked interview records; notes remain available indefinitely without deletion."
+      },
+      "created": {
+        "id": "verify-note-reopening",
+        "title": "Verify retained notes through fresh canonical reads",
+        "operation": "create",
+        "parent": "retained-interview-notes",
+        "sequence": 2,
+        "blocked_by": [
+          "retain-reopen-notes"
+        ],
+        "acceptance": "Use a later process to read the canonical idea and both linked confirmed interviews. Preserve exact original answers and provenance. Verification does not delete notes. Retained-note behavior is a genuine start-time prerequisite."
+      }
+    }
+  },
+  "separate_coverage_required": true
+}

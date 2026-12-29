@@ -1,0 +1,114 @@
+[
+  {
+    "name": "conversion and normal graph cases",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/dep-tree-markdown.test.ts"
+    ],
+    "exit_code": 0,
+    "tests_passed": 39,
+    "log": "logs/final-all-conversion-tests.log",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+    "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+    "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+    "log_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/logs/final-all-conversion-tests.log"
+  },
+  {
+    "name": "affected records callers",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts",
+      "--test-name-pattern",
+      "actual initiative update|membership projection|selected record kind|ticket update and bulk|ticket updates support"
+    ],
+    "exit_code": 0,
+    "tests_passed": 5,
+    "filtered_out": 37,
+    "log": "logs/final-all-affected-records-tests.log",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+    "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+    "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+    "log_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/logs/final-all-affected-records-tests.log"
+  },
+  {
+    "name": "actual CLI bundle",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "build",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+      "--target",
+      "bun",
+      "--outfile",
+      "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-worker.meMuAV/records.js"
+    ],
+    "exit_code": 0,
+    "log": "logs/final-all-cli-build.log",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+    "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+    "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+    "log_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/logs/final-all-cli-build.log"
+  },
+  {
+    "name": "actual changed modules typing",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/node_modules/typescript/bin/tsc",
+      "--noEmit",
+      "--project",
+      "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-worker.meMuAV/actual-modules.json"
+    ],
+    "exit_code": 2,
+    "classification": "unchanged prior baseline; exactly3 worktree/preintegration diagnostics",
+    "log": "logs/final-all-actual-module-typecheck.log",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+    "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+    "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+    "log_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/logs/final-all-actual-module-typecheck.log"
+  },
+  {
+    "name": "release metadata",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "-e",
+      "Compare plugin and marketplace versions"
+    ],
+    "exit_code": 0,
+    "log": "logs/final-release-metadata.log",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+    "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+    "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+    "log_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/logs/final-release-metadata.log"
+  },
+  {
+    "name": "real public owner operations",
+    "argv": [
+      "records.ts",
+      "read/coverage status/check/exploration read/destination read"
+    ],
+    "exit_code": 0,
+    "classification": "actual genuine approvals; committed local-only; later fresh processes including env -i with no host/muxer metadata",
+    "log": "real-preservation-proof.json",
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+    "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+    "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+    "log_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/real-preservation-proof.json"
+  }
+]

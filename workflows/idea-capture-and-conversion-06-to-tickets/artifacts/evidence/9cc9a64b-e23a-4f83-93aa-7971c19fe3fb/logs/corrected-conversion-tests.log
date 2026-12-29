@@ -1,0 +1,46 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:
+118 |     await destinationOperation(f, "create", plannedTicket("outside"));
+119 |     await destinationOperation(f, "create", plannedTicket("existing", ["outside"]));
+120 |     const outside = await readDestination(f, "ticket", "outside");
+121 |     destinations = [plannedTicket("a", ["existing"])];
+122 |     const update = { operation: "update", kind: "ticket", id: "outside", expected_sha256: outside.sha256, planning: { blocked_by: ["a"] } };
+123 |     await expect(destinationOperation(f, "batch", { destinations: [...destinations, update] })).rejects.toThrow("cycle");
+                                                                                                              ^
+error: expect(received).toThrow(expected)
+
+Expected substring: "cycle"
+Received message: "Markdown operation failed: Error: mq::runtime (https://mqlang.org/book)\n\n  × Invalid types for \"replace\", got function, string, string\n     ╭─[:127:25]\n 126 │     | let newline = doc[\"newline\"]\n 127 │     | \"---\" + newline + replace(frontmatter, \"\\n\", newline) + \"---\" + newline + doc[\"body\"]\n     ·                         ───┬───\n     ·                            ╰── error occurred here\n 128 │   end\n     ╰────\n  help: Type mismatch. Check the types of your operands.\n\n"
+
+      at <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts:123:105)
+(fail) complete ticket breakdown rejects outside-cycle before any destination write [654.72ms]
+27 |   return target;
+28 | }
+29 | export function markdown(args: string[], input: string): string {
+30 |   const result = spawnSync("mq", ["--allow-http-import", "--lockfile", lockfile, ...args], { input, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
+31 |   if (result.error) throw result.error;
+32 |   if (result.status !== 0) throw new Error(`Markdown operation failed: ${result.stderr}`);
+                                          ^
+error: Markdown operation failed: Error: mq::runtime (https://mqlang.org/book)
+
+  × Invalid types for "replace", got function, string, string
+     ╭─[:127:25]
+ 126 │     | let newline = doc["newline"]
+ 127 │     | "---" + newline + replace(frontmatter, "\n", newline) + "---" + newline + doc["body"]
+     ·                         ───┬───
+     ·                            ╰── error occurred here
+ 128 │   end
+     ╰────
+  help: Type mismatch. Check the types of your operands.
+
+
+      at markdown (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:32:38)
+      at destinationOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts:175:18)
+      at async coverageOperation (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.ts:107:22)
+(fail) mixed new and existing tickets join an existing initiative without changing work state, specification or siblings [4196.69ms]
+
+ 36 pass
+ 2 fail
+ 145 expect() calls
+Ran 38 tests across 2 files. [66.50s]

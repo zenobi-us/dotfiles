@@ -1,0 +1,19 @@
+{
+  "backend": null,
+  "changes": null,
+  "initiatives": [],
+  "ok": true,
+  "operation": "local standards review",
+  "publication": null,
+  "rendered": "## Standards review — PASS\n\nTicket: tracker/tickets/idea-capture-and-conversion-06-to-tickets.md. Initiative: tracker/initiatives/idea-capture-and-conversion/index.md. Both records were read from the canonical publication root, /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.\n\nBranch: feature/idea-capture-and-conversion-06-to-tickets.\nReviewed commit: 01fa62976d7344a981a2e8e0af8282cc1c83191a.\nReviewed tree: 029e0677ffc36908471106aa682a7ea4886bd871.\nFixed point: 5a002c954d08856560809931f4b2e4c69a6d4a31.\nTimestamp: 2026-12-29T18:13:54+11:00.\n\nScope: Final committed diff, Standards axis only. Applied AGENTS.md, mq-query, writing-for-agents, code-comments, and the supplied smell baseline. Tool-enforced issues were excluded.\n\n### Hard standard breaches\n\nNone found. Markdown boundary extraction now stays in record-markdown.mq. The shared tracker graph and membership checks remain authoritative. The new idea-conversion reference has explicit entry conditions, ordered operations, approval boundaries, and observable completion criteria. Comments explain preservation and publication constraints rather than restating ordinary operations. Plugin and marketplace versions match.\n\n### Non-blocking judgment\n\nPossible Duplicated Code: readDestination in reading-and-writing-tickets/scripts/destinations.ts repeats the parent-chain navigation shape in validateTicketParent in scripts/record-migration.ts: resolve an initiative, otherwise follow a ticket parent, and track visited IDs. The publication walk has a separate purpose, so this is not a blocker. If hierarchy rules expand, consider returning the containing initiative from the membership owner instead of maintaining two navigations.\n\nThe larger transaction function remains one cohesive operation. Overlay-versus-disk branches reuse the same membership validation; their size alone is not a standard breach.\n\n### Validation and verdict\n\nStatic diff and canonical-record inspection completed. No source or tracker writes, tests, commits, phase dispatch, or worktree-result consumption occurred. Runtime acceptance and reported test results were not independently repeated.\n\nVerdict: PASS. Zero hard findings; one optional, low-severity smell.",
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "Static Standards-axis review completed for exact commit 01fa62976d7344a981a2e8e0af8282cc1c83191a.",
+      "No hard standard breaches; one optional low-severity Duplicated Code judgment.",
+      "No tests run and no source or tracker mutations performed."
+    ],
+    "status": "passed"
+  }
+}
