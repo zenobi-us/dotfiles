@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "checkpoint_0063",
+  "parent_event": "checkpoint_0062",
+  "kind": "checkpoint",
+  "created_at": "2026-12-29T19:09:33.073Z",
+  "reason": "Separately approved workflow prerequisite repaired and verified. Only fix reference string lists are technical metadata; full limits/guards intact. Captured84-reference selection, generation, artifacts and serialization pass without event or worker creation.",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+  "tool_commit": "062d3f7f069ca1244229d01eb8ca0d097d70ee4f",
+  "approval_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/snapshots/receipt-tool-repair-approval-0001.json",
+  "verification_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/snapshots/receipt-tool-repair-verification-0001.json",
+  "dispatches_consumed": 18,
+  "remaining_dispatches": 12,
+  "fixes_consumed": {
+    "idea-capture-and-conversion-06-to-tickets": 1
+  },
+  "remaining_fix_cycles": 1,
+  "configured_token_budget": 2000000,
+  "active_agents": [],
+  "outstanding_dispatches": [
+    "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0060.yaml"
+  ],
+  "next_action": "Fresh authorized fix attempt2 on existing unchanged product source, retaining failed18 consumption and immutable policy."
+}

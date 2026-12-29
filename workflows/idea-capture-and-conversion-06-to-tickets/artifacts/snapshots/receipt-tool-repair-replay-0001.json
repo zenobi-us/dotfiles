@@ -1,0 +1,23 @@
+{
+  "observed_at": "2026-12-29T19:08:33.467Z",
+  "checks": [
+    "captured owner-normalized selection",
+    "pure real-source receipt generation",
+    "YAML and JSON byte guards",
+    "all referenced artifact identity checks",
+    "reference-preserving serialization"
+  ],
+  "consumed_reference_count": 84,
+  "selected_finding_ids": [
+    "STD-001",
+    "SPEC-001"
+  ],
+  "yaml_bytes": 36477,
+  "json_bytes": 43067,
+  "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+  "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+  "event_published": false,
+  "worker_allocated": false,
+  "limits_changed": false,
+  "status": "passed"
+}
