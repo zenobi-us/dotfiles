@@ -99,7 +99,8 @@ function inspectValue(value: unknown, path: string, technicalValue: boolean, roo
     for (const [key, item] of Object.entries(value)) {
       if (Buffer.byteLength(key) > 128) throw new Error("Receipt field names must not exceed 128 UTF-8 bytes.");
       if (Object.hasOwn(forbidden, key.toLowerCase()) || !root && ["schema", "schemaVersion"].includes(key)) throw new Error(`Receipt field ${path}.${key} embeds evidence or another record; use an artifact reference.`);
-      bytes += inspectValue(item, `${path}.${key}`, technicalValue || (root ? Object.hasOwn(metadata, key) : Object.hasOwn(technical, key)) || key.endsWith("_ref"));
+      const isFixReferenceList = path === "$.fix_selection" && key === "consumed_refs" && Array.isArray(item) && item.every(ref => typeof ref === "string");
+      bytes += inspectValue(item, `${path}.${key}`, technicalValue || isFixReferenceList || (root ? Object.hasOwn(metadata, key) : Object.hasOwn(technical, key)) || key.endsWith("_ref"));
     }
     return bytes;
   }

@@ -17,6 +17,22 @@ test("narrative uses UTF-8 byte boundaries rather than character counts", () => 
   expect(() => validateReceiptSize({ ...receipt, notes: [...Array.from({ length: 4 }, () => "x".repeat(2048)), "x"] })).toThrow("8193 bytes");
 });
 
+test("fix reference metadata leaves the full narrative allowance for prose", () => {
+  const consumed_refs = Array.from({ length: 84 }, (_, index) => `workflows/T-1/artifacts/evidence/review/${index}/` + "x".repeat(100));
+  const fix_selection = { consumed_refs, authorization: "a".repeat(2048) };
+  const notes = Array.from({ length: 3 }, () => "n".repeat(2048));
+  validateReceiptSize({ ...receipt, fix_selection, notes });
+  expect(() => validateReceiptSize({ ...receipt, fix_selection, notes: [...notes, "x"] })).toThrow("8193 bytes");
+  expect(() => validateReceiptSize({ ...receipt, unrelated: { consumed_refs } })).toThrow("Receipt narrative");
+});
+
+test("fix reference metadata retains string, total-size and evidence guards", () => {
+  expect(() => validateReceiptSize({ ...receipt, fix_selection: { consumed_refs: ["x".repeat(2049)] } })).toThrow("2049 bytes");
+  expect(() => validateReceiptSize({ ...receipt, fix_selection: { consumed_refs: Array.from({ length: 100 }, (_, index) => `${index}/` + "x".repeat(1000)) } })).toThrow("limit is 65536");
+  expect(() => validateReceiptSize({ ...receipt, fix_selection: { consumed_refs: ["data:application/octet-stream;base64,AAAA"] } })).toThrow("data URI");
+  expect(() => validateReceiptSize({ ...receipt, fix_selection: { consumed_refs: [{ notes: [...Array.from({ length: 4 }, () => "x".repeat(2048)), "x"] }] } })).toThrow("8193 bytes");
+});
+
 test("limits cover complete metadata serialization and JSON expansion", () => {
   const yamlOverflow = { ...receipt, changed_files: Array.from({ length: 100 }, (_, i) => `${i}/` + "x".repeat(1000)) };
   expect(() => validateReceiptSize(yamlOverflow)).toThrow("limit is 65536");
