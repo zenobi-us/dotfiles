@@ -1,0 +1,35 @@
+{
+  "receipt_ref": "workflows/idea-capture-and-conversion-06-to-tickets/events/start-result-9cc9a64b-e23a-4f83-93aa-7971c19fe3fb.yaml",
+  "run_id": "9cc9a64b-e23a-4f83-93aa-7971c19fe3fb",
+  "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+  "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871",
+  "declared_status": "completed",
+  "validation_error": "Successful result requires passing source-bound checks",
+  "nonpassing_checks": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--project",
+        "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-worker.meMuAV/actual-modules.json"
+      ],
+      "classification": "unchanged prior baseline; exactly3 worktree/preintegration diagnostics",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "exit_code": 2,
+      "log_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/logs/final-all-actual-module-typecheck.log",
+      "name": "actual changed modules typing",
+      "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+      "source_tree": "029e0677ffc36908471106aa682a7ea4886bd871"
+    }
+  ],
+  "actual_baseline_diagnostics_ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/logs/final-all-actual-module-typecheck.log",
+  "original_event_retained": true,
+  "real_approvals_retained": true,
+  "source_preserved": true,
+  "worker_shutdown": "confirmed",
+  "acknowledged": false
+}

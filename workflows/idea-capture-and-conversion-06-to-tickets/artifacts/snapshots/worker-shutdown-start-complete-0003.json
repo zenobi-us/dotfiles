@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "muxer-resources/v2",
+  "runId": "9cc9a64b-e23a-4f83-93aa-7971c19fe3fb",
+  "observedAt": "2026-12-29T07:26:30.318Z",
+  "processes": [
+    {
+      "pid": 1271986,
+      "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+      "startTicks": "26858269",
+      "command": "bun",
+      "parentPid": 20401,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "state": "stopped"
+    },
+    {
+      "pid": 1272145,
+      "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+      "startTicks": "26858410",
+      "command": "omp",
+      "parentPid": 1271986,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "state": "stopped"
+    },
+    {
+      "pid": 431053,
+      "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+      "startTicks": "30597221",
+      "command": "bun",
+      "parentPid": 1272145,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "state": "stopped"
+    },
+    {
+      "pid": 1611086,
+      "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+      "startTicks": "27220104",
+      "command": "omp",
+      "parentPid": 1272145,
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "state": "stopped"
+    }
+  ],
+  "shutdown": "confirmed"
+}
