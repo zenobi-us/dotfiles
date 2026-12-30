@@ -1,0 +1,12 @@
+{
+  "expected_sha256": "49c09eab5711401e8043cc27001a37cd247e7ae9c40c6751c48818076226e6ee",
+  "proposal_id": "bcd7e657-6991-470d-ab4d-e7f436f46624",
+  "confirmation": {
+    "approved": true,
+    "question": "Approve correction bcd7e657-6991-470d-ab4d-e7f436f46624: {\"analysis\":{\"adjustment\":\"Controlled acceptance example: replace the absolute never-delete retention definition with an explicit 30-day minimum, without a maximum or deletion requirement.\",\"intent_comparison\":\"The original sentence asks to keep temporary interview notes and reopen them later. The confirmed retention concept currently requires indefinite retention and never deleting notes. A finite minimum changes that definition, but adds no search, deletion capability, or separate desired outcome. This proposal is only for the existing sandbox; it does not assert the operator wants this policy elsewhere. New desired capabilities would instead receive a new-idea recommendation without capture.\",\"classification\":\"changed-meaning\"},\"changes\":[{\"concept_id\":\"retention\",\"before\":{\"text\":\"Keep interview notes indefinitely; never delete them\",\"revision\":\"c9739067-5d54-484a-ba4a-aa9e34f39a92\"},\"after\":{\"text\":\"Keep interview notes for at least 30 days; this concept sets no maximum retention or deletion requirement\",\"revision\":\"1bb2f6ae-15b6-4d52-8d5d-46b08894a39c\"},\"meaning_changed\":true,\"coverage_changed\":false,\"explanation\":\"Replace the indefinite never-delete definition with a minimum of 30 days and no upper-bound requirement. Reopen retention for a new interview and coverage approval. Keep reopening and all prior records unchanged. The existing indefinite-retention specification is stronger than this proposed minimum; its suitability still requires fresh explicit coverage consent.\"}]}? Unchanged meaning and coverage retain current confirmations; changed meaning or questioned coverage require new grilling and coverage for only those IDs.",
+    "answer": {
+      "text": "Approve this exact controlled sandbox correction",
+      "source": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-meaning-approval-answer.json"
+    }
+  }
+}

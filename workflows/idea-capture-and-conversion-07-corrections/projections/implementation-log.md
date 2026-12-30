@@ -48,3 +48,15 @@ No independent phase-review verdict exists yet. No formal review finding was res
 [Immutable PR snapshot](../artifacts/snapshots/pr-draft-start-result-8543ec0f-2784-4d90-90b6-ba10d02f203f.md) · [Current PR view](pr-draft.md) · [Complete pre-publication inventory](../artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/evidence-manifest.json).
 
 No source integration, push, ticket completion, source-worktree removal, tracker migration, goal reset or phase recursion occurred. The genuine fixture is local-only. Current-base integration compatibility is a later caller-owned check. The implementation worker pane remains alive for parent validation and closure; it does not acknowledge or close itself.
+
+## Fix attempt fix-0006 — current source
+
+The [independent FAILURE](../events/review-result-5053e50d-078f-4037-a5fb-a5a319e40976.yaml) covered B185 and selected STD-1, SPEC-1 and SPEC-2. Prior implementation claims above remain historical. Its real cycle was accuracy plus coverage-only questioning, not a literal meaning change.
+
+[Authorized fix](../events/fix-0006.yaml) → [fix result](../events/fix-result-4941d42e-bd6b-4214-bcd5-82edb77f981c.yaml). Source 22f877d5b1e2432346fdef2a3866e6100a1e4899, tree b65923000a32915afaa1c3d10684b4c8c37efed7. The fix preserves v1 exact-byte semantics and introduces coverage/v3 exact proposal questions with new answer provenance. [11 changed paths and all28 current feature paths](../artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/source-manifest.json).
+
+36 scoped tests, affected contract checks, the committed CLI build and independent public acceptance verifier passed. Typing still matches the five-diagnostic inherited baseline. [Passing checks](../artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/validation-results.json) · [nonpassing evidence](../artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/nonpassing-checks.json).
+
+The operator approved a separate controlled30-day-minimum meaning correction for retention. It reopened1/2, received only a new retention interview and clarification approval, rejected both old-consent replays, then returned done2/2 after explicit /to-spec, genuine current coverage consent and observed local publication. Original text, reopening and all other old fixture files remain intact. The existing stronger destination stays unchanged. [Full report and exact provenance](../artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/fix-report.json).
+
+Resolved by this fixer: STD-1, SPEC-1, SPEC-2. Unselected and unchanged: STD-2, STD-3. The prior FAILURE verdict remains source-bound toB185. New source requires distinct fresh review. No integration, push, tracker change or self-closure occurred.

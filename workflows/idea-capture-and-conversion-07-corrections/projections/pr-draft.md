@@ -1,78 +1,52 @@
+---
+schemaVersion: worktree-pr-draft/v1
+workflow_id: idea-capture-and-conversion-07-corrections
+receipt_id: fix-result-4941d42e-bd6b-4214-bcd5-82edb77f981c
+source_commit: 22f877d5b1e2432346fdef2a3866e6100a1e4899
+source_tree: b65923000a32915afaa1c3d10684b4c8c37efed7
+---
 # Correct converted ideas without losing valid coverage
 
-Generated view. The [immutable implementation result](../events/start-result-8543ec0f-2784-4d90-90b6-ba10d02f203f.yaml) and its [PR snapshot](../artifacts/snapshots/pr-draft-start-result-8543ec0f-2784-4d90-90b6-ba10d02f203f.md) are authoritative.
+## Ticket and problem
 
-## Ticket and implementation
+[Ticket](../../../tracker/tickets/idea-capture-and-conversion-07-corrections.md) · [Complete specification](../../../tracker/initiatives/idea-capture-and-conversion/index.md).
 
-[Ticket](../../../tracker/tickets/idea-capture-and-conversion-07-corrections.md) · [Specification](../../../tracker/initiatives/idea-capture-and-conversion/index.md)
-
-Approved accuracy corrections preserve valid planning coverage. Changed meaning or questioned coverage reopens only affected concepts. Destination implementation progress does not control idea completion.
-
-Generic public correction proposals compare original and confirmed intent. New intent recommends a separate idea without capture. Checklist writes require a new current user answer to the exact scoped proposal question. Stale or reused consent fails.
-
-One shared current-meaning authority preserves approved accuracy equivalence and gives changed meaning or challenged coverage a fresh revision. Unaffected grilling, research, IDs, links, original text and authored content remain valid. Public read/list/status/count and all-concept conversion gates use current authority.
-
-Coverage/v2 excludes only destination work_status from requirement-content proof. Exact publication still gates completion. Historical v1 reads do not rewrite records. Selected upgrades retain old proposals and reject immutable, evidence and ancestor-alias targets. No application, display, multiplexer or /to-tickets step is required by the product workflow.
+The current review found historical v1 proof reinterpretation, replayable coverage consent, and a missing real meaning-changing scenario.
 
 ## Source and changed files
 
-- Branch: feature/idea-capture-and-conversion-07-corrections.
-- Pinned base: 12493704aaa9b3bf8a23b1bf8f09ebf6c1aa9320.
-- Final commit: b185f0d721f1e6177425e6ad079eb9aae90da6b1.
-- Final tree: 764ec8b810be2dd4f05194bc61cb312240d2981e.
-- [Changed-file hashes](../artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/changed-files-final.json),26 explicitly selected feature paths. Owner inspection also observes two committed release-metadata files, for28 unique touched paths. See the [post-publication scope and metadata check](../artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/post-publication-inspection.json):
+Branch: feature/idea-capture-and-conversion-07-corrections. Source commit: 22f877d5b1e2432346fdef2a3866e6100a1e4899. Tree: b65923000a32915afaa1c3d10684b4c8c37efed7.
 
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/capturing-ideas/SKILL.md`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/capturing-ideas/contracts.json`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/capturing-ideas/references/corrections.md`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling/contracts.json`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/SKILL.md`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/contracts.json`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/contracts/corrections-v1.json`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/contracts/coverage-upgrade.md`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/contracts/coverage-v2.json`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/corrections.md`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/coverage.md`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/grilling.md`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/ideas.md`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/corrections.ts`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage-schema.ts`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage-upgrade.ts`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.ts`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.ts`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.ts`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/idea-schema.ts`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts`
-- `mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec/contracts.json`
+The fix changes11 owner/consumer paths. [Exact fix paths and all28 cumulative feature paths with hashes](../artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/source-manifest.json) retain the original26-path review scope plus the new coverage/v3 definition and updated conversion guidance.
 
-## Validation and genuine acceptance
+## Implementation and resolved findings
 
-Final guarded source:8 correction/upgrade cases,4 contract validators and3 real-activation/proof scripts passed. Earlier ordinary idea, grilling and research caller files passed26 cases; unchanged core bytes are recorded. See the [passing-check manifest](../artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/validation-results-final.json).
+- STD-1: historical v1 proof requires exact destination bytes before a selected upgrade. Current content comparison remains independent of implementation work_status and retains exact publication checks.
+- SPEC-1: coverage/v3 saves an exact proposal question and requires new answer provenance. Known old consent fails both verbatim and with an updated question. The declared v1/v2 upgrades preserve historical proposals and confirmations; missing questions are not invented.
+- SPEC-2: the operator approved an actual controlled meaning change from never-delete retention to a30-day minimum with no upper bound or deletion feature. Only retention reopened and received a new interview. Explicit /to-spec and new exact coverage consent restored done2/2 after local publication.
 
-Production typing retains exactly3 inherited preintegration.ts diagnostics. Wider changed-module/caller-test typing retains those3 plus2 inherited grilling-test diagnostics. Final scoped output equals retained baseline bytes. These nonzero checks are not successful validation. [Full nonpassing evidence](../artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/nonpassing-checks-final.json) remains separate. No broad suite or inherited full legacy-records file is declared green.
+The unchanged indefinite-retention initiative covers the approved weaker minimum. The operator explicitly chose that unchanged destination. The correction adds no deletion capability and claims no actual retention preference outside this sandbox.
 
-Genuine acceptance: done2/2 survived approved accuracy correction; a retention-only coverage challenge reopened1/2; a new current retention interview, explicit /to-spec and new coverage confirmation restored done2/2 after observed local publication. Old answers were not replayed. Reopening remained valid without a repeated interview. Original sentence, research, old interview and initiative hashes match the sealed archive. No destination specification changed. [Complete acceptance and code binding](../artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-acceptance-final-report.json).
+## Validation
 
-## Review history
+36 scoped tests passed:6 correction/upgrade,6 coverage consumer,24 idea/schema. Both affected manifests, current contract resolution, committed CLI build and the independent real consumer verifier passed. [Exact passing commands and source binding](../artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/validation-results.json).
 
-### Latest implementation-local Standards review
+Typing remains exit2 with exactly five inherited diagnostics. Its complete output is byte-identical to the retained baseline. LSP initialization remains unavailable. The first external evidence verifier had an octal-mode parser error; its corrected run passed. [All nonpassing evidence and limitations](../artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/nonpassing-checks.json). No broad suite or full legacy-records pass is claimed.
 
-PASS at the final source. Two non-blocking heuristics: possible Feature Envy in consent-source traversal and possible duplicated frontmatter readers. No hard violation. [Verified final report](../artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/local-final-standards-result.json).
+## Genuine acceptance and preservation
 
-### Latest implementation-local Spec review
+Done2/2 → approved meaning change open1/2 → affected-only interview open1/2 → old consent rejected open1/2 → new consent pending publication open1/2 → observed local publication done2/2.
 
-PASS at the final source, no findings. [Verified final report](../artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/local-final-spec-result.json).
+The original sentence, prior interviews, research, unchanged reopening authority, all17 other original non-Git files and the initiative remain intact. Before/after archives include Git metadata and modes. The fixture has no upstream; its original identity origin remains unchanged. No push occurred. [Detailed fix and acceptance report](../artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/fix-report.json).
 
-### Earlier evidence and remaining gates
+## Review history and remaining findings
 
-[Final aggregate](../artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/local-review-final.md) · [Earlier local review history](../artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/local-review.md).
+The [independent FAILURE review](../artifacts/reviews/review-review-result-5053e50d-078f-4037-a5fb-a5a319e40976.md) remains valid for b185f0d721 only. Its severity and verdict are unchanged. The [earlier implementation snapshot](../artifacts/snapshots/pr-draft-start-result-8543ec0f-2784-4d90-90b6-ba10d02f203f.md) and narrower acceptance remain immutable history, not proof of this new cycle.
 
-These are local code-review reports, not an independent worktree phase verdict. No formal review finding was silently removed. Independent phase review and current-base integration compatibility have not run. No merge, source push or ticket completion occurred. The source worktree and implementation worker remain for caller validation and closure.
+This fixer reports STD-1, SPEC-1 and SPEC-2 resolved. STD-2 and STD-3 remain unselected nonblocking findings. There is no independent review verdict for the new source. Parent validation and distinct fresh review remain required.
 
-## Evidence
+## Receipts and merge state
 
-[Full scope summary](../artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/implementation-summary-final.json) · [Checksummed evidence inventory](../artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/evidence-manifest.json) · [Implementation log](implementation-log.md).
+[Authorized fix start](../events/fix-0006.yaml) · [Fix result](../events/fix-result-4941d42e-bd6b-4214-bcd5-82edb77f981c.yaml) · [Passing checks](../artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/validation-results.json) · [Evidence inventory](../artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/evidence-manifest.json).
+
+No integration, source push, tracker completion, policy change, goal change, source removal or phase recursion occurred. The worker remains alive for parent-owned validation and closure.

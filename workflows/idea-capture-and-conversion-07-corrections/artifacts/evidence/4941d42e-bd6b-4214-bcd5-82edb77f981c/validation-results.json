@@ -1,0 +1,142 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+      "--test-name-pattern",
+      "historical coverage reads|questioned coverage with identical wording|meaning changes and wording round trips|approved accuracy preserves done|selected coverage upgrades"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 0,
+    "source_commit": "22f877d5b1e2432346fdef2a3866e6100a1e4899",
+    "source_tree": "b65923000a32915afaa1c3d10684b4c8c37efed7",
+    "summary": "6 passed; 82 assertions. Exact v1 reads, selected upgrades, original consent replay, current-question/old-source rejection, harmless accuracy, immutable paths and wording roundtrips.",
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/correction-regressions.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+      "--test-name-pattern",
+      "destination work_status|related links, unapproved|conversion through|public write results|failed public conversion|required publication through|mixed ticket breakdown"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 0,
+    "source_commit": "22f877d5b1e2432346fdef2a3866e6100a1e4899",
+    "source_tree": "b65923000a32915afaa1c3d10684b4c8c37efed7",
+    "summary": "6 passed; 25 assertions. Current content proof, destination invalidation, required publication and caller operations.",
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/coverage-consumers.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-schema.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 0,
+    "source_commit": "22f877d5b1e2432346fdef2a3866e6100a1e4899",
+    "source_tree": "b65923000a32915afaa1c3d10684b4c8c37efed7",
+    "summary": "24 passed; 432 assertions across idea consumers and schema validation.",
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/idea-consumers.log"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 0,
+    "source_commit": "22f877d5b1e2432346fdef2a3866e6100a1e4899",
+    "source_tree": "b65923000a32915afaa1c3d10684b4c8c37efed7",
+    "summary": "Owning manifest and all historical/current definitions resolve.",
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/contracts-tracker.json"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets",
+      "--contract",
+      "tracker-coverage/v3"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 0,
+    "source_commit": "22f877d5b1e2432346fdef2a3866e6100a1e4899",
+    "source_tree": "b65923000a32915afaa1c3d10684b4c8c37efed7",
+    "summary": "Current proposal-scoped contract resolves through its owner.",
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/contract-coverage-v3.json"
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 0,
+    "source_commit": "22f877d5b1e2432346fdef2a3866e6100a1e4899",
+    "source_tree": "b65923000a32915afaa1c3d10684b4c8c37efed7",
+    "summary": "Conversion consumer manifest resolves against the owning definitions.",
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/contracts-to-spec.json"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "build",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts",
+      "--target",
+      "bun",
+      "--packages",
+      "external",
+      "--outfile",
+      "/var/home/zenobius/.cache/idea-goal.FYfrvk/records-fix-build.shQbZ0"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 0,
+    "source_commit": "22f877d5b1e2432346fdef2a3866e6100a1e4899",
+    "source_tree": "b65923000a32915afaa1c3d10684b4c8c37efed7",
+    "summary": "Committed public CLI bundled 78 modules; temporary output was removed.",
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/cli-build.log"
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/verify-real-meaning.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 0,
+    "source_commit": "22f877d5b1e2432346fdef2a3866e6100a1e4899",
+    "source_tree": "b65923000a32915afaa1c3d10684b4c8c37efed7",
+    "summary": "Independent fresh public processes prove literal changed meaning, selective history preservation, consent rejection, publication gating and done2/2.",
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/verify-real-meaning-final.log"
+  }
+]

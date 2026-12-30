@@ -1,0 +1,93 @@
+{
+  "attached": false,
+  "backend": "local-markdown",
+  "changes": null,
+  "exploration": {
+    "id": "meaning-retention-4941-3",
+    "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/correction-real.y9kXjF/fixture/tracker/explorations/manual-notes/meaning-retention-4941-3.md",
+    "record": {
+      "conclusions": [
+        {
+          "concept_id": "retention",
+          "confirmation": {
+            "answer": {
+              "source": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-conclusion-answer.json",
+              "text": "Yes, confirm this exact retention conclusion and clarification resolution"
+            },
+            "approved": true,
+            "question": "Confirm this exact retention conclusion and resolve the linked retention-research deletion-time question: Retain interview notes for at least 30 days. Indefinite retention is permitted. This concept requires neither a deletion schedule nor a deletion feature. The earlier question about when notes should be deleted is resolved: this minimum does not specify a deletion time."
+          },
+          "resolves": [
+            {
+              "exploration_id": "retention-research",
+              "ref": "tracker/explorations/manual-notes/retention-research.md"
+            }
+          ],
+          "text": "Retain interview notes for at least 30 days. Indefinite retention is permitted. This concept requires neither a deletion schedule nor a deletion feature. The earlier question about when notes should be deleted is resolved: this minimum does not specify a deletion time."
+        }
+      ],
+      "id": "meaning-retention-4941-3",
+      "kind": "grilling",
+      "meanings": {
+        "retention": "042ec7f17300ecc233110eccfb8b6ab93cef22df4d6666a756d7ae5d59bff82e"
+      },
+      "previous": {
+        "id": "meaning-retention-4941-2",
+        "sha256": "dbd0906925bf2b5bccf877003f9b491a5b597f02418e27885a5cfbe54014265b"
+      },
+      "schemaVersion": "tracker-exploration/v2",
+      "selection": {
+        "concepts": [
+          {
+            "id": "retention",
+            "text": "Keep interview notes for at least 30 days; this concept sets no maximum retention or deletion requirement"
+          }
+        ],
+        "idea_id": "manual-notes",
+        "idea_ref": "tracker/ideas/manual-notes.md",
+        "idea_sha256": "f35a24780f9372c5dc03978e8e466f825ea9984f1ba7cf2114a0c8eda2fd682d",
+        "repository": "github.com/grilling-smoke/notes",
+        "schemaVersion": "tracker-exploration-selection/v1",
+        "scope": "selected"
+      },
+      "status": "confirmed",
+      "suggestions": [],
+      "title": "Operator-confirmed changed retention minimum",
+      "turns": [
+        {
+          "answer": {
+            "source": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-policy-answer.json",
+            "text": "Yes: at least 30 days, indefinite retention allowed, no deletion schedule or deletion feature required"
+          },
+          "concept_id": "retention",
+          "question": "For this sandbox correction, should retention mean a minimum of 30 days, allow indefinite retention, and require no deletion schedule or deletion feature?"
+        }
+      ]
+    },
+    "ref": "tracker/explorations/manual-notes/meaning-retention-4941-3.md",
+    "sha256": "a969df359db2470daff98102b0cabcb2a22a97bacf9bb09b637708e675dfc768"
+  },
+  "initiatives": [],
+  "ok": true,
+  "operation": "exploration persist",
+  "persisted": true,
+  "publication": {
+    "ref": "tracker/explorations/manual-notes/meaning-retention-4941-3.md",
+    "root": "/var/home/zenobius/.cache/idea-goal.FYfrvk/correction-real.y9kXjF/fixture",
+    "rule": "repository",
+    "status": "required",
+    "store": "repository"
+  },
+  "references": [
+    "tracker/explorations/manual-notes/meaning-retention-4941-3.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-exploration/v2 validated"
+    ],
+    "status": "passed"
+  }
+}

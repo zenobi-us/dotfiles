@@ -1,0 +1,171 @@
+{
+  "status": "completed",
+  "workflow_id": "idea-capture-and-conversion-07-corrections",
+  "phase_start": "fix-0006",
+  "receipt_id": "fix-result-4941d42e-bd6b-4214-bcd5-82edb77f981c",
+  "source_commit": "22f877d5b1e2432346fdef2a3866e6100a1e4899",
+  "source_tree": "b65923000a32915afaa1c3d10684b4c8c37efed7",
+  "reviewed_source_commit": "b185f0d721f1e6177425e6ad079eb9aae90da6b1",
+  "reviewed_source_tree": "764ec8b810be2dd4f05194bc61cb312240d2981e",
+  "resolved_finding_ids": [
+    "STD-1",
+    "SPEC-1",
+    "SPEC-2"
+  ],
+  "unresolved_finding_ids": [],
+  "unselected_finding_ids": [
+    "STD-2",
+    "STD-3"
+  ],
+  "findings": {
+    "STD-1": {
+      "resolution": "Destination proof receives the authoritative coverage version. V1 accepts exact bytes only; Git recovery, content_sha256 and work_status normalization cannot broaden its historical meaning. Only the selected v2/current authority may compare requirement content.",
+      "proof": [
+        "correction-regressions.log",
+        "source-manifest.json"
+      ],
+      "historical_preservation": "Existing historical proposals, confirmation provenance and proof hashes are retained. Immutable/evidence/ancestor-alias upgrade protections remain covered."
+    },
+    "SPEC-1": {
+      "resolution": "Coverage/v3 saves the exact proposal question, containing its unique ID and complete mappings. New confirmation must repeat that question and use genuinely new provenance, not a source already retained by coverage history. Repeated answer text remains valid.",
+      "compatibility": "Coverage/v1 and v2 are accepted unchanged. The declared owner upgrade path v1->v2->v3 preserves old proposal objects and confirmations; it never invents a question or re-scopes an old answer. Historical pending proposals without questions cannot receive new consent. New proposals and current callers use v3.",
+      "proof": [
+        "correction-regressions.log",
+        "coverage-consumers.log",
+        "real-reject-original-coverage-consent.json",
+        "real-reject-old-provenance-current-question.json",
+        "real-current-coverage-answer.json",
+        "verify-real-meaning-final.log"
+      ]
+    },
+    "SPEC-2": {
+      "resolution": "The operator explicitly approved the controlled sandbox change from indefinite never-delete retention to a minimum of30 days with no maximum or deletion requirement. This is a literal meaning change, not another coverage-only challenge or a marker update. The new affected-only interview, explicit /to-spec invocation, exact current proposal approval and later public processes completed the real scenario.",
+      "consent_boundary": "This is a labelled controlled acceptance example for the existing sandbox. It does not claim a new actual user desire elsewhere. Through-finish authorization was not treated as scope consent. Each approval and interview answer came from a separate genuine functions.ask response with no positive default.",
+      "changed_concept": "retention",
+      "before_text": "Keep interview notes indefinitely; never delete them",
+      "after_text": "Keep interview notes for at least 30 days; this concept sets no maximum retention or deletion requirement",
+      "meaning_changed": true,
+      "coverage_changed": false,
+      "transitions": [
+        "done2/2 before",
+        "open1/2 after approved meaning change",
+        "open1/2 after affected-only interview and clarification confirmation",
+        "open1/2 after both known old consent rejections",
+        "open1/2 after fresh current consent while publication required",
+        "done2/2 after local commit and later public read/list/coverage status"
+      ],
+      "destination_semantics": "The existing specification retains notes indefinitely and never deletes them. The approved minimum permits indefinite retention and requires no deletion time or deletion feature. The operator explicitly invoked /to-spec to use this stronger existing initiative unchanged, then approved that exact mapping. No destination update was needed or performed.",
+      "fixture_commit_before": "739d6d18a5975bbf3654de6ec222107a7f1d124c",
+      "fixture_interview_commit": "2cdb13847c6d9c4183023447ff444ca6d17a14cd",
+      "fixture_final_commit": "6bf27618c3fc993b9aeb5d867b3015beebfb8ca4",
+      "proof": [
+        "real-command-history.json",
+        "real-before-state.json",
+        "real-after-state.json",
+        "real-before.tar",
+        "real-after.tar",
+        "verify-real-meaning-final.log"
+      ]
+    }
+  },
+  "contract_inventory": [
+    {
+      "boundary": "Embedded conversion metadata and persisted proposals",
+      "owner": "reading-and-writing-tickets",
+      "produces": "tracker-coverage/v3",
+      "accepts": [
+        "tracker-coverage/v1",
+        "tracker-coverage/v2",
+        "tracker-coverage/v3"
+      ],
+      "definition": "references/contracts/coverage-v3.json",
+      "validator": "coverage-schema.ts and coverageOperation/coverageView",
+      "upgrade": "Declared v1->v2->v3 path through shared safeUpgrade and coverage-upgrade.ts. Selected mutable canonical ideas only; read-only access never upgrades."
+    },
+    {
+      "boundary": "Idea, grilling, corrections, tracker result, destination records and Git/Markdown",
+      "owner": "Existing respective owners",
+      "compatibility": "No new versions or migrations. Existing validation, current-meaning gates, path guards and publication contracts remain in force."
+    }
+  ],
+  "source_scope": {
+    "kind": "artifact",
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/source-manifest.json",
+    "sha256": "03ebedeaffa761f5587505362f78ec0b6b2c530a62e4daf96ac62d8e2a9d185a",
+    "bytes": 11452,
+    "media_type": "application/json"
+  },
+  "passing_validation": {
+    "kind": "artifact",
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/validation-results.json",
+    "sha256": "4761cac3355f4e0f8cfe01df4ecf6d2d42a3ef9c8e777e14cb7d63b7e417dfe7",
+    "bytes": 7375,
+    "media_type": "application/json"
+  },
+  "nonpassing_validation": {
+    "kind": "artifact",
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/nonpassing-checks.json",
+    "sha256": "8c1055fd3a8d5b8c46e9264ccf6baa7aaa2f861bbd2bbd2c1683d73e70684eb4",
+    "bytes": 4929,
+    "media_type": "application/json"
+  },
+  "genuine_answers": [
+    {
+      "kind": "artifact",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-meaning-approval-answer.json",
+      "sha256": "4dcf4acb62a4f757eef002866732aed665c03d83d4c2fd869c8028673571c5ae",
+      "bytes": 338,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-policy-answer.json",
+      "sha256": "a34ffc64b3ab5a46ea9f2ab81216810c01a294a957ffc13774ed79bc6ecc9b67",
+      "bytes": 544,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-conclusion-answer.json",
+      "sha256": "940d57226fb654bbc3b65ad1e2ef61cb071139b990c47b1e5bbe8512c9bb58e1",
+      "bytes": 719,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-to-spec-invocation-answer.json",
+      "sha256": "71bb41989f82057ea4f8e7a0e157fcfa6ddb616eb480e939df73b8566327c6c3",
+      "bytes": 571,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-current-coverage-answer.json",
+      "sha256": "3fd314ed0cef3177c5cc2dfc95a2eb53051d9e7d8aa3f74bbae7ff6ded2217ad",
+      "bytes": 470,
+      "media_type": "application/json"
+    }
+  ],
+  "preservation": {
+    "original_text": "Keep temporary interview notes and reopen them in a later session.",
+    "unaffected_concept": "reopening",
+    "all_old_non_git_fixture_files_except_idea": 17,
+    "file_modes": "All original non-Git file modes are preserved, including the updated idea mode.",
+    "older_evidence": "The earlier40 operations,98 command/request/output files, six genuine answers, original archives and narrower report remain unchanged. They remain historical evidence; this run appends a distinct actual meaning-change cycle.",
+    "original_input_integrity": "The phase writer independently verifies every supplied checksum-bound consumed input before publication."
+  },
+  "execution_boundary": "All genuine mutations and fresh reads used committed source22f877d5b1e2432346fdef2a3866e6100a1e4899. Source code was not changed after that commit. The external read-only proof script required one mode-string parsing correction; its original failed bytes/log remain retained and the later proof passed.",
+  "limitations": [
+    "LSP could not initialize its TypeScript installation. No global configuration or dependency repair was attempted. Source/import inspection was used after the failed reference query.",
+    "No whole repository suite, full inherited legacy-records file, or broad manifest typing run is claimed green.",
+    "The fixture has no upstream. Its configured identity origin remains unchanged. Publication is observed local-only Git commits; no push or remote publication is claimed."
+  ],
+  "review_boundary": "The consumed FAILURE remains valid only forB185. This fixer claims resolution, not a new review verdict. A distinct fresh independent review must cover all28 cumulative feature paths before integration. STD-2/STD-3 remain unselected and unchanged.",
+  "not_performed": [
+    "No goal/tracker/policy change",
+    "No integration, source push or ticket completion",
+    "No recursive phase dispatch",
+    "No source cleanup",
+    "No worker self-acknowledgement or pane closure"
+  ]
+}

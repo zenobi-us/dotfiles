@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree/scripts/write-view.ts",
+    "--repository",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "--id",
+    "idea-capture-and-conversion-07-corrections",
+    "--kind",
+    "latest-status",
+    "--input",
+    "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/latest-status-update.json"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"schemaVersion\":\"worktree-view-result/v1\",\"artifact\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-07-corrections/projections/latest-status.yaml\",\"changed\":true,\"from\":\"worktree-latest-status/v2\",\"to\":\"worktree-latest-status/v2\",\"status\":\"completed\"}\n",
+  "stderr": "mise WARN  env var 'DOTFILE_REPO_ROOT' is not defined and will be left unexpanded, referenced by `AGENT_BUNDLE_STORAGE_PATH_PATTERN` in /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/mise.unix.toml. Use ${DOTFILE_REPO_ROOT:-} to default to an empty string and suppress this warning.\n"
+}

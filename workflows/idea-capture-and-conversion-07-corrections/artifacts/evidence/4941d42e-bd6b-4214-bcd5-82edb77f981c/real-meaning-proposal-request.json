@@ -1,0 +1,17 @@
+{
+  "expected_sha256": "35ac36e20bc78759ec52d350a35e95058db559269f4370807545b2b7117583b5",
+  "analysis": {
+    "adjustment": "Controlled acceptance example: replace the absolute never-delete retention definition with an explicit 30-day minimum, without a maximum or deletion requirement.",
+    "intent_comparison": "The original sentence asks to keep temporary interview notes and reopen them later. The confirmed retention concept currently requires indefinite retention and never deleting notes. A finite minimum changes that definition, but adds no search, deletion capability, or separate desired outcome. This proposal is only for the existing sandbox; it does not assert the operator wants this policy elsewhere. New desired capabilities would instead receive a new-idea recommendation without capture.",
+    "classification": "changed-meaning"
+  },
+  "changes": [
+    {
+      "concept_id": "retention",
+      "text": "Keep interview notes for at least 30 days; this concept sets no maximum retention or deletion requirement",
+      "meaning_changed": true,
+      "coverage_changed": false,
+      "explanation": "Replace the indefinite never-delete definition with a minimum of 30 days and no upper-bound requirement. Reopen retention for a new interview and coverage approval. Keep reopening and all prior records unchanged. The existing indefinite-retention specification is stronger than this proposed minimum; its suitability still requires fresh explicit coverage consent."
+    }
+  ]
+}

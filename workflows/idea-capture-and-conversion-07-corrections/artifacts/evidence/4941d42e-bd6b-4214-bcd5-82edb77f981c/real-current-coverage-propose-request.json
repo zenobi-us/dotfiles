@@ -1,0 +1,18 @@
+{
+  "idea_ref": "tracker/ideas/manual-notes.md",
+  "invocation": "/to-spec",
+  "expected_sha256": "14032d05b3058536383ce334fc9ed8541983aa12a7c8048e013e60aafcd75988",
+  "mappings": [
+    {
+      "concept_id": "retention",
+      "explanation": "The unchanged initiative explicitly retains interview notes indefinitely and never deletes them. Indefinite retention satisfies the newly approved minimum of 30 days; this concept permits indefinite retention and imposes no maximum or deletion feature. This mapping does not assert a deletion schedule or revise the destination. Reopening retains its existing independent coverage.",
+      "destinations": [
+        {
+          "kind": "initiative",
+          "id": "retained-interview-notes",
+          "ref": "tracker/initiatives/retained-interview-notes/index.md"
+        }
+      ]
+    }
+  ]
+}

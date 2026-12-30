@@ -1,0 +1,89 @@
+{
+  "classification": "NONPASSING; excluded from successful validation_results",
+  "source_commit": "22f877d5b1e2432346fdef2a3866e6100a1e4899",
+  "source_tree": "b65923000a32915afaa1c3d10684b4c8c37efed7",
+  "typing": {
+    "argv": [
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/node_modules/.bin/tsc",
+      "-p",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/typecheck-scoped.config.json",
+      "--pretty",
+      "false"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 2,
+    "diagnostics": "Exactly three inherited preintegration.ts diagnostics and two inherited grilling-test diagnostics. No introduced diagnostics.",
+    "log": {
+      "kind": "artifact",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/typecheck-scoped.log",
+      "sha256": "8ad537a8f1fb1b8fe45278b283dc7b69a0776c89ed47b5edc193a114e3e36969",
+      "bytes": 2160,
+      "media_type": "text/plain"
+    },
+    "config": {
+      "kind": "artifact",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/typecheck-scoped.config.json",
+      "sha256": "699f796f007e6d8c45cc0e4f0d9146bae8948ef5303086537e644ad11bdfbcd1",
+      "bytes": 3753,
+      "media_type": "application/json"
+    },
+    "baseline_log": {
+      "kind": "artifact",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/typecheck-final-modules-and-tests.log",
+      "sha256": "8ad537a8f1fb1b8fe45278b283dc7b69a0776c89ed47b5edc193a114e3e36969",
+      "bytes": 2160,
+      "media_type": "text/plain"
+    },
+    "byte_equal_to_baseline": true
+  },
+  "retained_prior_nonpassing_report": {
+    "kind": "artifact",
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/nonpassing-checks-final.json",
+    "sha256": "d52b13d1465f957bea5f3f767bae19ceeb4c7014eea33815362bf5fde84e4ddf",
+    "bytes": 6064,
+    "media_type": "application/json"
+  },
+  "method_failures": [
+    {
+      "exit_code": 1,
+      "cause": "Initial read-only evidence verifier used parseInt(mode,8) on Python 0o-prefixed mode text; it read zero rather than the saved mode. No fixture or product code changed. The corrected verifier uses Number(mode); the later independent public verification passed.",
+      "log": {
+        "kind": "artifact",
+        "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/verify-real-meaning.log",
+        "sha256": "b9dde8fe537c2faf00f0ab6fd09f15fd1e5a64a229301e5050be3f9d563c5092",
+        "bytes": 906,
+        "media_type": "text/plain"
+      },
+      "initial_verifier": {
+        "kind": "artifact",
+        "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/verify-real-meaning-initial.ts",
+        "sha256": "6f0170785125c173a99b9d819b5d875ebd4e4baeb754316f7c9074a09c54fba4",
+        "bytes": 5872,
+        "media_type": "application/typescript"
+      },
+      "corrected_verifier": {
+        "kind": "artifact",
+        "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/verify-real-meaning.ts",
+        "sha256": "0adfecceeeb7a4aa707e910b421d279f3363181a543b401ac3880eb37d05db61",
+        "bytes": 5860,
+        "media_type": "application/typescript"
+      },
+      "passing_log": {
+        "kind": "artifact",
+        "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/verify-real-meaning-final.log",
+        "sha256": "84df417da7e3822141b1865c73c1be729236c10c15f52291093bf9e9f879388e",
+        "bytes": 501,
+        "media_type": "text/plain"
+      }
+    },
+    {
+      "exit_code": 1,
+      "cause": "Artifact assembly initially asserted that the fixture had no configured remote. The fixture actually retains its original identity origin and has no upstream. A read-only observation confirmed unchanged remotes and a clean store. No network operation or source change occurred."
+    }
+  ],
+  "limitations": [
+    "LSP could not initialize its TypeScript installation. No global configuration or dependency repair was attempted. Source/import inspection was used after the failed reference query.",
+    "No whole repository suite, full inherited legacy-records file, or broad manifest typing run is claimed green.",
+    "The fixture has no upstream. Its configured identity origin remains unchanged. Publication is observed local-only Git commits; no push or remote publication is claimed."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "tracker-exploration/v2",
+  "id": "meaning-retention-4941-start",
+  "kind": "grilling",
+  "title": "Operator-confirmed changed retention minimum",
+  "selection": {
+    "concepts": [
+      {
+        "id": "retention",
+        "text": "Keep interview notes for at least 30 days; this concept sets no maximum retention or deletion requirement"
+      }
+    ],
+    "idea_id": "manual-notes",
+    "idea_ref": "tracker/ideas/manual-notes.md",
+    "idea_sha256": "f35a24780f9372c5dc03978e8e466f825ea9984f1ba7cf2114a0c8eda2fd682d",
+    "repository": "github.com/grilling-smoke/notes",
+    "schemaVersion": "tracker-exploration-selection/v1",
+    "scope": "selected"
+  },
+  "meanings": {
+    "retention": "042ec7f17300ecc233110eccfb8b6ab93cef22df4d6666a756d7ae5d59bff82e"
+  },
+  "status": "running",
+  "turns": [
+    {
+      "concept_id": "retention",
+      "question": "For this sandbox correction, should retention mean a minimum of 30 days, allow indefinite retention, and require no deletion schedule or deletion feature?"
+    }
+  ],
+  "conclusions": [],
+  "suggestions": []
+}

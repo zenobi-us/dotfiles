@@ -1,0 +1,21 @@
+55 | for (const entry of saved("real-before-state.json").files) {
+56 |   if (entry.path.startsWith(".git/") || entry.path === "tracker/ideas/manual-notes.md") continue;
+57 |   if (entry.sha256) {
+58 |     const filename = path.join(fixture, entry.path);
+59 |     assert.equal(createHash("sha256").update(readFileSync(filename)).digest("hex"), entry.sha256, entry.path);
+60 |     assert.equal(statSync(filename).mode & 0o7777, Number.parseInt(entry.mode, 8), entry.path);
+                ^
+AssertionError: .context-routes.toml
+
+384 !== 0
+
+ generatedMessage: false,
+     actual: 384,
+   expected: 0,
+   operator: "strictEqual",
+       diff: "simple",
+       code: "ERR_ASSERTION"
+
+      at /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/verify-real-meaning.ts:60:12
+
+Bun v1.4.4 (Linux x64)
