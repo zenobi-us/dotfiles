@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "checkpoint_0090",
+  "parent_event": "checkpoint_0089",
+  "kind": "checkpoint",
+  "created_at": "2026-12-30T22:21:44.793Z",
+  "approval_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/prose-transport-repair-approval-0001.json",
+  "verification_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/prose-adapter-verification-0001.json",
+  "implementation_commit": "8293ecfbd4fb4d41bc9463f0498e94def5234233",
+  "guidance_commit": "da7fbf05fec3a783fa05714de3154966bbfb3f0c",
+  "reason": "Approved standalone generic prose carrier/adapter verified:79 scoped tests,521 assertions, scoped TypeScript and authoritative owner validate/resolve pass. Guidance stays with result-delivery; code-review domain manifest, v2 envelopes, v4 phases and frozen product source remain unchanged. Initial timed checks retained as nonpassing limitations.",
+  "source_commit": "22f877d5b1e2432346fdef2a3866e6100a1e4899",
+  "source_tree": "b65923000a32915afaa1c3d10684b4c8c37efed7",
+  "dispatches_consumed": 25,
+  "remaining_dispatches": 5,
+  "fixes_consumed": {
+    "idea-capture-and-conversion-06-to-tickets": 2,
+    "idea-capture-and-conversion-07-corrections": 1
+  },
+  "configured_token_budget": 3000000,
+  "outstanding_dispatches": [],
+  "next_action": "Publish prerequisite/evidence with guarded Git push, then inspect and freshly review complete product source using the existing verified muxer and result-prose/v1 carriers for both prose-only axes."
+}

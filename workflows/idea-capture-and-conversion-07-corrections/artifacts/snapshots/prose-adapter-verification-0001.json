@@ -1,0 +1,115 @@
+{
+  "observed_at": "2026-12-30T22:20:20.797Z",
+  "approval_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/prose-transport-repair-approval-0001.json",
+  "payload": "result-prose/v1",
+  "owner": "agent-core:result-delivery",
+  "unchanged_transport": "result-delivery/v2",
+  "unchanged_phase_receipt": "worktree-receipt/v4",
+  "code_review_body": "Opaque unversioned prose; no code-review body record or manifest declaration. Guidance is colocated in the transport owner.",
+  "product_source_commit": "22f877d5b1e2432346fdef2a3866e6100a1e4899",
+  "product_source_tree": "b65923000a32915afaa1c3d10684b4c8c37efed7",
+  "product_source_modified": false,
+  "source_files": [
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/agent-core/skills/result-delivery/contracts.json",
+      "sha256": "21569f0746e9af3df68f2d8f07fc31c1868550f841204656fab2fc9d183ee7d4",
+      "bytes": 464
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/agent-core/skills/result-delivery/references/contracts/prose-v1.json",
+      "sha256": "15e3015b3dbdb6bcb4472a24e56e361e3c43b51e35d8cebf9ba3ae857e805d75",
+      "bytes": 533
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/agent-core/skills/result-delivery/scripts/delivery.ts",
+      "sha256": "c2c8b5a49d166cb3be01e00296defad32d6da6d5d6bde7e5e59ca72fb78f2e18",
+      "bytes": 26486
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/agent-core/skills/result-delivery/scripts/router.ts",
+      "sha256": "666ec6ca68bedd1e6fc7e7458897c77f7af9c0b4525346e15d7b38c7d0b267c7",
+      "bytes": 5675
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/agent-core/skills/result-delivery/scripts/prose.test.ts",
+      "sha256": "a299823eccd40634356ae4cfb7b9431c2da9ab21f5a543faa58f2665feda7ebd",
+      "bytes": 5339
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/agent-core/skills/result-delivery/scripts/router.test.ts",
+      "sha256": "32f884785b14749d5d129891219a39cf4a86f21a48ff115721dfb08af362f482",
+      "bytes": 18430
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/agent-core/skills/result-delivery/SKILL.md",
+      "sha256": "68df94ad333b36c86c8b6060eeb46728b124fb08e75f7dfb20d6940ca9ea9e5a",
+      "bytes": 4287
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/agent-core/skills/result-delivery/references/contracts.md",
+      "sha256": "0cc423298e275daf8c16117c94288f6fd6feaabde63e038437d095be9d4120bb",
+      "bytes": 4251
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/agent-core/skills/result-delivery/references/prose.md",
+      "sha256": "abf22ad91e51cd04c0e0e7d56695288b25cb8a31089166ae307f5b3974c6286d",
+      "bytes": 3148
+    }
+  ],
+  "passing_checks": [
+    {
+      "name": "Prose API and rejection cases",
+      "tests": 11,
+      "assertions": 48,
+      "exit_code": 0,
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/prose-adapter-focused-tests-0002.log"
+    },
+    {
+      "name": "Public CLI and existing transport regressions",
+      "tests": 59,
+      "assertions": 410,
+      "exit_code": 0,
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/prose-adapter-owner-tests-0003.log"
+    },
+    {
+      "name": "Existing lifecycle and selected muxer handoff callers",
+      "tests": 8,
+      "assertions": 52,
+      "exit_code": 0,
+      "filtered": 52,
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/prose-adapter-caller-tests-0004.log"
+    },
+    {
+      "name": "Existing v4 review publication boundary",
+      "tests": 1,
+      "assertions": 11,
+      "exit_code": 0,
+      "filtered": 78,
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/prose-adapter-v4-caller-test-0005.log"
+    },
+    {
+      "name": "Changed-module scoped package TypeScript settings",
+      "exit_code": 0,
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/prose-adapter-typecheck-0001.log",
+      "config_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/prose-adapter-typecheck-config-0001.json"
+    },
+    {
+      "name": "Owner contract validate",
+      "exit_code": 0,
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/prose-adapter-contracts-0001.json"
+    },
+    {
+      "name": "Owner prose contract resolve",
+      "exit_code": 0,
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/prose-adapter-resolve-0001.json"
+    }
+  ],
+  "total_passing_tests": 79,
+  "total_assertions": 521,
+  "limitations": [
+    "Initial default-resolver broad invocation timed out after60s; its retained log reports only the Bun header. No pass or completed suite is claimed from it.",
+    "LSP diagnostics timed out after10s. The separate changed-module compiler check passed; LSP references were available and inspected before changing the public transport boundary.",
+    "Existing caller files were selectively exercised, not advertised as complete suites. Product independent review and current-base integration remain pending."
+  ],
+  "execution_boundary": "Tests ran against these exact working bytes before their standalone prerequisite commit. No product source change, phase dispatch, goal reset, or earlier record conversion occurred."
+}
