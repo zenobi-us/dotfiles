@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "dispatch_reserved_0097",
+  "parent_event": "dispatch_reconciled_0096",
+  "kind": "dispatch_reserved",
+  "created_at": "2026-12-30T23:27:21.668Z",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-07-corrections.md",
+  "phase": "review",
+  "attempt": 4,
+  "dispatch_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0097.yaml",
+  "phase_start_ref": "workflows/idea-capture-and-conversion-07-corrections/events/review-0014.yaml",
+  "source_commit": "61e5fa48e7d6615a00bf97739ac0cde48e5ac25b",
+  "source_tree": "3fade23af2ed7d1189f6206df8c922c5f7494b75",
+  "review_base_commit": "ca58923ef75afca4652e01116662ea4db841b633",
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/capturing-ideas",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec",
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json"
+  ],
+  "review_inputs_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/review-inputs-0014.json",
+  "coordination_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/review-0014-coordination-attempt.json",
+  "coordination_assessment_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/review-0014-assessment.json",
+  "changed_paths": 32,
+  "integration_checks": 21,
+  "dispatches_consumed": 28,
+  "remaining_dispatches": 2,
+  "fixes_consumed": {
+    "idea-capture-and-conversion-06-to-tickets": 2,
+    "idea-capture-and-conversion-07-corrections": 2
+  },
+  "remaining_ticket_fix_cycles": 0,
+  "configured_token_budget": 3000000,
+  "omp_accounting": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "tokens_used": 2945535,
+    "remaining_at_observation": 54465,
+    "source": "goal.get immediately before final-source review preparation; cumulative allowance preserved"
+  },
+  "outstanding_dispatches": [
+    "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0097.yaml"
+  ],
+  "reason": "Fresh independent entire32-path source review after canonical-lock fix. Trace all prior resolved blockers and pure shared-lock protocol; registered prose axes and21 candidate checks. No prior verdict applies to new source."
+}
