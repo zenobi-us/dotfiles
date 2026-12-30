@@ -1,23 +1,30 @@
 {
-  state: FIXED,
-  latest_receipt: fix-complete-0013,
+  state: REVIEWED,
+  latest_receipt: review-complete-0015,
   latest_source_commit: 61e5fa48e7d6615a00bf97739ac0cde48e5ac25b,
   latest_source_tree: 3fade23af2ed7d1189f6206df8c922c5f7494b75,
-  latest_review_verdict: FAILURE,
+  latest_review_verdict: SUCCESS,
   open_findings:
     [
       {
           file: mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/corrections.ts,
           id: STD-2,
           line: 65,
-          ref: workflows/idea-capture-and-conversion-07-corrections/artifacts/reviews/review-review-result-4556bdc3-ef9f-4fac-b547-63ad90494248.md,
+          ref: workflows/idea-capture-and-conversion-07-corrections/artifacts/reviews/review-review-result-ae4b4d56-d5c9-44c6-b02d-1006ee42e902.md,
           severity: low
         },
       {
           file: mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts,
           id: STD-3,
-          line: 75,
-          ref: workflows/idea-capture-and-conversion-07-corrections/artifacts/reviews/review-review-result-4556bdc3-ef9f-4fac-b547-63ad90494248.md,
+          line: 81,
+          ref: workflows/idea-capture-and-conversion-07-corrections/artifacts/reviews/review-review-result-ae4b4d56-d5c9-44c6-b02d-1006ee42e902.md,
+          severity: low
+        },
+      {
+          file: mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling/references/ideas.md,
+          id: SPEC-3,
+          line: 20,
+          ref: workflows/idea-capture-and-conversion-07-corrections/artifacts/reviews/review-review-result-ae4b4d56-d5c9-44c6-b02d-1006ee42e902.md,
           severity: low
         }
     ],

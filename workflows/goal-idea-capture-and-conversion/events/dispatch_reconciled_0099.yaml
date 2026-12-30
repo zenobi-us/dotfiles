@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "dispatch_reconciled_0099",
+  "parent_event": "dispatch_observed_0098",
+  "kind": "dispatch_reconciled",
+  "created_at": "2026-12-30T23:44:14.018Z",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-07-corrections.md",
+  "phase": "review",
+  "attempt": 4,
+  "dispatch_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0097.yaml",
+  "worker_run_id": "ae4b4d56-d5c9-44c6-b02d-1006ee42e902",
+  "domain_status": "completed",
+  "verdict": "SUCCESS",
+  "result_ref": "workflows/idea-capture-and-conversion-07-corrections/events/review-result-ae4b4d56-d5c9-44c6-b02d-1006ee42e902.yaml",
+  "complete_receipt_ref": "workflows/idea-capture-and-conversion-07-corrections/events/review-complete-0015.yaml",
+  "review_artifact_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/reviews/review-review-result-ae4b4d56-d5c9-44c6-b02d-1006ee42e902.md",
+  "source_commit": "61e5fa48e7d6615a00bf97739ac0cde48e5ac25b",
+  "source_tree": "3fade23af2ed7d1189f6206df8c922c5f7494b75",
+  "review_base_commit": "ca58923ef75afca4652e01116662ea4db841b633",
+  "scope_paths": 32,
+  "passing_tests": 51,
+  "assertions": 328,
+  "passing_commands": 6,
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "STD-2",
+    "STD-3",
+    "SPEC-3"
+  ],
+  "worker_shutdown": "confirmed",
+  "acknowledged": true,
+  "dispatches_consumed": 28,
+  "remaining_dispatches": 2,
+  "fixes_consumed": {
+    "idea-capture-and-conversion-06-to-tickets": 2,
+    "idea-capture-and-conversion-07-corrections": 2
+  },
+  "remaining_ticket_fix_cycles": 0,
+  "configured_token_budget": 3000000,
+  "outstanding_dispatches": [],
+  "next_action": "Exact-source canonical inspector gives finish/begin/no required phase approval/historyValid/no diagnostics. No finish reserved: cumulative execution allowance has reached its approved cap. Checkpoint and obtain explicit renewal before any new operation."
+}

@@ -1,0 +1,59 @@
+61e5fa48e7d6615a00bf97739ac0cde48e5ac25b
+3fade23af2ed7d1189f6206df8c922c5f7494b75
+12493704aaa9b3bf8a23b1bf8f09ebf6c1aa9320
+mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/capturing-ideas/SKILL.md
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/capturing-ideas/contracts.json
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/capturing-ideas/references/corrections.md
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling/contracts.json
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/SKILL.md
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/contracts.json
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/contracts/corrections-v1.json
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/contracts/coverage-upgrade.md
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/contracts/coverage-v2.json
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/contracts/coverage-v3.json
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/corrections.md
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/coverage.md
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/grilling.md
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/references/ideas.md
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/artifact-contention.test.ts
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/corrections.ts
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage-schema.ts
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage-upgrade.ts
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.ts
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.ts
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.ts
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/idea-schema.ts
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-locks.ts
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec/contracts.json
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec/references/idea-conversion.md
+diff --git a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+index 360d771f..3a58b298 100644
+--- a/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
++++ b/mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json
+@@ -26,7 +26,7 @@
+       "name": "matt-pocock",
+       "source": "./matt-pocock",
+       "description": "Matt Pocock engineering workflow skills",
+-      "version": "0.1.63"
++      "version": "0.1.64"
+     },
+     {
+       "name": "platform",
+diff --git a/mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json b/mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json
+index e5c1fd81..fc213530 100644
+--- a/mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json
++++ b/mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json
+@@ -1,5 +1,5 @@
+ {
+   "name": "matt-pocock",
+   "description": "Matt Pocock engineering workflow skills",
+-  "version": "0.1.63"
++  "version": "0.1.64"
+ }

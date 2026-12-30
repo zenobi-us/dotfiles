@@ -1,0 +1,37 @@
+{
+  "source_commit": "61e5fa48e7d6615a00bf97739ac0cde48e5ac25b",
+  "source_tree": "3fade23af2ed7d1189f6206df8c922c5f7494b75",
+  "current_attempt": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+        "--test-name-pattern",
+        "meaning changes|approved accuracy|questioned coverage|work_status alone|selected coverage upgrades|new intent|before grilling|all-concept|v1|historical|cleanup|lock"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+      "status": "timed_out",
+      "deadline_seconds": 60,
+      "log_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/ae4b4d56-d5c9-44c6-b02d-1006ee42e902/coverage-consumers.log",
+      "observed": "Only Bun header was retained before the outer 60-second deadline. No passing or failing test result is claimed. The later owner-consumers and shared-upgrades commands in that batch did not start. Narrow subsequent commands ran separately and passed."
+    }
+  ],
+  "retained_nonpassing_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/nonpassing-checks.json",
+  "baseline": [
+    "Five inherited typing diagnostics remain byte-identical per retained evidence. Typecheck was not rerun or claimed green.",
+    "The earlier full legacy-records failure remains nonpassing and was not rerun.",
+    "LSP initialization previously failed. No new LSP references or global repair is claimed."
+  ],
+  "integration": [
+    "Cross-stream inventory completeness and combined-base compatibility remain unknown. No concrete source or owner conflict was observed.",
+    "All frozen 21 combined-candidate checks and normal hooks remain parent obligations. Check19 is the separately approved root-only result-prose prerequisite, absent from this frozen source.",
+    "The genuine fixture has no upstream. No push or remote publication is claimed."
+  ]
+}
