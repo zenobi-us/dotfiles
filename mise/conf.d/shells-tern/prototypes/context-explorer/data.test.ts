@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import type { Metadata } from "./metadata";
-import { mkdir, mkdtemp, rm, stat, symlink, unlink } from "node:fs/promises";
+import { chmod, mkdir, mkdtemp, rename, rm, stat, symlink, unlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import type { SharedAgentContext } from "../../../devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/lib";
@@ -28,12 +28,12 @@ async function* messages(stream: ReadableStream<Uint8Array>): AsyncGenerator<Mes
   }
 }
 
-test("SQL records stay synchronized across edits, deletion, concurrent readers and cache rebuilds", async () => {
+test("SQL records stay synchronized across edits, moves, route changes, concurrent readers and cache rebuilds", async () => {
   const temporary = await mkdtemp(resolve(tmpdir(), "tern-context-db-"));
   const project = resolve(temporary, "owner's 😀 project");
   const cache = resolve(temporary, "cache");
   await mkdir(project, { recursive: true });
-  const env = { ...process.env, XDG_CACHE_HOME: cache };
+  const env = { ...process.env, XDG_CACHE_HOME: cache, PATH: process.env.PATH };
   const git = async (args: string[]) => {
     const child = Bun.spawn(["git", ...args], { cwd: project, stdout: "ignore", stderr: "pipe" });
     const error = await new Response(child.stderr).text();
@@ -45,6 +45,23 @@ test("SQL records stay synchronized across edits, deletion, concurrent readers a
     await Bun.write(file, text);
     return file;
   };
+  const bin = resolve(temporary, "bin");
+  const interrupt = resolve(temporary, "interrupt-next-index");
+  const scratch = resolve(project, "scratch.tmp");
+  await mkdir(bin);
+  const wrapper = resolve(bin, "mq-db");
+  await Bun.write(wrapper, `#!${process.execPath}
+import { unlink } from "node:fs/promises";
+const child = Bun.spawnSync([${JSON.stringify(Bun.which("mq-db"))}, ...process.argv.slice(2)], { stdin: "inherit", stdout: "inherit", stderr: "inherit" });
+if (child.exitCode === 0 && process.argv[2] === "index" && await Bun.file(${JSON.stringify(interrupt)}).exists()) {
+  await unlink(${JSON.stringify(interrupt)});
+  await Bun.write(${JSON.stringify(scratch)}, "Transient non-Markdown activity");
+  await unlink(${JSON.stringify(scratch)});
+}
+process.exit(child.exitCode);
+`);
+  await chmod(wrapper, 0o755);
+  env.PATH = `${bin}:${process.env.PATH}`;
   await git(["init", "--quiet"]);
   await git(["remote", "add", "origin", `https://example.invalid/context-${temporary.split("/").at(-1)}`]);
   await write(".context-routes.toml", `schema = 2\n
@@ -152,6 +169,7 @@ test("SQL records stay synchronized across edits, deletion, concurrent readers a
     const adrPreview = (await next(message => message.preview?.key === adr)).preview!;
     expect(adrPreview.text).toBe(adrText);
     expect(adrPreview.metadata).toEqual({ source: "", properties: [] });
+    const unchangedSize = (await stat(initial.database!)).size;
     const snapshots = await Promise.all([0, 1].map(async () => {
       const child = Bun.spawn([process.execPath, backend, "snapshot", project], { env, stdout: "pipe", stderr: "pipe" });
       const [out, error, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
@@ -160,6 +178,18 @@ test("SQL records stay synchronized across edits, deletion, concurrent readers a
       return JSON.parse(out) as Message;
     }));
     for (const snapshot of snapshots) expect(snapshot.records).toEqual(initial.records);
+    expect((await stat(initial.database!)).size).toBe(unchangedSize);
+    const configuration = await write("docs/agents/context-layout.toml", 'schema = 1\n\n[paths]\nsources = "reference-material"\n');
+    await next(message => message.context?.layout?.sources === "reference-material");
+    expect((await stat(initial.database!)).size).toBe(unchangedSize);
+    const unrelated = await write("scratch.tmp", "Unrelated file activity\n");
+    await rename(unrelated, resolve(project, "scratch.log"));
+    await unlink(resolve(project, "scratch.log"));
+    await unlink(configuration);
+    await next(message => message.context?.layout?.sources === "sources");
+    expect((await stat(initial.database!)).size).toBe(unchangedSize);
+    // Force one warm refresh to reconcile again without another relevant file event.
+    await Bun.write(interrupt, "");
     for (const status of ["claimed", "implemented", "merged"]) {
       await write("tracker/tickets/move.md", `---\nschemaVersion: tracker-ticket/v2\nid: move\ntitle: Move context\nwork_status: ${status}\nblocked_by: [bootstrap]\nparent: navigation\nsequence: 2\n---\n`);
       const progressing = await next(message => message.records?.some(record => record.id === "move" && record.status === status) === true);
@@ -182,7 +212,11 @@ test("SQL records stay synchronized across edits, deletion, concurrent readers a
       { kind: "ticket", name: "Ship context", ref: "tracker/tickets/ship.md" },
     ]);
     expect(withSecond.records!.find(record => record.id === "idea-a")!.relationships).toEqual(initial.records!.find(record => record.id === "idea-a")!.relationships);
-    await unlink(added);
+    const moved = resolve(project, "moved-folder/nested/second.md");
+    await rename(resolve(project, "new-folder"), resolve(project, "moved-folder"));
+    const movedSnapshot = await next(message => message.records?.some(record => record.key === moved) === true);
+    expect(movedSnapshot.records!.some(record => record.key === added)).toBe(false);
+    await unlink(moved);
     const removed = await next(message => message.records?.length === 8);
     expect(removed.records!.some(record => record.id === "second")).toBe(false);
     await unlink(initial.database!);
@@ -212,6 +246,82 @@ test("SQL records stay synchronized across edits, deletion, concurrent readers a
     await rm(temporary, { recursive: true, force: true });
   }
 }, 20000);
+
+test("repository routing changes refresh viewers whose source stores are all external", async () => {
+  const temporary = await mkdtemp(resolve(tmpdir(), "tern-context-routes-"));
+  const project = resolve(temporary, "project");
+  const home = resolve(temporary, "home");
+  const storage = resolve(temporary, "shared");
+  await Promise.all([mkdir(project), mkdir(resolve(home, ".config/shared-agent-context"), { recursive: true })]);
+  await Bun.write(resolve(home, ".config/shared-agent-context/config.json"), JSON.stringify({ storage_path: storage }));
+  const env = {
+    ...process.env, HOME: home, XDG_CACHE_HOME: resolve(temporary, "cache"),
+    BUN_INSTALL_CACHE_DIR: process.env.BUN_INSTALL_CACHE_DIR || resolve(process.env.HOME!, ".bun/install/cache"),
+  };
+  const invoke = async (argv: string[]): Promise<string> => {
+    const child = Bun.spawn(argv, { cwd: project, env, stdout: "pipe", stderr: "pipe" });
+    const [out, error, code] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text(), child.exited]);
+    if (code !== 0) throw new Error(error || out);
+    return out;
+  };
+  let worker: Bun.Subprocess | undefined;
+  try {
+    await invoke(["git", "init", "--quiet"]);
+    await invoke(["git", "remote", "add", "origin", "https://example.invalid/external-context-routes"]);
+    const identity = JSON.parse(await invoke([process.execPath, backend, "identity", project])) as { slug: string };
+    const shared = resolve(storage, identity.slug);
+    await mkdir(resolve(shared, "ideas"), { recursive: true });
+    await Bun.write(resolve(shared, "ideas/external.md"), "---\ntype: idea\nid: external\ntitle: External idea\n---\n");
+    await Bun.write(resolve(project, "local.md"), "---\ntype: idea\nid: local\ntitle: Local idea\n---\n");
+    const routes = (store: string) => "schema = 2\n" + ["alignment", "tickets", "initiatives", "workflows", "evidence", "sources"].map(kind =>
+      `\n[records.${kind}]\nadapter = "${kind === "tickets" ? "local-markdown" : ["alignment", "initiatives"].includes(kind) ? "markdown" : "files"}"\nstore = "${store}"\n`).join("");
+    const manifest = resolve(project, ".context-routes.toml");
+    await Bun.write(manifest, routes("shared"));
+    const child = Bun.spawn([process.execPath, backend, "watch", project], { cwd: project, env, stdin: "pipe", stdout: "pipe", stderr: "pipe" });
+    worker = child;
+    const errors = new Response(child.stderr).text();
+    const iterator = messages(child.stdout);
+    const next = async (predicate: (message: Message) => boolean): Promise<Message> => {
+      const deadline = Promise.withResolvers<never>();
+      // The watcher runs in another process; bound a missing event without delaying success.
+      const timer = setTimeout(() => deadline.reject(new Error("Missing snapshot after source or route change")), 5000);
+      try {
+        return await Promise.race([
+          (async () => {
+            for (; ;) {
+              const entry = await iterator.next();
+              if (entry.done) throw new Error(`Context watcher ended: ${await errors}`);
+              if (entry.value.error) throw new Error(entry.value.error);
+              if (predicate(entry.value)) return entry.value;
+            }
+          })(),
+          deadline.promise,
+        ]);
+      } finally { clearTimeout(timer); }
+    };
+    expect((await next(message => message.records?.some(record => record.id === "external") === true)).records!.some(record => record.id === "local")).toBe(false);
+    const moved = `${shared}.moved`;
+    await rename(shared, moved);
+    expect((await next(message => message.records?.length === 0)).records).toEqual([]);
+    await rename(moved, shared);
+    await next(message => message.records?.some(record => record.id === "external") === true);
+    await rm(shared, { recursive: true });
+    expect((await next(message => message.records?.length === 0)).records).toEqual([]);
+    await mkdir(resolve(shared, "ideas"), { recursive: true });
+    await Bun.write(resolve(shared, "ideas/external.md"), "---\ntype: idea\nid: external\ntitle: External idea\n---\n");
+    await next(message => message.records?.some(record => record.id === "external") === true);
+    await Bun.write(manifest, routes("repository"));
+    const local = await next(message => message.records?.some(record => record.id === "local") === true);
+    expect(local.context!.alignmentRoot).toBe(project);
+    expect(local.records!.some(record => record.id === "external")).toBe(false);
+    child.stdin.end();
+    expect(await child.exited).toBe(0);
+  } finally {
+    worker?.kill();
+    if (worker) await worker.exited;
+    await rm(temporary, { recursive: true, force: true });
+  }
+}, 12000);
 
 test("repository identity follows origin across directories without building a context database", async () => {
   const temporary = await mkdtemp(resolve(tmpdir(), "tern-context-identity-"));

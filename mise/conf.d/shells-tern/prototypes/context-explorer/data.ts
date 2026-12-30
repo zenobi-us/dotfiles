@@ -1,12 +1,14 @@
 import { watch, type Dirent, type FSWatcher } from "node:fs";
 import { metadata } from "./metadata";
-import { chmod, mkdir, readdir, realpath, stat } from "node:fs/promises";
+import { IndexChangedError, refreshIndex } from "./index-cache";
+import { mkdir, readdir, realpath, stat } from "node:fs/promises";
 import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, relative, resolve, sep } from "node:path";
-import { resolveContextRecord, resolveSharedContext, type Exec, type SharedAgentContext } from "../../../devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/lib";
+import { ROUTE_MANIFEST_FILE, resolveContextRecord, resolveSharedContext, type Exec, type SharedAgentContext } from "../../../devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/lib";
+import { LAYOUT_FILE } from "../../../devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/layout";
 
 type Root = { path: string; store: string };
-type Catalog = { slug: string; database: string; context: SharedAgentContext; roots: Root[]; paths: string[]; directories: string[]; tickets?: string; initiatives: string; adrs: string; warnings: string[] };
+type Catalog = { slug: string; database: string; context: SharedAgentContext; roots: Root[]; paths: string[]; files: string[]; directories: string[]; tickets?: string; initiatives: string; adrs: string; warnings: string[] };
 type DocumentRow = { path: string; title: string | null; properties: string };
 type Relation = { id: string; key?: string; issue?: "missing" | "ambiguous" };
 type Relationship = { kind: string; name: string; ref?: string };
@@ -40,23 +42,26 @@ function inside(root: string, file: string): boolean {
 
 const excluded: Record<string, true> = { ".git": true, node_modules: true, ".cache": true, ".venv": true, ".next": true };
 
-async function scan(path: string, cache: string): Promise<{ paths: string[]; directories: string[]; excluded: boolean }> {
+async function existingDirectory(path: string): Promise<string> {
+  for (; ;) {
+    try { await stat(path); return path; }
+    catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+      path = dirname(path);
+    }
+  }
+}
+
+async function scan(path: string, cache: string): Promise<{ paths: string[]; files: string[]; directories: string[]; excluded: boolean }> {
   const paths: string[] = [];
+  const files: string[] = [];
   const directories = [path];
   let omitted = false;
   let entries: Dirent[];
   try { entries = await readdir(path, { withFileTypes: true }); }
   catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-    let parent = dirname(path);
-    for (; ;) {
-      try { await stat(parent); break; }
-      catch (error) {
-        if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-        parent = dirname(parent);
-      }
-    }
-    return { paths: [], directories: [parent], excluded: true };
+    return { paths: [], files: [], directories: [await existingDirectory(dirname(path))], excluded: true };
   }
   for (const entry of entries) {
     const child = resolve(path, entry.name);
@@ -64,11 +69,15 @@ async function scan(path: string, cache: string): Promise<{ paths: string[]; dir
     if (entry.isDirectory()) {
       const nested = await scan(child, cache);
       paths.push(...nested.paths);
+      files.push(...nested.files);
       directories.push(...nested.directories);
       omitted ||= nested.excluded;
-    } else if (entry.isFile() && /\.(md|markdown)$/.test(entry.name)) paths.push(child);
+    } else if (entry.isFile() && /\.(md|markdown)$/.test(entry.name)) {
+      paths.push(child);
+      files.push(child);
+    }
   }
-  return { paths: !omitted && paths.length ? [path] : paths, directories, excluded: omitted };
+  return { paths: !omitted && paths.length ? [path] : paths, files, directories, excluded: omitted };
 }
 
 async function collectionPath(path: string): Promise<string> {
@@ -106,7 +115,7 @@ async function catalog(cwd: string): Promise<Catalog> {
   const scopes = await Promise.all(roots.filter(root => !roots.some(other => other !== root && inside(other.path, root.path))).map(root => scan(root.path, cache)));
   return {
     slug: context.slug, database: resolve(cache, `${context.slug}.db`), context, roots, tickets,
-    paths: scopes.flatMap(scope => scope.paths), directories: scopes.flatMap(scope => scope.directories),
+    paths: scopes.flatMap(scope => scope.paths), files: scopes.flatMap(scope => scope.files), directories: scopes.flatMap(scope => scope.directories),
     initiatives: await collectionPath(locations[1]!.path!), adrs: await collectionPath(dirname(adr.path!)), warnings
   };
 }
@@ -125,9 +134,9 @@ async function query(database: string, sql: string): Promise<unknown[]> {
 async function indexAndRead(source: Catalog): Promise<Snapshot> {
   const marker = `${source.database}.index.md`;
   if (!await Bun.file(marker).exists()) await Bun.write(marker, "---\ntype: context-cache\n---\n");
-  const report = await run(["mq-db", "index", ...source.paths, marker, "--recursive", "--prune", "--output", source.database]);
-  if (/\b[1-9][0-9]* failed\b/.test(report)) throw new Error(`Markdown indexing failed: ${report.trim()}`);
-  await chmod(source.database, 0o600);
+  source.warnings.push(...await refreshIndex({
+    database: source.database, paths: [...source.paths, marker], files: [...source.files, marker], directories: source.directories,
+  }, run));
   const docs = await query(source.database, `SELECT path, title, properties FROM documents WHERE
     lower(properties->>'type') IN ('idea', 'research', 'initiative', 'task', 'ticket', 'adr')
     OR properties->>'schemaVersion' IS NOT NULL
@@ -234,12 +243,18 @@ async function indexAndRead(source: Catalog): Promise<Snapshot> {
 async function snapshot(source: Catalog, cwd: string): Promise<Snapshot> {
   // mq-db owns .db.lock; coordinating helpers must use a different lock file.
   const text = await run(["flock", "--no-fork", "--exclusive", `${source.database}.refresh.lock`, process.execPath, import.meta.path, "locked"], cwd, JSON.stringify(source));
-  return JSON.parse(text) as Snapshot;
+  const result = JSON.parse(text) as Snapshot | { retry: true };
+  if ("retry" in result) throw new IndexChangedError("Context changed during indexing; refresh again.");
+  return result;
 }
 
 async function watchContext(cwd: string): Promise<void> {
   const watchers = new Map<string, FSWatcher>();
-  let pending = false;
+  let pending = true;
+  const renamed = new Set<string>();
+  let configuration = new Set<string>();
+  let roots: string[] = [];
+  let requiredPaths: string[] = [];
   let running = false;
   let timer: NodeJS.Timeout | undefined;
   let database: string | undefined;
@@ -250,26 +265,53 @@ async function watchContext(cwd: string): Promise<void> {
     previous = "";
     emit({ error: error instanceof Error ? error.message : String(error) });
   };
-  const schedule = (): void => {
+  const schedule = (requested = true): void => {
     if (stopped) return;
-    pending = true;
+    pending ||= requested;
     clearTimeout(timer);
     timer = setTimeout(() => { void refresh(); }, 200);
   };
   const refresh = async (): Promise<void> => {
     if (running || stopped) return;
+    const requested = pending;
     pending = false;
+    const candidates = [...renamed];
+    renamed.clear();
     running = true;
     try {
+      let directoryChanged = false;
+      for (const path of candidates) {
+        try { directoryChanged ||= (await stat(path)).isDirectory(); }
+        catch (error) { if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error; }
+      }
+      if (!requested && !directoryChanged) return;
       const source = await catalog(cwd);
       database = source.database;
-      const wanted = new Set(source.directories);
+      configuration = new Set([
+        ...[source.context.repositoryRoot, source.context.sharedRoot].flatMap(root =>
+          [ROUTE_MANIFEST_FILE, LAYOUT_FILE, ".storage", ".context-project.json"].map(file => resolve(root, file))),
+        ...(source.context.routeSource ? [source.context.routeSource] : []),
+      ]);
+      roots = source.roots.map(root => root.path);
+      requiredPaths = [...configuration, ...roots];
+      const wanted = new Set([
+        ...source.directories,
+        ...await Promise.all(requiredPaths.map(path => existingDirectory(dirname(path)))),
+      ]);
       for (const [path, watcher] of watchers) if (!wanted.has(path)) { watcher.close(); watchers.delete(path); }
-      for (const path of source.directories) if (!watchers.has(path)) {
+      for (const path of wanted) if (!watchers.has(path)) {
         const watcher = watch(path, (event, name) => {
           const file = name?.toString();
           if (file && excluded[file]) return;
-          if (!file || event === "rename" || /\.(md|markdown|toml)$/.test(file)) schedule();
+          if (!file) { schedule(); return; }
+          const child = resolve(path, file);
+          // Parent watches track a root's disappearance and return, not its siblings.
+          if (!roots.some(root => inside(root, path))) {
+            if (requiredPaths.some(target => inside(child, target))) schedule();
+            return;
+          }
+          if (/\.(md|markdown)$/.test(file) || configuration.has(child) || watchers.has(child)) schedule();
+          else if (event === "rename") { renamed.add(child); schedule(false); }
         });
         watcher.on("error", error => { watcher.close(); watchers.delete(path); fail(error); });
         watchers.set(path, watcher);
@@ -278,10 +320,11 @@ async function watchContext(cwd: string): Promise<void> {
       const value = JSON.stringify(result);
       if (value !== previous) { previous = value; emit(result); }
     } catch (error) {
-      fail(error);
+      if (error instanceof IndexChangedError) pending = true;
+      else fail(error);
     } finally {
       running = false;
-      if (pending) schedule();
+      if (pending || renamed.size > 0) schedule(false);
     }
   };
   const health = setInterval(() => { if (database) void stat(database).catch(error => { if ((error as NodeJS.ErrnoException).code === "ENOENT") { previous = ""; schedule(); } else fail(error); }); }, 3000);
@@ -337,8 +380,16 @@ try {
     if (context?.error) throw new Error(context.error);
     process.stdout.write(JSON.stringify({ slug: context?.slug ?? null }));
   } else if (mode === "locked") {
-    const source = JSON.parse(await Bun.stdin.text()) as Catalog;
-    process.stdout.write(JSON.stringify(await indexAndRead(source)));
+    const requested = JSON.parse(await Bun.stdin.text()) as Catalog;
+    const source = await catalog(requested.context.repositoryRoot);
+    if (source.database !== requested.database) process.stdout.write(JSON.stringify({ retry: true }));
+    else {
+      try { process.stdout.write(JSON.stringify(await indexAndRead(source))); }
+      catch (error) {
+        if (!(error instanceof IndexChangedError)) throw error;
+        process.stdout.write(JSON.stringify({ retry: true }));
+      }
+    }
   } else if (mode === "watch") {
     await watchContext(resolve(process.argv[3] || process.cwd()));
   } else if (mode === "snapshot") {
