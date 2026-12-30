@@ -1,0 +1,33 @@
+{
+  "observed_at": "2026-12-30T11:07:36.968Z",
+  "canonical_ref": "tracker/tickets/idea-capture-and-conversion-07-corrections.md",
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/capturing-ideas",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec"
+  ],
+  "inventory_complete": false,
+  "hard_blockers": [],
+  "ownership": "unknown",
+  "source_observations": [
+    {
+      "checkout": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "source": {
+        "state": "available",
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+        "branch": "feature/idea-capture-and-conversion-07-corrections",
+        "commit": "b185f0d721f1e6177425e6ad079eb9aae90da6b1",
+        "candidates": 1
+      },
+      "errors": []
+    }
+  ],
+  "reservations": [],
+  "review_ref": "workflows/idea-capture-and-conversion-07-corrections/events/review-result-5053e50d-078f-4037-a5fb-a5a319e40976.yaml",
+  "review_complete_ref": "workflows/idea-capture-and-conversion-07-corrections/events/review-complete-0005.yaml",
+  "source_commit": "b185f0d721f1e6177425e6ad079eb9aae90da6b1",
+  "source_tree": "764ec8b810be2dd4f05194bc61cb312240d2981e",
+  "review_worker_shutdown": "confirmed",
+  "decision": "Known caller-owned unchanged clean source, accepted current FAILURE, no live owner/reservation. Original explicit through-finish authority authorizes only three blocking fixes and missing real verification. Preserve two optional advisories/unrelated streams; unknown inventory remains a compatibility risk."
+}

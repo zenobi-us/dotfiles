@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "dispatch_reserved_0083",
+  "parent_event": "dispatch_reconciled_0082",
+  "kind": "dispatch_reserved",
+  "created_at": "2026-12-30T11:07:36.971Z",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-07-corrections.md",
+  "phase": "fix",
+  "attempt": 1,
+  "dispatch_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0083.yaml",
+  "phase_start_ref": "workflows/idea-capture-and-conversion-07-corrections/events/fix-0006.yaml",
+  "source_commit": "b185f0d721f1e6177425e6ad079eb9aae90da6b1",
+  "source_tree": "764ec8b810be2dd4f05194bc61cb312240d2981e",
+  "selected_finding_ids": [
+    "STD-1",
+    "SPEC-1",
+    "SPEC-2"
+  ],
+  "unselected_finding_ids": [
+    "STD-2",
+    "STD-3"
+  ],
+  "review_ref": "workflows/idea-capture-and-conversion-07-corrections/events/review-result-5053e50d-078f-4037-a5fb-a5a319e40976.yaml",
+  "coordination_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/fix-0006-coordination.json",
+  "coordination_assessment_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/fix-0006-assessment.json",
+  "dispatches_consumed": 24,
+  "remaining_dispatches": 6,
+  "fixes_consumed": {
+    "idea-capture-and-conversion-06-to-tickets": 2,
+    "idea-capture-and-conversion-07-corrections": 1
+  },
+  "remaining_ticket_fix_cycles": 1,
+  "configured_token_budget": 3000000,
+  "omp_accounting": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "tokens_used": 2340409,
+    "remaining_at_observation": 659591,
+    "source": "goal.get before fix dispatch; prior usage and renewed total preserved"
+  },
+  "outstanding_dispatches": [
+    "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0083.yaml"
+  ],
+  "reason": "First07 formal fix: preserve historical v1 exact semantics, reject reused/current-proposal-unbound coverage consent, execute genuine approved meaning-change acceptance. Original through-finish approval; no optional advisory work."
+}
