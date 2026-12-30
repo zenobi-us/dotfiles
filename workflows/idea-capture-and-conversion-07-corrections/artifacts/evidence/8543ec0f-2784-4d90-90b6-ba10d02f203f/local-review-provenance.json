@@ -1,0 +1,18 @@
+{
+  "source_commit": "01c6d07787a4ae98ff2a8f97addcbdd66f2e3c48",
+  "reviewed_parent_commit": "de3979923e07af4fefc7897730e44d61156c2a7f",
+  "scope_delta": [
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/capturing-ideas/contracts.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling/contracts.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec/contracts.json"
+  ],
+  "standards_supplement": {
+    "source": "IRC agent://2760717",
+    "statement": "I then read all three late manifest deltas (capturing-ideas, grilling, to-spec). They route corrections/v1 and coverage/v2 to the existing owner, retain historical v1 acceptance, and introduce no additional Standards finding. Include this explicit late-WIP coverage note during aggregation; the immutable result was not overwritten. No tests or builds ran."
+  },
+  "spec_supplement": {
+    "source": "IRC agent://2760716",
+    "statement": "I have now also inspected git diff de3979923e...01c6d07787a4ae98ff2a8f97addcbdd66f2e3c48: it is exactly that reviewed manifest delta; no Spec findings against final source 01c6d07787a4ae98ff2a8f97addcbdd66f2e3c48. Cannot overwrite delivered immutable artifact."
+  },
+  "classification": "Implementation-local static review only. Both report transports and owner schemas were validated. Released models were freshly probed and matched the verified selection. Both owned reviewer panes were closed; both resource observations confirmed shutdown before their result acknowledgements. No independent worktree review verdict, integration, source push, or ticket completion is claimed."
+}

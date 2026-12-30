@@ -1,0 +1,83 @@
+{
+  "source_commit": "01c6d07787a4ae98ff2a8f97addcbdd66f2e3c48",
+  "source_tree": "19c2e49709b01555208aec1a7e00856c0c8b1e0c",
+  "classification": "NONPASSING BASELINES; not successful feature validation",
+  "production_typing": {
+    "argv": [
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/node_modules/.bin/tsc",
+      "-p",
+      "/var/home/zenobius/.cache/idea-goal.FYfrvk/correction-worker.ZFkutD/typecheck-production.json",
+      "--pretty",
+      "false"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 2,
+    "diagnostics": "Exactly three inherited worktree/preintegration.ts diagnostics. No new production diagnostic.",
+    "log": {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/typecheck-production-final.log",
+      "sha256": "fcdf95e30dd020c18bdb5f7ebd2442c21fbbaf0d9efc98337e14ee66b3f57fb3",
+      "bytes": 576
+    },
+    "config": {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/typecheck-production.config.json",
+      "sha256": "6cf45538e6db6811ba7e94e9043264d71dfbc92122edd55d5c57ebc73a530374",
+      "bytes": 3291
+    },
+    "unchanged_source": {
+      "current_sha256": "31081d46e1209724b2884895323265e7369a342420b4e2d95e3d775beeaac56f",
+      "base_sha256": "31081d46e1209724b2884895323265e7369a342420b4e2d95e3d775beeaac56f",
+      "byte_equal": true
+    }
+  },
+  "broader_scoped_typing": {
+    "argv": [
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/node_modules/.bin/tsc",
+      "-p",
+      "/var/home/zenobius/.cache/idea-goal.FYfrvk/correction-worker.ZFkutD/typecheck.json",
+      "--pretty",
+      "false"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 2,
+    "execution": "Earlier actual execution before source commits; same final TypeScript bytes. Includes the same three production diagnostics and two inherited grilling-test diagnostics.",
+    "log": {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/typecheck-scoped.log",
+      "sha256": "8ad537a8f1fb1b8fe45278b283dc7b69a0776c89ed47b5edc193a114e3e36969",
+      "bytes": 2160
+    },
+    "config": {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/typecheck-scoped.config.json",
+      "sha256": "699f796f007e6d8c45cc0e4f0d9146bae8948ef5303086537e644ad11bdfbcd1",
+      "bytes": 3753
+    },
+    "grilling_diagnostic_tail_byte_equal_to_base": true,
+    "grilling_diagnostic_tail_sha256": "aedf3483ce731b7476d09e053179251d968316178ae899094115ca78a7706a42"
+  },
+  "prior_authority": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/723accea-74b4-4662-aef7-8d323cccb434/nonpassing-checks-final.json",
+  "prior_broad_log": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/logs/typecheck.log",
+  "method_failures": [
+    {
+      "log": {
+        "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/typecheck-initial.log",
+        "sha256": "b550925ba11dcb72b1fb6a0b51d252c06e8229b8fd9cf24a52249eb599656cb6",
+        "bytes": 63
+      },
+      "exit_code": 127,
+      "cause": "The root .bin/tsc path does not exist; scoped compiler then executed successfully with exit2 inherited diagnostics."
+    },
+    {
+      "log": {
+        "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/ideas-initial.log",
+        "sha256": "cddcb41abecf81f44c6da001e16a82a9f3efd793e80157c0d87f69d190094793",
+        "bytes": 2858
+      },
+      "exit_code": 1,
+      "cause": "Two five-second subprocess-heavy tests timed out during concurrent checks. Both scoped reruns and the final full 18-case idea file passed with explicit 30-second test timeout."
+    }
+  ],
+  "introduced_diagnostics": [],
+  "limitations": [
+    "No full repository suite or inherited legacy records file was rerun. No broad manifest typecheck is claimed green.",
+    "Nonzero checks stay outside completed validation_results. All original logs remain retained."
+  ]
+}

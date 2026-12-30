@@ -1,0 +1,87 @@
+{
+  "attached": false,
+  "backend": "local-markdown",
+  "changes": null,
+  "exploration": {
+    "id": "correction-retention-confirmed-8543ec0f",
+    "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/correction-real.y9kXjF/fixture/tracker/explorations/manual-notes/correction-retention-confirmed-8543ec0f.md",
+    "record": {
+      "conclusions": [
+        {
+          "concept_id": "retention",
+          "confirmation": {
+            "answer": {
+              "source": "operator-answer:functions.ask:retention_confirmation:8543ec0f-2784-4d90-90b6-ba10d02f203f:current-retention",
+              "text": "yes"
+            },
+            "approved": true,
+            "question": "Do you confirm this current retention conclusion and clarification resolution: retain the interview notes indefinitely; do not delete them?"
+          },
+          "resolves": [
+            {
+              "exploration_id": "retention-research",
+              "ref": "tracker/explorations/manual-notes/retention-research.md"
+            }
+          ],
+          "text": "Retain the interview notes indefinitely; do not delete them."
+        }
+      ],
+      "id": "correction-retention-confirmed-8543ec0f",
+      "kind": "grilling",
+      "meanings": {
+        "retention": "54a6200b7fcc06a1560d5666081b38243fa7e82d3b24a5f28e2119ec0995088f"
+      },
+      "previous": {
+        "id": "correction-retention-proposed-8543ec0f",
+        "sha256": "58f7f72dd56565b118585ff92ad18b464bd21ffccdedfeb2320e2a39c517e543"
+      },
+      "schemaVersion": "tracker-exploration/v2",
+      "selection": {
+        "concepts": [
+          {
+            "id": "retention",
+            "text": "Keep interview notes indefinitely; never delete them"
+          }
+        ],
+        "idea_id": "manual-notes",
+        "idea_ref": "tracker/ideas/manual-notes.md",
+        "idea_sha256": "ad39c909d9c08ee4f965f89ba1eaafa35571ab9517a9b2ed58a23fa5ae393135",
+        "repository": "github.com/grilling-smoke/notes",
+        "schemaVersion": "tracker-exploration-selection/v1",
+        "scope": "selected"
+      },
+      "status": "confirmed",
+      "suggestions": [],
+      "title": "Current retention after approved coverage challenge",
+      "turns": [
+        {
+          "answer": {
+            "source": "operator-answer:functions.ask:retention_answer:8543ec0f-2784-4d90-90b6-ba10d02f203f:current-retention",
+            "text": "same asnwer as before"
+          },
+          "concept_id": "retention",
+          "question": "When, if ever, may these interview notes be deleted?"
+        }
+      ]
+    },
+    "ref": "tracker/explorations/manual-notes/correction-retention-confirmed-8543ec0f.md",
+    "sha256": "6a9c1cbc2d69bdaf13f5c2edb09d74bb9860a0971cb0d60bede956ef4f8395b5"
+  },
+  "initiatives": [],
+  "ok": true,
+  "operation": "exploration read",
+  "persisted": true,
+  "publication": null,
+  "references": [
+    "tracker/explorations/manual-notes/correction-retention-confirmed-8543ec0f.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-exploration/v2 validated"
+    ],
+    "status": "passed"
+  }
+}

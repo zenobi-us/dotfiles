@@ -1,0 +1,22 @@
+// Final-source reads must preserve the genuine accepted state without replaying any answer.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+const root = process.argv[2];
+if (!root) throw new Error("Pass evidence directory");
+const read = (name: string) => JSON.parse(readFileSync(path.join(root, name), "utf8"));
+const previous = read("real-final-read.json").ideas[0];
+const current = read("real-guard-final-read.json").ideas[0];
+assert.equal(current.sha256, previous.sha256);
+assert.equal(current.source, previous.source);
+assert.deepEqual(current.record, previous.record);
+assert.equal(current.status, "done");
+assert.deepEqual(current.counts, { covered: 2, total: 2 });
+assert.deepEqual(read("real-guard-final-coverage-status.json").coverage, read("real-final-coverage-status.json").coverage);
+assert.deepEqual(read("real-guard-final-list.json").ideas, read("real-final-list.json").ideas);
+assert.deepEqual(read("real-guard-final-grilling-status.json").concepts, read("real-final-grilling-status.json").concepts);
+assert.equal(read("real-guard-final-grilling-status.json").grilling_ready, true);
+const destination = read("real-guard-final-destination-read.json").destination;
+assert.equal(destination.sha256, read("real-final-destination-read.json").destination.sha256);
+assert.equal(destination.publication.status, "local-only");
+console.log(JSON.stringify({ status: "passed", source_commit: read("source-identity-final.json").source_commit, read_list_status_agree: true, current_grilling_ready: true, records_not_rewritten: true, coverage: current.counts, fixture_publication: destination.publication.status }, null, 2));

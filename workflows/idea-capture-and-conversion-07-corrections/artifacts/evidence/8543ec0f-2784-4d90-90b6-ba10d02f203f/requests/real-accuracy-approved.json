@@ -1,0 +1,12 @@
+{
+  "expected_sha256": "3ee7cbd83c055d7da43c324067331986fdb09a1f4c2048c9809c7179030c8513",
+  "proposal_id": "0d6fe21c-7514-453b-80e6-88960e64c08d",
+  "confirmation": {
+    "approved": true,
+    "question": "Approve correction 0d6fe21c-7514-453b-80e6-88960e64c08d: {\"analysis\":{\"adjustment\":\"Clarify retention wording: Keep interview notes indefinitely; never delete them.\",\"intent_comparison\":\"The original sentence says temporary interview notes. The genuine confirmed retention interview states never delete notes, and the confirmed initiative already requires indefinite retention with no deletion. This correction states that existing confirmed intent more accurately. It adds no outcome and changes neither meaning nor confirmed coverage. Reopening is unaffected.\",\"classification\":\"accuracy\"},\"changes\":[{\"concept_id\":\"retention\",\"before\":{\"text\":\"Keep temporary interview notes\",\"revision\":null},\"after\":{\"text\":\"Keep interview notes indefinitely; never delete them\",\"revision\":null},\"meaning_changed\":false,\"coverage_changed\":false,\"explanation\":\"The retained retention-confirmed-4 conclusion and retained-interview-notes Solution already require indefinite retention and no deletion. Preserve the current retention grilling, clarified research, destination mapping, and done 2/2 status. Do not change reopening.\"}]}? Unchanged meaning and coverage retain current confirmations; changed meaning or questioned coverage require new grilling and coverage for only those IDs.",
+    "answer": {
+      "text": "approve",
+      "source": "operator-answer:functions.ask:decision:8543ec0f-2784-4d90-90b6-ba10d02f203f:accuracy:0d6fe21c-7514-453b-80e6-88960e64c08d"
+    }
+  }
+}

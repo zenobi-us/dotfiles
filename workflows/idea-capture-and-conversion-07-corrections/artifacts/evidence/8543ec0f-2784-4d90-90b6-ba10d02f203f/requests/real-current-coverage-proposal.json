@@ -1,0 +1,18 @@
+{
+  "idea_ref": "tracker/ideas/manual-notes.md",
+  "expected_sha256": "ee1b3b8bc8a2b50779d134bc8ba690c3762f4976538bcb8d814b9b497b68de2c",
+  "invocation": "/to-spec",
+  "mappings": [
+    {
+      "concept_id": "retention",
+      "explanation": "The unchanged initiative Solution and User Stories 1 and 2 require indefinite retention and no automatic deletion, including after verification. They cover the current newly confirmed retention conclusion. Only retention is being reconfirmed; reopening retains its original valid mapping and interview.",
+      "destinations": [
+        {
+          "kind": "initiative",
+          "id": "retained-interview-notes",
+          "ref": "tracker/initiatives/retained-interview-notes/index.md"
+        }
+      ]
+    }
+  ]
+}

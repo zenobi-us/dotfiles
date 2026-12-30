@@ -1,0 +1,12 @@
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.ts(87,106): error TS2345: Argument of type 'Fields | undefined' is not assignable to parameter of type 'Fields'.
+  Type 'undefined' is not assignable to type 'Fields'.
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.ts(175,68): error TS2339: Property 'length' does not exist on type '{}'.
+mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.ts(175,98): error TS2339: Property 'some' does not exist on type '{}'.
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts(248,45): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(expected: Grilling): void', gave the following error.
+    Argument of type '{ schemaVersion: string; id: string; kind: string; title: string; selection: unknown; status: string; findings: never[]; questions: { concept_id: string; question: string; }[]; }' is not assignable to parameter of type 'Grilling'.
+      Type '{ schemaVersion: string; id: string; kind: string; title: string; selection: unknown; status: string; findings: never[]; questions: { concept_id: string; question: string; }[]; }' is missing the following properties from type 'Grilling': meanings, turns, conclusions, suggestions
+  Overload 2 of 2, '(expected: NoInfer<Grilling>): void', gave the following error.
+    Argument of type '{ schemaVersion: string; id: string; kind: string; title: string; selection: unknown; status: string; findings: never[]; questions: { concept_id: string; question: string; }[]; }' is not assignable to parameter of type 'Grilling'.
+      Type '{ schemaVersion: string; id: string; kind: string; title: string; selection: unknown; status: string; findings: never[]; questions: { concept_id: string; question: string; }[]; }' is missing the following properties from type 'Grilling': meanings, turns, conclusions, suggestions
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts(267,38): error TS18046: 'output.exploration' is of type 'unknown'.

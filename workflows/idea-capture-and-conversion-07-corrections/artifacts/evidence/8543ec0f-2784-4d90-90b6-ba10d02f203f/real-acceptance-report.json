@@ -1,0 +1,116 @@
+{
+  "source_commit": "b185f0d721f1e6177425e6ad079eb9aae90da6b1",
+  "source_tree": "764ec8b810be2dd4f05194bc61cb312240d2981e",
+  "genuine_mutation_code_commit": "01c6d07787a4ae98ff2a8f97addcbdd66f2e3c48",
+  "final_source_activation": "real-final-source-activation-check.log",
+  "status": "passed",
+  "canonical_idea": "tracker/ideas/manual-notes.md",
+  "canonical_initiative": "tracker/initiatives/retained-interview-notes/index.md",
+  "fixture": "/var/home/zenobius/.cache/idea-goal.FYfrvk/correction-real.y9kXjF/fixture",
+  "original_user_text": "Keep temporary interview notes and reopen them in a later session.",
+  "transitions": [
+    "done 2/2 initially",
+    "done 2/2 after genuine approved accuracy correction",
+    "open 1/2 after genuine approved retention-only coverage challenge",
+    "open 1/2 after only retention received new genuine current grilling",
+    "done 2/2 after explicit /to-spec, genuine current coverage confirmation and observed local commit"
+  ],
+  "human_answer_artifacts": [
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-accuracy-user-answer.json",
+      "sha256": "7221608148502b429073c5d33c77802ce3564d1e82d6c431fed78da68a4533e7",
+      "bytes": 302
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-coverage-challenge-user-answer.json",
+      "sha256": "f391e95903d79d9eb2504f7c3aa03367fecfd3d81a5593bedeff385cee6c4eb9",
+      "bytes": 291
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-current-retention-user-answer.json",
+      "sha256": "c515b0723f1f17bfcc3ff66e95f5371d96ba981b3490abdc682eab5267559cf0",
+      "bytes": 300
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-current-retention-confirmation-answer.json",
+      "sha256": "94025879a0c537af700124f01372eae7749f482d2adae0aeea120d0d0a7cbca0",
+      "bytes": 363
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-to-spec-invocation-answer.json",
+      "sha256": "e4146a4dc0a0a272eec14d81c63356637d72779722cb10bcbbd35749ac8b79e3",
+      "bytes": 373
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-current-coverage-user-answer.json",
+      "sha256": "22b93fea5ee8e169cc2611bd3d3ad01624c316f9c3f3d89f02700b9003d4fba9",
+      "bytes": 468
+    }
+  ],
+  "approval_provenance": "All answers came from actual functions.ask interactions. The current retention answer remains verbatim: same asnwer as before. Its interpreted conclusion received a separate new explicit yes. No prior answer was copied as new consent.",
+  "scope": "Only retention reopened. Reopening retained its original complete interview, meaning, coverage and records. Original user text, research, old grilling, old conversion proposal, authored initiative content and child membership remain intact.",
+  "publication": "The confirmed proposal remained open1/2 while publication was required. Local fixture commit739d6d18a5975bbf3654de6ec222107a7f1d124c made the exact confirmation observable. The fixture has no upstream; no push occurred.",
+  "application_independence": "Public operations ran with env -i and only HOME, PATH, TMPDIR and the four Git prompt guards. No application, graphical display or muxer environment was supplied. Tern was only phase/reviewer transport.",
+  "new_intent": "A clearly labelled read-only topic-search counterexample returned new-idea, persisted:false and changes:null; a fresh all-status list still contained only manual-notes. No actual desire for search or capture request was inferred.",
+  "proof_scripts": [
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-acceptance-check.ts",
+      "sha256": "979112f8147720ba63a70e6cb28dfee63d24aefc353faf80f2f7fff9bdd452d5",
+      "bytes": 6538
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-publication-proof-check.ts",
+      "sha256": "8941ceecacab65f6cfa27515b8731f9dd91e8a7aae9245aadfd02ed2a55641e7",
+      "bytes": 1675
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-final-source-activation-check.ts",
+      "sha256": "1acf20c9ffe9368f67f4471090e0e46566ccd795235c27bac6c6d3871430475a",
+      "bytes": 1691
+    }
+  ],
+  "proof_logs": [
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-acceptance-guarded-source.log",
+      "sha256": "88fdad839f099d47c3d3ac7325c1adc08e72239b863218baae7e7e712dfdf854",
+      "bytes": 662
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-publication-guarded-source.log",
+      "sha256": "be7ff41efd718dc2af3e3439ef4ea93b76f11d056f2d031c1c04dda11965b443",
+      "bytes": 308
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-final-source-activation-check.log",
+      "sha256": "0d70e46e6472186fd9963cbdafcfb9a4071d4f58ce7ac53569bd40174baf9d7e",
+      "bytes": 282
+    }
+  ],
+  "archives": [
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-original.tar",
+      "sha256": "d36b9b5fb1f02524db4d32e7e4cd2f8d2fba8c6c3afc96408b36d2656c8f6922",
+      "bytes": 143360
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-before-coverage-commit.tar",
+      "sha256": "592be3084b7ef9ff96f6117c50fd95701c78ddc18f22e256e9fe7b61d2b45939",
+      "bytes": 163840
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-before-final-coverage-commit.tar",
+      "sha256": "59b3001ba25b5e4e955bc0ff8081192289ac0811115f51092aea50e91f22c52f",
+      "bytes": 184320
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-final-fixture.tar",
+      "sha256": "79fbde33a7a9ad2395c68c6ecfff20dd8ec6fa6f5a9fbada32ff83792515d6ba",
+      "bytes": 194560
+    }
+  ],
+  "fixture_commits": [
+    "b0375b287f92358ec6bca3271f62ad49960f192e",
+    "739d6d18a5975bbf3654de6ec222107a7f1d124c"
+  ],
+  "source_delta_boundary": "After the genuine mutation cycle, only the immutable/path guard and its rejection tests changed. Final-source correction tests and fresh public reads passed. All original genuine records and sealed archives remain retained; no answer or history was replayed, truncated, deleted or rewritten."
+}

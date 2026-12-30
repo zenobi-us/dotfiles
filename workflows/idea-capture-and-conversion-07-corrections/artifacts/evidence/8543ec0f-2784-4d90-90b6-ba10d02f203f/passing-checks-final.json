@@ -1,0 +1,208 @@
+{
+  "source_commit": "01c6d07787a4ae98ff2a8f97addcbdd66f2e3c48",
+  "source_tree": "19c2e49709b01555208aec1a7e00856c0c8b1e0c",
+  "classification": "ACTUALLY PASSING final-source FEATURE and consumer checks only",
+  "feature_and_consumer_cases": 33,
+  "contract_manifests": 4,
+  "checks": [
+    {
+      "name": "correction approval, accuracy, selective reopening, public CLI and execution-state proof",
+      "argv": [
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+        "--test-name-pattern",
+        "public correction CLI|new intent recommends|approved accuracy|questioned coverage|destination work_status|historical coverage"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+      "exit_code": 0,
+      "source_commit": "01c6d07787a4ae98ff2a8f97addcbdd66f2e3c48",
+      "source_tree": "19c2e49709b01555208aec1a7e00856c0c8b1e0c",
+      "test_cases": 6,
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/corrections-final.log"
+    },
+    {
+      "name": "meaning change and wording round trip",
+      "argv": [
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+        "--test-name-pattern",
+        "meaning changes and wording round trips"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+      "exit_code": 0,
+      "source_commit": "01c6d07787a4ae98ff2a8f97addcbdd66f2e3c48",
+      "source_tree": "19c2e49709b01555208aec1a7e00856c0c8b1e0c",
+      "test_cases": 1,
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/meaning-roundtrip-final.log"
+    },
+    {
+      "name": "idea owner public callers",
+      "argv": [
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+      "exit_code": 0,
+      "source_commit": "01c6d07787a4ae98ff2a8f97addcbdd66f2e3c48",
+      "source_tree": "19c2e49709b01555208aec1a7e00856c0c8b1e0c",
+      "test_cases": 18,
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/ideas-final.log"
+    },
+    {
+      "name": "grilling meaning and explicit scope callers",
+      "argv": [
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts",
+        "--test-name-pattern",
+        "meaning changes|suggestions never"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+      "exit_code": 0,
+      "source_commit": "01c6d07787a4ae98ff2a8f97addcbdd66f2e3c48",
+      "source_tree": "19c2e49709b01555208aec1a7e00856c0c8b1e0c",
+      "test_cases": 2,
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/grilling-final.log"
+    },
+    {
+      "name": "research and public exploration callers",
+      "argv": [
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.test.ts",
+        "--test-name-pattern",
+        "selected and whole|public CLI|supporting links|question-only|invalid and stale"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+      "exit_code": 0,
+      "source_commit": "01c6d07787a4ae98ff2a8f97addcbdd66f2e3c48",
+      "source_tree": "19c2e49709b01555208aec1a7e00856c0c8b1e0c",
+      "test_cases": 6,
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/research-final.log"
+    },
+    {
+      "name": "reading-and-writing-tickets contract manifest",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+      "exit_code": 0,
+      "source_commit": "01c6d07787a4ae98ff2a8f97addcbdd66f2e3c48",
+      "source_tree": "19c2e49709b01555208aec1a7e00856c0c8b1e0c",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/contracts-reading-and-writing-tickets-committed.json"
+    },
+    {
+      "name": "capturing-ideas contract manifest",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/capturing-ideas"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+      "exit_code": 0,
+      "source_commit": "01c6d07787a4ae98ff2a8f97addcbdd66f2e3c48",
+      "source_tree": "19c2e49709b01555208aec1a7e00856c0c8b1e0c",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/contracts-capturing-ideas-committed.json"
+    },
+    {
+      "name": "grilling contract manifest",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+      "exit_code": 0,
+      "source_commit": "01c6d07787a4ae98ff2a8f97addcbdd66f2e3c48",
+      "source_tree": "19c2e49709b01555208aec1a7e00856c0c8b1e0c",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/contracts-grilling-committed.json"
+    },
+    {
+      "name": "to-spec contract manifest",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+      "exit_code": 0,
+      "source_commit": "01c6d07787a4ae98ff2a8f97addcbdd66f2e3c48",
+      "source_tree": "19c2e49709b01555208aec1a7e00856c0c8b1e0c",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/contracts-to-spec-committed.json"
+    }
+  ],
+  "log_artifacts": [
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/corrections-final.log",
+      "sha256": "bc0e08ed75052aa3af2df194e3178dd5152adfdf6b2f2bd9dd56eda6258340e3",
+      "bytes": 117
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/meaning-roundtrip-final.log",
+      "sha256": "34580fbdcabb3740e75b9fe93cad5738feff0f013927901fbbb89012b03a2771",
+      "bytes": 114
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/ideas-final.log",
+      "sha256": "a2573d4765df03e9deddcb27ce97bc2dfc06e8d6d48b41724107ba319bd79c92",
+      "bytes": 103
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/grilling-final.log",
+      "sha256": "e5de4cf899615d55e44d4f71949f6732273a0f4a90852e610f2369e91efdd40b",
+      "bytes": 115
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/research-final.log",
+      "sha256": "dbff16067079174da295a16eb5ac17c5a392423dd0366aef73354fb2c6c3d86c",
+      "bytes": 115
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/contracts-reading-and-writing-tickets-committed.json",
+      "sha256": "4d43e7e2ffb1fcb1c496f986e13abedebb6865f80a4cdb64bd7ac3695f504bea",
+      "bytes": 100487
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/contracts-capturing-ideas-committed.json",
+      "sha256": "efd831f301727dba297b64f92984faadc66e6dc0988f4eb766244df0e80672c1",
+      "bytes": 18385
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/contracts-grilling-committed.json",
+      "sha256": "82177349272593cf793f41fbcc44c6d07460d5d1f05d38334da9c93e653ad7fc",
+      "bytes": 26860
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/contracts-to-spec-committed.json",
+      "sha256": "ccb55f5faab25cd4261b8f1c1b28ab952b33455b5c6c74dc3a7cd9417b5fa9bf",
+      "bytes": 27591
+    }
+  ],
+  "excluded_nonpassing_evidence": "nonpassing-checks.json",
+  "earlier_executions": "Earlier uncommitted-code runs and method failures remain retained. They are not relabelled as final-commit executions or successful validation.",
+  "source_changed_files_manifest": {
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/changed-files.json",
+    "sha256": "0f39fe936150d0728613b50683e54b7e741c8e4489f683c261dcfead126b150d",
+    "bytes": 6358
+  },
+  "supersedes_prepared_manifest": "passing-checks.json retained earlier exact-file bindings; this final manifest uses actual committed-source manifest reruns."
+}

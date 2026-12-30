@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "tracker-exploration/v2",
+  "id": "correction-retention-running-8543ec0f",
+  "kind": "grilling",
+  "title": "Current retention after approved coverage challenge",
+  "selection": {
+    "concepts": [
+      {
+        "id": "retention",
+        "text": "Keep interview notes indefinitely; never delete them"
+      }
+    ],
+    "idea_id": "manual-notes",
+    "idea_ref": "tracker/ideas/manual-notes.md",
+    "idea_sha256": "ad39c909d9c08ee4f965f89ba1eaafa35571ab9517a9b2ed58a23fa5ae393135",
+    "repository": "github.com/grilling-smoke/notes",
+    "schemaVersion": "tracker-exploration-selection/v1",
+    "scope": "selected"
+  },
+  "meanings": {
+    "retention": "54a6200b7fcc06a1560d5666081b38243fa7e82d3b24a5f28e2119ec0995088f"
+  },
+  "status": "running",
+  "turns": [
+    {
+      "concept_id": "retention",
+      "question": "When, if ever, may these interview notes be deleted?"
+    }
+  ],
+  "conclusions": [],
+  "suggestions": []
+}

@@ -1,0 +1,118 @@
+[
+  {
+    "run": "8e4b0778-1cf9-473e-b1f0-67740c460ca4",
+    "selection": {
+      "requested": "inherit",
+      "source": "caller",
+      "caller": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a2c3af-1a8b-73db-bb65-22a113c3eaec",
+        "instance": "083fa54b-db4a-49d0-aee1-4a9cb9cd63c6"
+      },
+      "native": {
+        "model": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      },
+      "expected": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "workerVersion": "19.7.0"
+    },
+    "release": {
+      "schemaVersion": "muxer-model-check/v1",
+      "runId": "8e4b0778-1cf9-473e-b1f0-67740c460ca4",
+      "stage": "released",
+      "status": "accepted",
+      "state": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a2c3c7-5fc3-7548-83b8-d503a7b998cb",
+        "instance": "d04cee66-0aa6-4f69-856a-93eb18940df2",
+        "schemaVersion": "agent-model-state/v1",
+        "observed": {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol"
+        },
+        "revision": 1,
+        "capturedAt": 1798580954216,
+        "channel": "live-extension"
+      }
+    },
+    "live": {
+      "state": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a2c3c7-5fc3-7548-83b8-d503a7b998cb",
+        "instance": "d04cee66-0aa6-4f69-856a-93eb18940df2",
+        "schemaVersion": "agent-model-state/v1",
+        "observed": {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol"
+        },
+        "revision": 1,
+        "capturedAt": 1798581261658,
+        "channel": "live-extension"
+      }
+    }
+  },
+  {
+    "run": "68311b7d-6f66-4bef-b022-094a3308d9b3",
+    "selection": {
+      "requested": "inherit",
+      "source": "caller",
+      "caller": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a2c3af-1a8b-73db-bb65-22a113c3eaec",
+        "instance": "083fa54b-db4a-49d0-aee1-4a9cb9cd63c6"
+      },
+      "native": {
+        "model": "gpt-6.1-sol",
+        "provider": "openai-codex"
+      },
+      "expected": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "workerVersion": "19.7.0"
+    },
+    "release": {
+      "schemaVersion": "muxer-model-check/v1",
+      "runId": "68311b7d-6f66-4bef-b022-094a3308d9b3",
+      "stage": "released",
+      "status": "accepted",
+      "state": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a2c3c7-5fbf-742b-9e85-b161c7143c3e",
+        "instance": "0eda58d6-6476-4d00-b737-0a0b1a3168ed",
+        "schemaVersion": "agent-model-state/v1",
+        "observed": {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol"
+        },
+        "revision": 1,
+        "capturedAt": 1798580954172,
+        "channel": "live-extension"
+      }
+    },
+    "live": {
+      "state": {
+        "agent": "omp",
+        "version": "19.7.0",
+        "session": "01a2c3c7-5fbf-742b-9e85-b161c7143c3e",
+        "instance": "0eda58d6-6476-4d00-b737-0a0b1a3168ed",
+        "schemaVersion": "agent-model-state/v1",
+        "observed": {
+          "provider": "openai-codex",
+          "model": "gpt-6.1-sol"
+        },
+        "revision": 1,
+        "capturedAt": 1798581261665,
+        "channel": "live-extension"
+      }
+    }
+  }
+]

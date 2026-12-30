@@ -1,0 +1,119 @@
+{
+  "source_commit": "f587fba992dd3013742f99e18f3016038884a036",
+  "source_tree": "7006819d4f7b6ae30cff83939a4894b976e6a383",
+  "classification": "NONPASSING BASELINES; none is successful validation",
+  "checks": [
+    {
+      "name": "actual changed modules typing",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--project",
+        "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-worker.meMuAV/actual-modules.json"
+      ],
+      "exit_code": 2,
+      "classification": "unchanged prior baseline; exactly3 worktree/preintegration diagnostics",
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets",
+      "source_commit": "f587fba992dd3013742f99e18f3016038884a036",
+      "source_tree": "7006819d4f7b6ae30cff83939a4894b976e6a383",
+      "ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/723accea-74b4-4662-aef7-8d323cccb434/logs/actual-modules-typecheck.log",
+      "execution": "NEW final-fixed-byte execution; exactly the same three baseline diagnostics",
+      "status": "NONPASSING BASELINE",
+      "diagnostics": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.ts(87,106): error TS2345: Argument of type 'Fields | undefined' is not assignable to parameter of type 'Fields'.\n  Type 'undefined' is not assignable to type 'Fields'.\nmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.ts(175,68): error TS2339: Property 'length' does not exist on type '{}'.\nmise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.ts(175,98): error TS2339: Property 'some' does not exist on type '{}'.\n"
+    },
+    {
+      "name": "inherited legacy records canonical-identity case",
+      "status": "NONPASSING BASELINE",
+      "execution": "RETAINED actual prior legacy run; not rerun in this fix",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "15000",
+        "--test-name-pattern",
+        "legacy ticket stamping preserves fields and initiative spec consolidation is separate",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "source_commit": "3c551e1f82c635ebbb5dd8efcee88f426367eeab",
+      "exit_code": 1,
+      "ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/7279fbf7-f449-44f5-8e8d-49852b9e3776/retained-prior-legacy-caller.log",
+      "observed_error": "Record identity does not match its canonical path.; partial writes rolled back"
+    },
+    {
+      "name": "earlier broad manifest typing",
+      "status": "NONPASSING BASELINE",
+      "execution": "RETAINED earlier broad manifest run; not rerun in this fix",
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-06-to-tickets/mise/conf.d/devtools-agent/bundles/matt-pocock",
+      "exit_code": 2,
+      "source_binding": "Earlier worker execution; not claimed as final-source passing evidence. Every diagnostic source file is byte-equal at the pinned prior and final feature commits.",
+      "ref": "workflows/idea-capture-and-conversion-06-to-tickets/artifacts/evidence/9cc9a64b-e23a-4f83-93aa-7971c19fe3fb/logs/typecheck.log"
+    }
+  ],
+  "unchanged_diagnostic_files": [
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/developer/skills/git/worktree/scripts/preintegration.ts",
+      "prior_commit": "5a002c954d08856560809931f4b2e4c69a6d4a31",
+      "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+      "sha256": "31081d46e1209724b2884895323265e7369a342420b4e2d95e3d775beeaac56f",
+      "bytes": 20875,
+      "prior_source_and_working_bytes_equal": true,
+      "current_source_commit": "f587fba992dd3013742f99e18f3016038884a036",
+      "current_source_tree": "7006819d4f7b6ae30cff83939a4894b976e6a383",
+      "final_bytes_equal_retained_baseline": true
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/domain-modeling/scripts/owner.ts",
+      "prior_commit": "5a002c954d08856560809931f4b2e4c69a6d4a31",
+      "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+      "sha256": "ae257841ee5291bd1bd4bc8349a61bf19d414cb7ce5077fadff14eafd4d28ad9",
+      "bytes": 12131,
+      "prior_source_and_working_bytes_equal": true,
+      "current_source_commit": "f587fba992dd3013742f99e18f3016038884a036",
+      "current_source_tree": "7006819d4f7b6ae30cff83939a4894b976e6a383",
+      "final_bytes_equal_retained_baseline": true
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts",
+      "prior_commit": "5a002c954d08856560809931f4b2e4c69a6d4a31",
+      "source_commit": "01fa62976d7344a981a2e8e0af8282cc1c83191a",
+      "sha256": "b85db338e522089e14981613a643dc885d56ed1816cdda8a90bc77a40ec98c18",
+      "bytes": 20128,
+      "prior_source_and_working_bytes_equal": true,
+      "current_source_commit": "f587fba992dd3013742f99e18f3016038884a036",
+      "current_source_tree": "7006819d4f7b6ae30cff83939a4894b976e6a383",
+      "final_bytes_equal_retained_baseline": true
+    }
+  ],
+  "introduced_diagnostics": [],
+  "limits": [
+    "Actual-module typing exited 2. Its complete diagnostics exactly equal the retained baseline.",
+    "Nine filtered records callers passed. The inherited full legacy records file is not declared green.",
+    "No suppression, baseline repair, fixture writes, consent replay, or broad-suite rerun."
+  ],
+  "verification_method_failures": [
+    {
+      "command": [
+        "/home/zenobius/.omp/agent/bundles/developer/skills/git/worktree/scripts/receipt-size.ts",
+        "--help"
+      ],
+      "exit_code": 126,
+      "error": "Permission denied; library is not an executable CLI. No event or source mutation occurred. Not a feature check."
+    }
+  ]
+}

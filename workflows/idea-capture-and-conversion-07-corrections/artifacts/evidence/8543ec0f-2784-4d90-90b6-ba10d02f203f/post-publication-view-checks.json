@@ -1,0 +1,83 @@
+{
+  "source_commit": "b185f0d721f1e6177425e6ad079eb9aae90da6b1",
+  "source_tree": "764ec8b810be2dd4f05194bc61cb312240d2981e",
+  "failed_method": {
+    "argv": [
+      "mq",
+      "--allow-http-import",
+      "--lockfile",
+      "/var/home/zenobius/.cache/idea-goal.FYfrvk/correction-worker.ZFkutD/mq.lock",
+      "-I",
+      "markdown",
+      "-F",
+      "text",
+      "import \"github.com/harehare/okf.mq\" | .link.url",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-07-corrections/projections/pr-draft.md"
+    ],
+    "mq_exit_code": 0,
+    "checker_status": "failed",
+    "reason": "Text output joins adjacent inline fragment values. Splitting on newlines combined two real URLs into one nonexistent path. The Markdown and its targets were not changed. Structured mq JSON is required."
+  },
+  "update_method_limit": "mq rejected raw output with --diff --update before modifying any input. The generated views were regenerated through mq into separate temporary files, then mq output replaced the documented generated paths. Immutable artifacts were not altered.",
+  "checks": [
+    {
+      "path": "workflows/idea-capture-and-conversion-07-corrections/projections/pr-draft.md",
+      "status": "passed",
+      "parsed_links": 16,
+      "missing_targets": [],
+      "argv": [
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/var/home/zenobius/.cache/idea-goal.FYfrvk/correction-worker.ZFkutD/mq.lock",
+        "-I",
+        "markdown",
+        "-F",
+        "json",
+        "import \"github.com/harehare/okf.mq\" | .link.url",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-07-corrections/projections/pr-draft.md"
+      ],
+      "exit_code": 0
+    },
+    {
+      "path": "workflows/idea-capture-and-conversion-07-corrections/projections/implementation-log.md",
+      "status": "passed",
+      "parsed_links": 13,
+      "missing_targets": [],
+      "argv": [
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/var/home/zenobius/.cache/idea-goal.FYfrvk/correction-worker.ZFkutD/mq.lock",
+        "-I",
+        "markdown",
+        "-F",
+        "json",
+        "import \"github.com/harehare/okf.mq\" | .link.url",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-07-corrections/projections/implementation-log.md"
+      ],
+      "exit_code": 0
+    },
+    {
+      "path": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/pr-draft-start-result-8543ec0f-2784-4d90-90b6-ba10d02f203f.md",
+      "status": "passed",
+      "parsed_links": 11,
+      "missing_targets": [],
+      "argv": [
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/var/home/zenobius/.cache/idea-goal.FYfrvk/correction-worker.ZFkutD/mq.lock",
+        "-I",
+        "markdown",
+        "-F",
+        "json",
+        "import \"github.com/harehare/okf.mq\" | .link.url",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/pr-draft-start-result-8543ec0f-2784-4d90-90b6-ba10d02f203f.md"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "yaml_views": "Both generated YAML views were written successfully by the installed worktree write-view.ts owner and validated as current worktree-workflow/v3 and worktree-latest-status/v2.",
+  "receipt": "The owner delivery read verified the sole completed worktree-receipt/v4 implementation result at the assigned run/operation. No result was rewritten or republished."
+}

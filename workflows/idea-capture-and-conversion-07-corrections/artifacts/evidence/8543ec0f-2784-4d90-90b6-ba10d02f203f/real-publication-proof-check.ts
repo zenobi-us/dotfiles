@@ -1,0 +1,26 @@
+// Current coverage must remain pending until its saved confirmation is committed locally.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+const root = process.argv[2];
+if (!root) throw new Error("Pass the real evidence directory");
+const read = (name: string) => JSON.parse(readFileSync(path.join(root, name), "utf8"));
+const pending = read("real-current-coverage-confirmed-pending.json");
+assert.equal(pending.ok, true);
+assert.equal(pending.persisted, true);
+assert.equal(pending.publication.status, "required");
+assert.deepEqual(pending.coverage.counts, { covered: 1, total: 2 });
+assert.equal(pending.coverage.status, "open");
+const final = read("real-final-read.json").ideas[0];
+const status = read("real-final-coverage-status.json").coverage;
+assert.deepEqual(status.counts, { covered: 2, total: 2 });
+assert.equal(status.status, "done");
+assert.deepEqual(status.counts, final.counts);
+assert.equal(final.status, "done");
+const destination = read("real-final-destination-read.json").destination;
+const original = read("real-source-before.json").ideas[0].record.conversion.proposals[0].mappings[0].destinations[0];
+assert.equal(destination.sha256, original.sha256);
+assert.equal(destination.ref, original.ref);
+assert.equal(destination.publication.status, "local-only");
+assert.equal(read("real-to-spec-all-concept-gate.json").grilling_ready, true);
+console.log(JSON.stringify({ status: "passed", pending_confirmation_did_not_complete_coverage: true, fresh_public_projections_agree: true, unchanged_destination: true, observed_publication: destination.publication, source_push_claimed: false }, null, 2));

@@ -1,0 +1,130 @@
+{
+  "ticket": "tracker/tickets/idea-capture-and-conversion-07-corrections.md",
+  "specification": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "source_commit": "b185f0d721f1e6177425e6ad079eb9aae90da6b1",
+  "source_tree": "764ec8b810be2dd4f05194bc61cb312240d2981e",
+  "source_branch": "feature/idea-capture-and-conversion-07-corrections",
+  "base_branch": "master",
+  "status": "implemented and locally verified; independent phase review/integration remain caller-owned",
+  "requirements": [
+    {
+      "criterion": "Analyze adjustment and prefer a new idea for new intent",
+      "implementation": "Generic correction playbook compares original and confirmed intent. Read-only new-intent result recommends a new idea without capture or checklist writes.",
+      "proof": [
+        "corrections-guarded-source.log",
+        "real-new-intent-recommendation.json",
+        "real-after-recommendation-list.json"
+      ]
+    },
+    {
+      "criterion": "Current explicit approval before checklist corrections",
+      "implementation": "Persist scoped proposal, exact question, content basis and source hash. Require a genuine new answer; reject missing, negative, reused and stale authority.",
+      "proof": [
+        "corrections-guarded-source.log",
+        "real-accuracy-user-answer.json",
+        "real-coverage-challenge-user-answer.json"
+      ]
+    },
+    {
+      "criterion": "Stable identity, immutable original text, authored metadata and history",
+      "implementation": "Reuse concept nodes/IDs and preserve original sentence, unknown metadata, research, interviews and old destination proof as history. Reorder alone preserves current meanings.",
+      "proof": [
+        "corrections-guarded-source.log",
+        "ideas-final.log",
+        "real-acceptance-guarded-source.log"
+      ]
+    },
+    {
+      "criterion": "Harmless approved accuracy preserves completed state",
+      "implementation": "Shared current-meaning owner follows the explicitly approved equivalence chain instead of inferring equivalence from spelling.",
+      "proof": [
+        "corrections-guarded-source.log",
+        "real-accuracy-applied.json",
+        "real-accuracy-grilling-status.json"
+      ]
+    },
+    {
+      "criterion": "Meaning change or questioned coverage selectively reopens",
+      "implementation": "Fresh writer-owned revision invalidates only affected current authority, including identical wording and round trips. Reopen only affected clarification labels.",
+      "proof": [
+        "corrections-guarded-source.log",
+        "real-challenge-applied.json",
+        "real-challenge-grilling-status.json"
+      ]
+    },
+    {
+      "criterion": "Only affected concepts need new grilling and coverage",
+      "implementation": "Current retention received a new four-snapshot interview and distinct current coverage confirmation. Reopening kept its original records and valid proof.",
+      "proof": [
+        "real-acceptance-guarded-source.log",
+        "real-current-retention-final-read.json",
+        "real-current-coverage-proposed.json"
+      ]
+    },
+    {
+      "criterion": "Fresh public status/counts and implementation-progress independence",
+      "implementation": "Read/list/status project current proof. Requirement-content hashes exclude only work_status; meaningful content and exact publication still gate coverage. Historical proof is recovered only from exact original bytes.",
+      "proof": [
+        "corrections-guarded-source.log",
+        "real-final-source-activation-check.log",
+        "real-publication-guarded-source.log"
+      ]
+    },
+    {
+      "criterion": "Safe later conversion and all-current-concept gate",
+      "implementation": "Both conversion and coverage share current meanings and repeat all-concept grilling/clarification checks before writes, including partial mappings. Old links do not restore changed authority.",
+      "proof": [
+        "corrections-guarded-source.log",
+        "real-after-current-grilling.json",
+        "real-to-spec-all-concept-gate.json"
+      ]
+    },
+    {
+      "criterion": "Generic terminal workflow and initiative-first independence",
+      "implementation": "Correction playbook and public owner operations need no application/muxer and no/to-tickets prerequisite. Real cycle used the unchanged initiative and env-i processes.",
+      "proof": [
+        "real-command-history.json",
+        "real-acceptance-final-report.json"
+      ]
+    },
+    {
+      "criterion": "Typed version policy and immutable selected upgrades",
+      "implementation": "Tracker owns corrections/v1 and current coverage/v2 while preserving historical v1 reads and proposals. Shared safe writer validates selected conversion and refuses immutable, evidence and alias paths.",
+      "proof": [
+        "corrections-guarded-source.log",
+        "contracts-reading-and-writing-tickets-guarded.json",
+        "source-core-equivalence.json"
+      ]
+    }
+  ],
+  "validation": {
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/validation-results-final.json",
+    "sha256": "82b56c05924c186dbcce25151bbba41143678e8422b2ea6235658ef2e810210b",
+    "bytes": 12017
+  },
+  "nonpassing_checks": {
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/nonpassing-checks-final.json",
+    "sha256": "d52b13d1465f957bea5f3f767bae19ceeb4c7014eea33815362bf5fde84e4ddf",
+    "bytes": 6064
+  },
+  "local_review": {
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/local-review-final.md",
+    "sha256": "384a33a354b85c8fa570574753275eb35e6ae3dfab69ed76cba044c235905a3a",
+    "bytes": 7538
+  },
+  "real_acceptance": {
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-acceptance-final-report.json",
+    "sha256": "694ebae75ef344039a77c90ac153bf816e8438cb87bc6e497b1b88957153223d",
+    "bytes": 8312
+  },
+  "limits": [
+    "No source push, integration, generated-ticket implementation, ticket completion, worktree behavior change, or phase recursion.",
+    "Production typing retains three baseline diagnostics; the wider scoped check retains two additional old grilling-test diagnostics. No new diagnostic.",
+    "Local review has two non-blocking maintainability heuristics and no Spec finding. It is not an independent worktree review verdict."
+  ],
+  "supersedes_prepared_summary": {
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/implementation-summary.json",
+    "sha256": "9868577e2d8ae82b55f011efcd2ac5a9b9b6298d641992d6799f713f57777138",
+    "bytes": 6502
+  }
+}

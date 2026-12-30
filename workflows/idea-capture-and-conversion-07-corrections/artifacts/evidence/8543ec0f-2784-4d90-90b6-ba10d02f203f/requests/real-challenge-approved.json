@@ -1,0 +1,12 @@
+{
+  "expected_sha256": "90b86e4846a7e67bdddeebec3cdeeb1e0593804107ad68b5a1b0670a1acd440a",
+  "proposal_id": "a45ff863-bce8-4657-8b35-1ec2f458fc4b",
+  "confirmation": {
+    "approved": true,
+    "question": "Approve correction a45ff863-bce8-4657-8b35-1ec2f458fc4b: {\"analysis\":{\"adjustment\":\"Reopen only retention to question and reconfirm its current initiative coverage, without changing its wording or desired outcome.\",\"intent_comparison\":\"The original idea and confirmed current intent require retaining notes indefinitely and reopening them later. This adjustment challenges whether the existing initiative still covers retention, not reopening. Wording and intended retention remain unchanged, but current retention grilling and coverage must be obtained again under the scoped correction rule. It adds no new desired outcome and authorizes no destination edits.\",\"classification\":\"changed-meaning\"},\"changes\":[{\"concept_id\":\"retention\",\"before\":{\"text\":\"Keep interview notes indefinitely; never delete them\",\"revision\":null},\"after\":{\"text\":\"Keep interview notes indefinitely; never delete them\",\"revision\":\"c9739067-5d54-484a-ba4a-aa9e34f39a92\"},\"meaning_changed\":false,\"coverage_changed\":true,\"explanation\":\"Question only the confirmed coverage of retention. Reopen retention for a new current interview and explicit coverage confirmation. Keep reopening and its existing evidence valid; preserve all old confirmations, records and links as history. Expected status open with 1/2 covered until current retention grilling and coverage are confirmed.\"}]}? Unchanged meaning and coverage retain current confirmations; changed meaning or questioned coverage require new grilling and coverage for only those IDs.",
+    "answer": {
+      "text": "approve",
+      "source": "operator-answer:functions.ask:decision:8543ec0f-2784-4d90-90b6-ba10d02f203f:coverage-challenge:a45ff863-bce8-4657-8b35-1ec2f458fc4b"
+    }
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "source_commit": "b185f0d721f1e6177425e6ad079eb9aae90da6b1",
+  "source_tree": "764ec8b810be2dd4f05194bc61cb312240d2981e",
+  "classification": "ACTUALLY PASSING source-bound FEATURE and consumer checks only",
+  "final_correction_cases": 8,
+  "protected_upgrade_variants": [
+    "events",
+    "reviews",
+    "artifacts",
+    "immutable metadata",
+    "ancestor alias"
+  ],
+  "earlier_unique_behavior_and_caller_cases": 33,
+  "total_unique_cases_with_new_guard": 34,
+  "final_contract_manifests": 4,
+  "final_real_proof_scripts": 3,
+  "checks": [
+    {
+      "name": "all correction and selected-upgrade edges on final guarded source",
+      "argv": [
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+        "--test-name-pattern",
+        "selected coverage upgrades|historical coverage|public correction CLI|new intent recommends|approved accuracy|questioned coverage|destination work_status|meaning changes and wording round trips"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+      "exit_code": 0,
+      "source_commit": "b185f0d721f1e6177425e6ad079eb9aae90da6b1",
+      "source_tree": "764ec8b810be2dd4f05194bc61cb312240d2981e",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/corrections-guarded-source.log"
+    },
+    {
+      "name": "reading-and-writing-tickets final guarded contract manifest",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+      "exit_code": 0,
+      "source_commit": "b185f0d721f1e6177425e6ad079eb9aae90da6b1",
+      "source_tree": "764ec8b810be2dd4f05194bc61cb312240d2981e",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/contracts-reading-and-writing-tickets-guarded.json"
+    },
+    {
+      "name": "capturing-ideas final guarded contract manifest",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/capturing-ideas"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+      "exit_code": 0,
+      "source_commit": "b185f0d721f1e6177425e6ad079eb9aae90da6b1",
+      "source_tree": "764ec8b810be2dd4f05194bc61cb312240d2981e",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/contracts-capturing-ideas-guarded.json"
+    },
+    {
+      "name": "grilling final guarded contract manifest",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+      "exit_code": 0,
+      "source_commit": "b185f0d721f1e6177425e6ad079eb9aae90da6b1",
+      "source_tree": "764ec8b810be2dd4f05194bc61cb312240d2981e",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/contracts-grilling-guarded.json"
+    },
+    {
+      "name": "to-spec final guarded contract manifest",
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+      "exit_code": 0,
+      "source_commit": "b185f0d721f1e6177425e6ad079eb9aae90da6b1",
+      "source_tree": "764ec8b810be2dd4f05194bc61cb312240d2981e",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/contracts-to-spec-guarded.json"
+    },
+    {
+      "name": "fresh final-source real activation",
+      "argv": [
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-final-source-activation-check.ts",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+      "exit_code": 0,
+      "source_commit": "b185f0d721f1e6177425e6ad079eb9aae90da6b1",
+      "source_tree": "764ec8b810be2dd4f05194bc61cb312240d2981e",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-final-source-activation-check.log"
+    },
+    {
+      "name": "retained genuine correction acceptance assertions",
+      "argv": [
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-acceptance-check.ts",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f",
+        "/var/home/zenobius/.cache/idea-goal.FYfrvk/correction-real.y9kXjF/fixture"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+      "exit_code": 0,
+      "source_commit": "b185f0d721f1e6177425e6ad079eb9aae90da6b1",
+      "source_tree": "764ec8b810be2dd4f05194bc61cb312240d2981e",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-acceptance-guarded-source.log"
+    },
+    {
+      "name": "real pending-publication and fresh coverage proof",
+      "argv": [
+        "bun",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-publication-proof-check.ts",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+      "exit_code": 0,
+      "source_commit": "b185f0d721f1e6177425e6ad079eb9aae90da6b1",
+      "source_tree": "764ec8b810be2dd4f05194bc61cb312240d2981e",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-publication-guarded-source.log"
+    }
+  ],
+  "artifacts": [
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/corrections-guarded-source.log",
+      "sha256": "5911b4b0cb75a477f48253ad4b2a81b35cbc124c6c74c446ae644fe01ed67d9c",
+      "bytes": 117
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/contracts-reading-and-writing-tickets-guarded.json",
+      "sha256": "4d43e7e2ffb1fcb1c496f986e13abedebb6865f80a4cdb64bd7ac3695f504bea",
+      "bytes": 100487
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/contracts-capturing-ideas-guarded.json",
+      "sha256": "efd831f301727dba297b64f92984faadc66e6dc0988f4eb766244df0e80672c1",
+      "bytes": 18385
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/contracts-grilling-guarded.json",
+      "sha256": "82177349272593cf793f41fbcc44c6d07460d5d1f05d38334da9c93e653ad7fc",
+      "bytes": 26860
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/contracts-to-spec-guarded.json",
+      "sha256": "ccb55f5faab25cd4261b8f1c1b28ab952b33455b5c6c74dc3a7cd9417b5fa9bf",
+      "bytes": 27591
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-final-source-activation-check.log",
+      "sha256": "0d70e46e6472186fd9963cbdafcfb9a4071d4f58ce7ac53569bd40174baf9d7e",
+      "bytes": 282
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-acceptance-guarded-source.log",
+      "sha256": "88fdad839f099d47c3d3ac7325c1adc08e72239b863218baae7e7e712dfdf854",
+      "bytes": 662
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-publication-guarded-source.log",
+      "sha256": "be7ff41efd718dc2af3e3439ef4ea93b76f11d056f2d031c1c04dda11965b443",
+      "bytes": 308
+    }
+  ],
+  "prior_passing_execution": {
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/passing-checks-final.json",
+    "sha256": "9bc9096da762e4bfdc3f5ff646f98ccf17387d5f15a111978e1b9196940566f4",
+    "bytes": 11090
+  },
+  "core_equivalence": {
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/source-core-equivalence.json",
+    "sha256": "284eb7dda812efc5baed452fbb735944e5594926a48351e5863639e7980c93ef",
+    "bytes": 6355
+  },
+  "nonpassing_evidence": "nonpassing-checks-final.json",
+  "limits": [
+    "The earlier 33 cases ran before the guard delta. Their actual source bindings and logs remain separate. Eight complete correction/upgrade cases ran after the last source edit.",
+    "Initial disclosure used exact pre-commit feature bytes later committed as de3979923e. Approved checklist applications, new current interviews and coverage operations used01c6d07787. The final guard delta changes neither current meaning nor accepted records. Final-source public activation and proof scripts passed without repeated interviews or replayed approval."
+  ],
+  "nonpassing_report": {
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/nonpassing-checks-final.json",
+    "sha256": "d52b13d1465f957bea5f3f767bae19ceeb4c7014eea33815362bf5fde84e4ddf",
+    "bytes": 6064
+  },
+  "supersedes_prepared_metadata": {
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/passing-checks-complete.json",
+    "sha256": "7ff15fa50c278a13b2e436f51109471cc2099d42a063836502188ce4234f54c4",
+    "bytes": 11328
+  }
+}
