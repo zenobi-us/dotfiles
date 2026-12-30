@@ -1,0 +1,529 @@
+{
+  "source_commit": "22f877d5b1e2432346fdef2a3866e6100a1e4899",
+  "source_tree": "b65923000a32915afaa1c3d10684b4c8c37efed7",
+  "fix_artifacts": [
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/cli-build.log",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/consumed-input-integrity.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/contract-coverage-v3.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/contracts-to-spec.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/contracts-tracker.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/correction-regressions.log",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/coverage-consumers.log",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/fix-report.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/generated-views.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/idea-consumers.log",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/latest-status-update.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/manifest-update.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/nonpassing-checks.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-after-current-grilling-read.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-after-current-grilling-read.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-after-meaning-grilling-status-request.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-after-meaning-grilling-status.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-after-meaning-grilling-status.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-after-meaning-read.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-after-meaning-read.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-after-old-provenance-rejection.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-after-old-provenance-rejection.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-after-original-consent-rejection.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-after-original-consent-rejection.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-after-rejections-destination-request.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-after-rejections-destination.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-after-rejections-destination.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-after-state.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-after.tar",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-before-apply-read.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-before-apply-read.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-before-current-confirm-read.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-before-current-confirm-read.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-before-destination-request.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-before-destination.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-before-destination.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-before-final-publication-read.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-before-final-publication-read.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-before-read.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-before-read.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-before-state.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-before.tar",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-command-history.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-current-coverage-answer.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-current-coverage-confirm-request.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-current-coverage-confirm.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-current-coverage-confirm.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-current-coverage-propose-request.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-current-coverage-propose.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-current-coverage-propose.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-current-coverage-question.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-current-grilling-status-request.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-current-grilling-status.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-current-grilling-status.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-current-retention-prepare-request.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-current-retention-prepare.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-current-retention-prepare.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-final-done-list.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-final-done-list.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-final-fresh-coverage-status-request.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-final-fresh-coverage-status.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-final-fresh-coverage-status.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-final-fresh-read.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-final-fresh-read.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-final-open-list.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-final-open-list.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-final-publication.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-interview-publication.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-meaning-apply-request.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-meaning-apply.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-meaning-apply.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-meaning-approval-answer.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-meaning-approval-question.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-meaning-proposal-request.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-meaning-proposal.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-meaning-proposal.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-pending-current-coverage-read.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-pending-current-coverage-read.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-reject-old-provenance-current-question-request.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-reject-old-provenance-current-question.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-reject-old-provenance-current-question.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-reject-original-coverage-consent-request.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-reject-original-coverage-consent.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-reject-original-coverage-consent.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-answer-snapshot-request.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-answer-snapshot.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-answer-snapshot.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-conclusion-answer.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-conclusion-question.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-conclusion-snapshot-request.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-conclusion-snapshot.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-conclusion-snapshot.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-confirmed-snapshot-request.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-confirmed-snapshot.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-confirmed-snapshot.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-policy-answer.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-policy-question.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-question-snapshot-request.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-question-snapshot.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-question-snapshot.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-research-read-request.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-research-read.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-research-read.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-resolve-request.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-resolve.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-retention-resolve.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-to-spec-current-read.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-to-spec-current-read.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-to-spec-destination-read-request.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-to-spec-destination-read.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-to-spec-destination-read.stderr",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-to-spec-invocation-answer.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-to-spec-invocation-question.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-upstream-observation.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/source-manifest.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/typecheck-scoped.config.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/typecheck-scoped.log",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/validation-results.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/verify-real-meaning-final.log",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/verify-real-meaning-initial.ts",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/verify-real-meaning.log",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/verify-real-meaning.ts",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/write-view-latest-status.json",
+      "verified": true
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/write-view-manifest.json",
+      "verified": true
+    }
+  ],
+  "question_defaults": [
+    {
+      "ref": "real-meaning-approval-question.json",
+      "no_checked_default": true,
+      "question": "Approve correction bcd7e657-6991-470d-ab4d-e7f436f46624: {\"analysis\":{\"adjustment\":\"Controlled acceptance example: replace the absolute never-delete retention definition with an explicit 30-day minimum, without a maximum or deletion requirement.\",\"intent_comparison\":\"The original sentence asks to keep temporary interview notes and reopen them later. The confirmed retention concept currently requires indefinite retention and never deleting notes. A finite minimum changes that definition, but adds no search, deletion capability, or separate desired outcome. This proposal is only for the existing sandbox; it does not assert the operator wants this policy elsewhere. New desired capabilities would instead receive a new-idea recommendation without capture.\",\"classification\":\"changed-meaning\"},\"changes\":[{\"concept_id\":\"retention\",\"before\":{\"text\":\"Keep interview notes indefinitely; never delete them\",\"revision\":\"c9739067-5d54-484a-ba4a-aa9e34f39a92\"},\"after\":{\"text\":\"Keep interview notes for at least 30 days; this concept sets no maximum retention or deletion requirement\",\"revision\":\"1bb2f6ae-15b6-4d52-8d5d-46b08894a39c\"},\"meaning_changed\":true,\"coverage_changed\":false,\"explanation\":\"Replace the indefinite never-delete definition with a minimum of 30 days and no upper-bound requirement. Reopen retention for a new interview and coverage approval. Keep reopening and all prior records unchanged. The existing indefinite-retention specification is stronger than this proposed minimum; its suitability still requires fresh explicit coverage consent.\"}]}? Unchanged meaning and coverage retain current confirmations; changed meaning or questioned coverage require new grilling and coverage for only those IDs."
+    },
+    {
+      "ref": "real-retention-policy-question.json",
+      "no_checked_default": true,
+      "question": "For this sandbox correction, should retention mean a minimum of 30 days, allow indefinite retention, and require no deletion schedule or deletion feature?"
+    },
+    {
+      "ref": "real-retention-conclusion-question.json",
+      "no_checked_default": true,
+      "question": "Confirm this exact retention conclusion and resolve the linked retention-research deletion-time question: Retain interview notes for at least 30 days. Indefinite retention is permitted. This concept requires neither a deletion schedule nor a deletion feature. The earlier question about when notes should be deleted is resolved: this minimum does not specify a deletion time."
+    },
+    {
+      "ref": "real-to-spec-invocation-question.json",
+      "no_checked_default": true,
+      "question": "/to-spec tracker/ideas/manual-notes.md: use the existing retained-interview-notes initiative unchanged and propose fresh coverage for retention only?"
+    },
+    {
+      "ref": "real-current-coverage-question.json",
+      "no_checked_default": true,
+      "question": "Approve coverage proposal a9b4e025-204b-43fc-b75c-44b2275d9e9e: [{\"concept_id\":\"retention\",\"meaning\":\"042ec7f17300ecc233110eccfb8b6ab93cef22df4d6666a756d7ae5d59bff82e\",\"destinations\":[{\"kind\":\"initiative\",\"id\":\"retained-interview-notes\",\"ref\":\"tracker/initiatives/retained-interview-notes/index.md\",\"sha256\":\"bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a\",\"content_sha256\":\"9d6741afb6b04f2aead8005e95317ce551ea37a7f5e595bbb2b6b7694a466051\"}],\"explanation\":\"The unchanged initiative explicitly retains interview notes indefinitely and never deletes them. Indefinite retention satisfies the newly approved minimum of 30 days; this concept permits indefinite retention and imposes no maximum or deletion feature. This mapping does not assert a deletion schedule or revise the destination. Reopening retains its existing independent coverage.\"}]?"
+    }
+  ]
+}

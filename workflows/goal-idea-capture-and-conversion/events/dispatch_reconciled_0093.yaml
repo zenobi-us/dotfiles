@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "dispatch_reconciled_0093",
+  "parent_event": "dispatch_observed_0092",
+  "kind": "dispatch_reconciled",
+  "created_at": "2026-12-30T22:49:53.213Z",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-07-corrections.md",
+  "phase": "review",
+  "attempt": 3,
+  "dispatch_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0091.yaml",
+  "worker_run_id": "4556bdc3-ef9f-4fac-b547-63ad90494248",
+  "domain_status": "completed",
+  "verdict": "FAILURE",
+  "spec_axis": "PASS",
+  "result_ref": "workflows/idea-capture-and-conversion-07-corrections/events/review-result-4556bdc3-ef9f-4fac-b547-63ad90494248.yaml",
+  "complete_receipt_ref": "workflows/idea-capture-and-conversion-07-corrections/events/review-complete-0011.yaml",
+  "source_commit": "22f877d5b1e2432346fdef2a3866e6100a1e4899",
+  "source_tree": "b65923000a32915afaa1c3d10684b4c8c37efed7",
+  "review_artifact_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/reviews/review-review-result-4556bdc3-ef9f-4fac-b547-63ad90494248.md",
+  "blocking_finding_ids": [
+    "STD-4"
+  ],
+  "non_blocking_finding_ids": [
+    "STD-2",
+    "STD-3"
+  ],
+  "prior_blockers_resolved": [
+    "STD-1",
+    "SPEC-1",
+    "SPEC-2"
+  ],
+  "prose_axis_transport": "Two real separate fresh ordinary axes delivered owner-registered result-prose/v1, validated/acknowledged/stopped.",
+  "worker_shutdown": "confirmed",
+  "acknowledged": true,
+  "dispatches_consumed": 26,
+  "remaining_dispatches": 4,
+  "fixes_consumed": {
+    "idea-capture-and-conversion-06-to-tickets": 2,
+    "idea-capture-and-conversion-07-corrections": 1
+  },
+  "configured_token_budget": 3000000,
+  "outstanding_dispatches": [],
+  "next_action": "Fresh authorized second07 fix of only current STD-4 canonical artifact-lock interoperability. Preserve Spec PASS evidence, genuine approvals and unselected low advisories. A new source requires fresh full review."
+}

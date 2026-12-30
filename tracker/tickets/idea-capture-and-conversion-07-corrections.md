@@ -48,3 +48,13 @@ Do not change destination specifications silently, delete exploration history, o
 
 The user approved this slice after shared coverage exists. It can proceed independently of tickets-only conversion.
 
+
+### Worktree review — 2026-12-30T11:01:39.730Z
+
+Verdict: FAILURE. Reviewed commit `b185f0d721f1e6177425e6ad079eb9aae90da6b1`, tree `764ec8b810be2dd4f05194bc61cb312240d2981e`. [Immutable review](../../workflows/idea-capture-and-conversion-07-corrections/artifacts/reviews/review-review-result-5053e50d-078f-4037-a5fb-a5a319e40976.md).
+
+
+### Worktree review — 2026-12-30T22:48:23.127Z
+
+Verdict: FAILURE. Reviewed commit `22f877d5b1e2432346fdef2a3866e6100a1e4899`, tree `b65923000a32915afaa1c3d10684b4c8c37efed7`. [Immutable review](../../workflows/idea-capture-and-conversion-07-corrections/artifacts/reviews/review-review-result-4556bdc3-ef9f-4fac-b547-63ad90494248.md).
+
