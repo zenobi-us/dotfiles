@@ -1,6 +1,34 @@
 import { expect, test } from "bun:test";
-import { recommendation } from "./next-action";
+import { mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { recommendation, ticketRelativePath } from "./next-action";
 import type { RecoveryDecision } from "../../../devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery";
+
+test("ticket containment resolves aliases without accepting outside or missing files", async () => {
+  const temporary = await mkdtemp(join(tmpdir(), "tern-next-action-"));
+  try {
+    const root = join(temporary, "tickets");
+    const alias = join(temporary, "tickets-alias");
+    const file = join(root, "nested", "task.md");
+    const outside = join(temporary, "outside.md");
+    await mkdir(join(root, "nested"), { recursive: true });
+    await writeFile(file, "---\nid: task\n---\n");
+    await writeFile(outside, "---\nid: outside\n---\n");
+    await symlink(root, alias, "dir");
+    await symlink(outside, join(root, "escape.md"), "file");
+
+    expect(await ticketRelativePath(root, file)).toBe("nested/task.md");
+    expect(await ticketRelativePath(alias, file)).toBe("nested/task.md");
+    expect(await ticketRelativePath(root, join(alias, "nested", "task.md"))).toBe("nested/task.md");
+    await expect(ticketRelativePath(root, outside)).rejects.toThrow("outside the configured ticket collection");
+    await expect(ticketRelativePath(root, join(root, "escape.md"))).rejects.toThrow("outside the configured ticket collection");
+    await expect(ticketRelativePath(root, join(root, "missing.md"))).rejects.toMatchObject({ code: "ENOENT" });
+    await expect(ticketRelativePath(join(temporary, "missing"), file)).rejects.toMatchObject({ code: "ENOENT" });
+  } finally {
+    await rm(temporary, { recursive: true, force: true });
+  }
+});
 
 const ticket = { kind: "TASK", id: "context-drawer", path: "/project/tracker/tickets/context-drawer.md" };
 const decision = (mode: RecoveryDecision["mode"], action?: RecoveryDecision["action"]): RecoveryDecision => ({

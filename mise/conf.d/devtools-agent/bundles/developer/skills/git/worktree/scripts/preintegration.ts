@@ -84,7 +84,7 @@ async function retainedObservation(attempt: ClosedPrepareFinish, entries: Fields
   const byId = new Map(entries.map(entry => [entry.receipt_id, entry]));
   const transitioned = entries.find(entry => {
     const approval = byId.get(entry.parent_receipt);
-    return approval?.parent_receipt === attempt.completion.receipt_id && approvedSourceTransition(entry, approval);
+    return approval !== undefined && approval.parent_receipt === attempt.completion.receipt_id && approvedSourceTransition(entry, approval);
   });
   if (!transitioned) return;
   const approval = byId.get(transitioned.parent_receipt)!;
@@ -168,11 +168,12 @@ async function observeClosedPrepare(attempt: ClosedPrepareFinish, entries: Field
   const live = JSON.parse(await run(exec, router, ["read", String(result.run_id)]));
   const manifest = live.manifest, resources = live.resources;
   validateRecord(resources, "muxer-resources", String(result.run_id));
+  const processes = resources.processes as Fields[];
   const retainedModel = await readPhaseArtifact(result, "worker_model_ref", workflow);
   const released = Array.isArray(live.modelChecks) ? live.modelChecks.filter((check: Fields) => check.stage === "released") : [];
   if (released.length !== 1 || !isDeepStrictEqual(released[0], retainedModel) || !isDeepStrictEqual(resources, shutdown)) throw new Error("Canonical released model or shutdown observation differs from retained worker evidence");
   if (manifest?.runId !== result.run_id || manifest?.operationId !== result.operation_id || manifest?.agent !== result.agent
-    || resources.shutdown !== "confirmed" || !resources.processes?.length || resources.processes.some((row: Fields) => row.state !== "stopped")
+    || resources.shutdown !== "confirmed" || !processes.length || processes.some(row => row.state !== "stopped")
     || !["completed", "failed", "cancelled"].includes(live.signal?.state)
     || !live.modelChecks?.some((row: Fields) => (row.state as Fields | undefined)?.session === result.session_id)) throw new Error("Prepare-only worker is active or its live identity is unverified");
   const begin = Math.floor(Date.parse(String(start.created_at)) / 1000) * 1000;

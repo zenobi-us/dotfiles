@@ -1,4 +1,5 @@
-import { relative } from "node:path";
+import { realpath } from "node:fs/promises";
+import { isAbsolute, relative } from "node:path";
 import { resolveContextRecord, resolveSharedContext, type Exec } from "../../../devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/lib";
 import { inspectTicket } from "../../../devtools-agent/bundles/developer/skills/git/worktree/scripts/inspect";
 import type { RecoveryDecision } from "../../../devtools-agent/bundles/developer/skills/git/worktree/scripts/recovery";
@@ -28,14 +29,22 @@ const exec: Exec = async (command, args, cwd) => {
   return { stdout: code === 0 ? stdout : `${stdout}\n${stderr}`, code };
 };
 
+export async function ticketRelativePath(root: string, file: string): Promise<string> {
+  const [ticketRoot, selectedFile] = await Promise.all([realpath(root), realpath(file)]);
+  const path = relative(ticketRoot, selectedFile).split("\\").join("/");
+  if (isAbsolute(path) || path === ".." || path.startsWith("../")) {
+    throw new Error("The selected ticket is outside the configured ticket collection.");
+  }
+  return path;
+}
+
 async function load(record: Selection, cwd: string): Promise<NextAction> {
   if (record.kind !== "TASK") return recommendation(record);
   const context = await resolveSharedContext(exec, cwd);
   if (!context || context.error) throw new Error(context?.error || "Repository context is unavailable.");
   const tickets = await resolveContextRecord(context, { kind: "tickets" });
   if (!tickets.path) throw new Error("Ticket storage is not file-backed.");
-  const path = relative(tickets.path, record.path).split("\\").join("/");
-  if (path === ".." || path.startsWith("../")) throw new Error("The selected ticket is outside the configured ticket collection.");
+  const path = await ticketRelativePath(tickets.path, record.path);
   const result = await inspectTicket(`${tickets.ref}/${path}`, exec, cwd);
   return { ...recommendation({ ...record, id: result.ticket.id }, result.decision), ...projectReceipts(result.workflow) };
 }
