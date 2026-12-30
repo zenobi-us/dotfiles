@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "axes": [
+    {
+      "axis": "Standards",
+      "run_id": "8fb18972-a2e0-4d19-ac11-208248ff8839",
+      "result_sha256": "c590ddbad66bae39bc0a8bcb512ca15c8a4998ef67671c32708e724acb69f4ee",
+      "source_commit": "b185f0d721f1e6177425e6ad079eb9aae90da6b1",
+      "source_tree": "764ec8b810be2dd4f05194bc61cb312240d2981e",
+      "runtime": {
+        "agent": "omp",
+        "instance": "94f3af58-6d66-4858-bd10-225afd7fedf2",
+        "session": "01a2c68e-8aef-7462-b5a5-869d8496f5a7",
+        "version": "19.7.0"
+      },
+      "live_revision": 1,
+      "accepted_model": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "findings": [
+        {
+          "id": "STD-1",
+          "severity": "medium",
+          "blocking": true
+        },
+        {
+          "id": "STD-2",
+          "severity": "low",
+          "blocking": false
+        },
+        {
+          "id": "STD-3",
+          "severity": "low",
+          "blocking": false
+        }
+      ]
+    },
+    {
+      "axis": "Spec",
+      "run_id": "ac67b542-b374-4fdf-b8d6-15278ef1954c",
+      "result_sha256": "0df570213ff8ba82c914321e7b894b21948aeb17826b8531d04bab54bde09cb6",
+      "source_commit": "b185f0d721f1e6177425e6ad079eb9aae90da6b1",
+      "source_tree": "764ec8b810be2dd4f05194bc61cb312240d2981e",
+      "runtime": {
+        "agent": "omp",
+        "instance": "3a0caa00-98c2-4ac2-bdc9-626b2a98573d",
+        "session": "01a2c68e-8af2-769a-ac16-2f6a93e6deb6",
+        "version": "19.7.0"
+      },
+      "live_revision": 1,
+      "accepted_model": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol"
+      },
+      "findings": [
+        {
+          "id": "SPEC-1",
+          "severity": "high",
+          "blocking": true
+        },
+        {
+          "id": "SPEC-2",
+          "severity": "medium",
+          "blocking": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,10 +1,47 @@
 {
-  state: IMPLEMENTED,
-  latest_receipt: start-complete-0002,
+  state: REVIEW_FAILED,
+  latest_receipt: review-complete-0005,
   latest_source_commit: b185f0d721f1e6177425e6ad079eb9aae90da6b1,
   latest_source_tree: 764ec8b810be2dd4f05194bc61cb312240d2981e,
-  latest_review_verdict: null,
-  open_findings: [],
+  latest_review_verdict: FAILURE,
+  open_findings:
+    [
+      {
+          file: mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/destinations.ts,
+          id: STD-1,
+          line: 27,
+          ref: workflows/idea-capture-and-conversion-07-corrections/artifacts/reviews/review-review-result-5053e50d-078f-4037-a5fb-a5a319e40976.md,
+          severity: medium
+        },
+      {
+          file: mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/corrections.ts,
+          id: STD-2,
+          line: 65,
+          ref: workflows/idea-capture-and-conversion-07-corrections/artifacts/reviews/review-review-result-5053e50d-078f-4037-a5fb-a5a319e40976.md,
+          severity: low
+        },
+      {
+          file: mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts,
+          id: STD-3,
+          line: 75,
+          ref: workflows/idea-capture-and-conversion-07-corrections/artifacts/reviews/review-review-result-5053e50d-078f-4037-a5fb-a5a319e40976.md,
+          severity: low
+        },
+      {
+          file: mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.ts,
+          id: SPEC-1,
+          line: 137,
+          ref: workflows/idea-capture-and-conversion-07-corrections/artifacts/reviews/review-review-result-5053e50d-078f-4037-a5fb-a5a319e40976.md,
+          severity: high
+        },
+      {
+          file: workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/real-acceptance-final-report.json,
+          id: SPEC-2,
+          line: 10,
+          ref: workflows/idea-capture-and-conversion-07-corrections/artifacts/reviews/review-review-result-5053e50d-078f-4037-a5fb-a5a319e40976.md,
+          severity: medium
+        }
+    ],
   schemaVersion: worktree-latest-status/v2,
   workflow_id: idea-capture-and-conversion-07-corrections,
   ticket: tracker/tickets/idea-capture-and-conversion-07-corrections.md

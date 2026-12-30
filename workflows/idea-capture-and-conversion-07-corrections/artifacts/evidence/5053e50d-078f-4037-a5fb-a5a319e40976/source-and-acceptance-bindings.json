@@ -1,0 +1,34 @@
+{
+  "source_commit": "b185f0d721f1e6177425e6ad079eb9aae90da6b1",
+  "source_tree": "764ec8b810be2dd4f05194bc61cb312240d2981e",
+  "review_base_commit": "225e53d1340dcd895d7eea960447420bd8b02826",
+  "source_paths_verified": 26,
+  "source_path_mismatches": [],
+  "core_files_byte_equal": 24,
+  "core_mismatches": [],
+  "command_history_operations": 40,
+  "command_history_bound_files": 98,
+  "correction_requests": [
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/requests/real-accuracy-proposal.json",
+      "classification": "accuracy",
+      "meaning_changes": 0,
+      "coverage_challenges": 0
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/requests/real-coverage-challenge-proposal.json",
+      "classification": "changed-meaning",
+      "meaning_changes": 0,
+      "coverage_challenges": 1
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/8543ec0f-2784-4d90-90b6-ba10d02f203f/requests/real-new-intent.json",
+      "classification": "new-intent",
+      "meaning_changes": 0,
+      "coverage_challenges": 0
+    }
+  ],
+  "real_approved_meaning_changes": 0,
+  "source_clean": true,
+  "lsp_limitation": "TypeScript language server initialization failed because it could not find TypeScript; no global repair attempted."
+}
