@@ -1,0 +1,193 @@
+[
+  {
+    "name": "contention",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/artifact-contention.test.ts"
+    ]
+  },
+  {
+    "name": "coverage-required",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+      "--test-name-pattern",
+      "selected coverage upgrades|questioned coverage"
+    ]
+  },
+  {
+    "name": "ideas-consumers",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts"
+    ]
+  },
+  {
+    "name": "explorations-consumers",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.test.ts"
+    ]
+  },
+  {
+    "name": "record-upgrade-consumers",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-upgrade.test.ts"
+    ]
+  },
+  {
+    "name": "grilling-consumers",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts"
+    ]
+  },
+  {
+    "name": "coverage-history",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+      "--test-name-pattern",
+      "historical coverage reads"
+    ]
+  },
+  {
+    "name": "coverage-corrections",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+      "--test-name-pattern",
+      "approved accuracy|new intent recommends|meaning changes and wording round trips|public correction CLI"
+    ]
+  },
+  {
+    "name": "coverage-prewrite",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+      "--test-name-pattern",
+      "all-concept gate|unresolved research still blocks|related links, unapproved"
+    ]
+  },
+  {
+    "name": "coverage-locks",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+      "--test-name-pattern",
+      "lock cleanup failure preserves"
+    ]
+  },
+  {
+    "name": "coverage-publication",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+      "--test-name-pattern",
+      "required publication through a shared-store alias"
+    ]
+  },
+  {
+    "name": "shared-upgrade-consumers",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/upgrades.test.ts"
+    ]
+  },
+  {
+    "name": "typecheck-scoped",
+    "nonpassingBaseline": true,
+    "argv": [
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/node_modules/.bin/tsc",
+      "-p",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/typecheck-scoped.config.json",
+      "--pretty",
+      "false"
+    ]
+  }
+]

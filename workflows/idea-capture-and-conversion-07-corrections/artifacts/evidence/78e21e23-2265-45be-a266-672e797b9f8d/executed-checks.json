@@ -1,0 +1,258 @@
+[
+  {
+    "name": "contention",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/artifact-contention.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 0,
+    "started": "2026-12-30T23:07:14.394Z",
+    "finished": "2026-12-30T23:07:21.279Z",
+    "ref": "contention.log"
+  },
+  {
+    "name": "coverage-required",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+      "--test-name-pattern",
+      "selected coverage upgrades|questioned coverage"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 0,
+    "started": "2026-12-30T23:07:14.400Z",
+    "finished": "2026-12-30T23:07:38.182Z",
+    "ref": "coverage-required.log"
+  },
+  {
+    "name": "explorations-consumers",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 0,
+    "started": "2026-12-30T23:07:38.182Z",
+    "finished": "2026-12-30T23:07:43.088Z",
+    "ref": "explorations-consumers.log"
+  },
+  {
+    "name": "record-upgrade-consumers",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-upgrade.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 0,
+    "started": "2026-12-30T23:07:43.088Z",
+    "finished": "2026-12-30T23:07:44.254Z",
+    "ref": "record-upgrade-consumers.log"
+  },
+  {
+    "name": "grilling-consumers",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 0,
+    "started": "2026-12-30T23:07:44.254Z",
+    "finished": "2026-12-30T23:07:58.776Z",
+    "ref": "grilling-consumers.log"
+  },
+  {
+    "name": "ideas-consumers",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 0,
+    "started": "2026-12-30T23:07:21.279Z",
+    "finished": "2026-12-30T23:08:12.249Z",
+    "ref": "ideas-consumers.log"
+  },
+  {
+    "name": "coverage-history",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+      "--test-name-pattern",
+      "historical coverage reads"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 0,
+    "started": "2026-12-30T23:07:58.776Z",
+    "finished": "2026-12-30T23:08:21.976Z",
+    "ref": "coverage-history.log"
+  },
+  {
+    "name": "coverage-corrections",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+      "--test-name-pattern",
+      "approved accuracy|new intent recommends|meaning changes and wording round trips|public correction CLI"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 0,
+    "started": "2026-12-30T23:08:12.249Z",
+    "finished": "2026-12-30T23:08:27.489Z",
+    "ref": "coverage-corrections.log"
+  },
+  {
+    "name": "coverage-prewrite",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+      "--test-name-pattern",
+      "all-concept gate|unresolved research still blocks|related links, unapproved"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 0,
+    "started": "2026-12-30T23:08:21.976Z",
+    "finished": "2026-12-30T23:08:29.744Z",
+    "ref": "coverage-prewrite.log"
+  },
+  {
+    "name": "coverage-publication",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+      "--test-name-pattern",
+      "required publication through a shared-store alias"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 0,
+    "started": "2026-12-30T23:08:29.744Z",
+    "finished": "2026-12-30T23:08:37.104Z",
+    "ref": "coverage-publication.log"
+  },
+  {
+    "name": "shared-upgrade-consumers",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/upgrades.test.ts"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 0,
+    "started": "2026-12-30T23:08:37.104Z",
+    "finished": "2026-12-30T23:08:42.997Z",
+    "ref": "shared-upgrade-consumers.log"
+  },
+  {
+    "name": "coverage-locks",
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+      "--test-name-pattern",
+      "lock cleanup failure preserves"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 0,
+    "started": "2026-12-30T23:08:27.489Z",
+    "finished": "2026-12-30T23:08:44.105Z",
+    "ref": "coverage-locks.log"
+  },
+  {
+    "name": "typecheck-scoped",
+    "nonpassingBaseline": true,
+    "argv": [
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/node_modules/.bin/tsc",
+      "-p",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/typecheck-scoped.config.json",
+      "--pretty",
+      "false"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 2,
+    "started": "2026-12-30T23:08:42.998Z",
+    "finished": "2026-12-30T23:08:45.138Z",
+    "ref": "typecheck-scoped.log"
+  }
+]

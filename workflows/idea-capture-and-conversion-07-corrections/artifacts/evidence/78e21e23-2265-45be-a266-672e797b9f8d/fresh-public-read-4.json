@@ -1,0 +1,376 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "coverage": {
+    "concepts": [
+      {
+        "checked": true,
+        "destinations": [
+          {
+            "content_sha256": "9d6741afb6b04f2aead8005e95317ce551ea37a7f5e595bbb2b6b7694a466051",
+            "id": "retained-interview-notes",
+            "kind": "initiative",
+            "ref": "tracker/initiatives/retained-interview-notes/index.md",
+            "sha256": "bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a"
+          }
+        ],
+        "id": "retention"
+      },
+      {
+        "checked": true,
+        "destinations": [
+          {
+            "id": "retained-interview-notes",
+            "kind": "initiative",
+            "ref": "tracker/initiatives/retained-interview-notes/index.md",
+            "sha256": "bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a"
+          }
+        ],
+        "id": "reopening"
+      }
+    ],
+    "counts": {
+      "covered": 2,
+      "total": 2
+    },
+    "status": "done"
+  },
+  "ideas": [
+    {
+      "counts": {
+        "covered": 2,
+        "total": 2
+      },
+      "coverage": {
+        "concepts": [
+          {
+            "checked": true,
+            "destinations": [
+              {
+                "content_sha256": "9d6741afb6b04f2aead8005e95317ce551ea37a7f5e595bbb2b6b7694a466051",
+                "id": "retained-interview-notes",
+                "kind": "initiative",
+                "ref": "tracker/initiatives/retained-interview-notes/index.md",
+                "sha256": "bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a"
+              }
+            ],
+            "id": "retention"
+          },
+          {
+            "checked": true,
+            "destinations": [
+              {
+                "id": "retained-interview-notes",
+                "kind": "initiative",
+                "ref": "tracker/initiatives/retained-interview-notes/index.md",
+                "sha256": "bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a"
+              }
+            ],
+            "id": "reopening"
+          }
+        ],
+        "counts": {
+          "covered": 2,
+          "total": 2
+        },
+        "status": "done"
+      },
+      "id": "manual-notes",
+      "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/correction-real.y9kXjF/fixture/tracker/ideas/manual-notes.md",
+      "record": {
+        "concepts": [
+          {
+            "checked": true,
+            "evidence_links": [
+              {
+                "exploration_id": "retention-research",
+                "grilling_results": [
+                  {
+                    "exploration_id": "retention-confirmed-4",
+                    "ref": "tracker/explorations/manual-notes/retention-confirmed-4.md"
+                  },
+                  {
+                    "exploration_id": "correction-retention-confirmed-8543ec0f",
+                    "ref": "tracker/explorations/manual-notes/correction-retention-confirmed-8543ec0f.md"
+                  },
+                  {
+                    "exploration_id": "meaning-retention-4941-3",
+                    "ref": "tracker/explorations/manual-notes/meaning-retention-4941-3.md"
+                  }
+                ],
+                "label": "CLARIFIED",
+                "ref": "tracker/explorations/manual-notes/retention-research.md"
+              }
+            ],
+            "grilling_confirmations": [
+              {
+                "exploration_id": "retention-confirmed-4",
+                "meaning": "8d1d380e63c92009f5de8f2c8c68a826796ec3316908003f2ed5e4b797f9d6a8",
+                "ref": "tracker/explorations/manual-notes/retention-confirmed-4.md",
+                "sha256": "2789409473cd6f67a7a647f23622d7fc19f6d265e7836d60e15c6519d506ea3d"
+              },
+              {
+                "exploration_id": "correction-retention-confirmed-8543ec0f",
+                "meaning": "54a6200b7fcc06a1560d5666081b38243fa7e82d3b24a5f28e2119ec0995088f",
+                "ref": "tracker/explorations/manual-notes/correction-retention-confirmed-8543ec0f.md",
+                "sha256": "6a9c1cbc2d69bdaf13f5c2edb09d74bb9860a0971cb0d60bede956ef4f8395b5"
+              },
+              {
+                "exploration_id": "meaning-retention-4941-3",
+                "meaning": "042ec7f17300ecc233110eccfb8b6ab93cef22df4d6666a756d7ae5d59bff82e",
+                "ref": "tracker/explorations/manual-notes/meaning-retention-4941-3.md",
+                "sha256": "a969df359db2470daff98102b0cabcb2a22a97bacf9bb09b637708e675dfc768"
+              }
+            ],
+            "id": "retention",
+            "meaning_revision": "1bb2f6ae-15b6-4d52-8d5d-46b08894a39c",
+            "text": "Keep interview notes for at least 30 days; this concept sets no maximum retention or deletion requirement"
+          },
+          {
+            "checked": true,
+            "grilling_confirmations": [
+              {
+                "exploration_id": "reopening-confirmed-4",
+                "meaning": "fe22217cc8372cd421628fc29f7c79a668e2e358304a7eef21ecedbc8086ba5d",
+                "ref": "tracker/explorations/manual-notes/reopening-confirmed-4.md",
+                "sha256": "14f25a838f61b806b6a497879a12dc61b95332d566b09329e8687908593cfce6"
+              }
+            ],
+            "id": "reopening",
+            "text": "Reopen notes in a later session"
+          }
+        ],
+        "conversion": {
+          "proposals": [
+            {
+              "confirmation": {
+                "answer": {
+                  "source": "operator-answer:functions.ask:coverage_decision:353ec8e1-2516-4cc2-89e5-f8787dc057e8:proposal-63e8cbc7-0faa-44f0-af81-c614be5b52f6",
+                  "text": "Yes, I confirm this exact initiative covers both retention and reopening in proposal 63e8cbc7-0faa-44f0-af81-c614be5b52f6."
+                },
+                "approved": true,
+                "question": "Does this exact initiative cover both concepts in proposal 63e8cbc7-0faa-44f0-af81-c614be5b52f6?"
+              },
+              "id": "63e8cbc7-0faa-44f0-af81-c614be5b52f6",
+              "mappings": [
+                {
+                  "concept_id": "retention",
+                  "destinations": [
+                    {
+                      "id": "retained-interview-notes",
+                      "kind": "initiative",
+                      "ref": "tracker/initiatives/retained-interview-notes/index.md",
+                      "sha256": "bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a"
+                    }
+                  ],
+                  "explanation": "The initiative requires indefinite retention of interview notes and prohibits deleting them, including after verification. It preserves the genuine operator conclusion: never delete notes.",
+                  "meaning": "8d1d380e63c92009f5de8f2c8c68a826796ec3316908003f2ed5e4b797f9d6a8"
+                },
+                {
+                  "concept_id": "reopening",
+                  "destinations": [
+                    {
+                      "id": "retained-interview-notes",
+                      "kind": "initiative",
+                      "ref": "tracker/initiatives/retained-interview-notes/index.md",
+                      "sha256": "bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a"
+                    }
+                  ],
+                  "explanation": "The initiative requires reopening notes in a later session through the saved canonical idea reference and its linked interview records, as the operator confirmed.",
+                  "meaning": "fe22217cc8372cd421628fc29f7c79a668e2e358304a7eef21ecedbc8086ba5d"
+                }
+              ]
+            },
+            {
+              "confirmation": {
+                "answer": {
+                  "source": "operator-answer:functions.ask:coverage_confirmation:8543ec0f-2784-4d90-90b6-ba10d02f203f:7bb5a5e8-84bd-441a-92dd-fd9516145847",
+                  "text": "confirm"
+                },
+                "approved": true,
+                "question": "Do you confirm that proposal 7bb5a5e8-84bd-441a-92dd-fd9516145847 maps the current retention concept to tracker/initiatives/retained-interview-notes/index.md and that this unchanged initiative covers indefinite retention with no deletion?"
+              },
+              "id": "7bb5a5e8-84bd-441a-92dd-fd9516145847",
+              "mappings": [
+                {
+                  "concept_id": "retention",
+                  "destinations": [
+                    {
+                      "content_sha256": "9d6741afb6b04f2aead8005e95317ce551ea37a7f5e595bbb2b6b7694a466051",
+                      "id": "retained-interview-notes",
+                      "kind": "initiative",
+                      "ref": "tracker/initiatives/retained-interview-notes/index.md",
+                      "sha256": "bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a"
+                    }
+                  ],
+                  "explanation": "The unchanged initiative Solution and User Stories 1 and 2 require indefinite retention and no automatic deletion, including after verification. They cover the current newly confirmed retention conclusion. Only retention is being reconfirmed; reopening retains its original valid mapping and interview.",
+                  "meaning": "54a6200b7fcc06a1560d5666081b38243fa7e82d3b24a5f28e2119ec0995088f"
+                }
+              ]
+            },
+            {
+              "confirmation": {
+                "answer": {
+                  "source": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-current-coverage-answer.json",
+                  "text": "Yes, the unchanged retained-interview-notes initiative covers the current retention concept in this exact proposal"
+                },
+                "approved": true,
+                "question": "Approve coverage proposal a9b4e025-204b-43fc-b75c-44b2275d9e9e: [{\"concept_id\":\"retention\",\"meaning\":\"042ec7f17300ecc233110eccfb8b6ab93cef22df4d6666a756d7ae5d59bff82e\",\"destinations\":[{\"kind\":\"initiative\",\"id\":\"retained-interview-notes\",\"ref\":\"tracker/initiatives/retained-interview-notes/index.md\",\"sha256\":\"bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a\",\"content_sha256\":\"9d6741afb6b04f2aead8005e95317ce551ea37a7f5e595bbb2b6b7694a466051\"}],\"explanation\":\"The unchanged initiative explicitly retains interview notes indefinitely and never deletes them. Indefinite retention satisfies the newly approved minimum of 30 days; this concept permits indefinite retention and imposes no maximum or deletion feature. This mapping does not assert a deletion schedule or revise the destination. Reopening retains its existing independent coverage.\"}]?"
+              },
+              "id": "a9b4e025-204b-43fc-b75c-44b2275d9e9e",
+              "mappings": [
+                {
+                  "concept_id": "retention",
+                  "destinations": [
+                    {
+                      "content_sha256": "9d6741afb6b04f2aead8005e95317ce551ea37a7f5e595bbb2b6b7694a466051",
+                      "id": "retained-interview-notes",
+                      "kind": "initiative",
+                      "ref": "tracker/initiatives/retained-interview-notes/index.md",
+                      "sha256": "bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a"
+                    }
+                  ],
+                  "explanation": "The unchanged initiative explicitly retains interview notes indefinitely and never deletes them. Indefinite retention satisfies the newly approved minimum of 30 days; this concept permits indefinite retention and imposes no maximum or deletion feature. This mapping does not assert a deletion schedule or revise the destination. Reopening retains its existing independent coverage.",
+                  "meaning": "042ec7f17300ecc233110eccfb8b6ab93cef22df4d6666a756d7ae5d59bff82e"
+                }
+              ],
+              "question": "Approve coverage proposal a9b4e025-204b-43fc-b75c-44b2275d9e9e: [{\"concept_id\":\"retention\",\"meaning\":\"042ec7f17300ecc233110eccfb8b6ab93cef22df4d6666a756d7ae5d59bff82e\",\"destinations\":[{\"kind\":\"initiative\",\"id\":\"retained-interview-notes\",\"ref\":\"tracker/initiatives/retained-interview-notes/index.md\",\"sha256\":\"bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a\",\"content_sha256\":\"9d6741afb6b04f2aead8005e95317ce551ea37a7f5e595bbb2b6b7694a466051\"}],\"explanation\":\"The unchanged initiative explicitly retains interview notes indefinitely and never deletes them. Indefinite retention satisfies the newly approved minimum of 30 days; this concept permits indefinite retention and imposes no maximum or deletion feature. This mapping does not assert a deletion schedule or revise the destination. Reopening retains its existing independent coverage.\"}]?"
+            }
+          ],
+          "schemaVersion": "tracker-coverage/v3"
+        },
+        "corrections": {
+          "proposals": [
+            {
+              "analysis": {
+                "adjustment": "Clarify retention wording: Keep interview notes indefinitely; never delete them.",
+                "classification": "accuracy",
+                "intent_comparison": "The original sentence says temporary interview notes. The genuine confirmed retention interview states never delete notes, and the confirmed initiative already requires indefinite retention with no deletion. This correction states that existing confirmed intent more accurately. It adds no outcome and changes neither meaning nor confirmed coverage. Reopening is unaffected."
+              },
+              "basis_sha256": "37b4474599e6b887ccbd088004fdb87e7d4d10b651b50e50e067901ad7ea7b68",
+              "changes": [
+                {
+                  "after": {
+                    "revision": null,
+                    "text": "Keep interview notes indefinitely; never delete them"
+                  },
+                  "before": {
+                    "revision": null,
+                    "text": "Keep temporary interview notes"
+                  },
+                  "concept_id": "retention",
+                  "coverage_changed": false,
+                  "explanation": "The retained retention-confirmed-4 conclusion and retained-interview-notes Solution already require indefinite retention and no deletion. Preserve the current retention grilling, clarified research, destination mapping, and done 2/2 status. Do not change reopening.",
+                  "meaning_changed": false
+                }
+              ],
+              "confirmation": {
+                "answer": {
+                  "source": "operator-answer:functions.ask:decision:8543ec0f-2784-4d90-90b6-ba10d02f203f:accuracy:0d6fe21c-7514-453b-80e6-88960e64c08d",
+                  "text": "approve"
+                },
+                "approved": true,
+                "question": "Approve correction 0d6fe21c-7514-453b-80e6-88960e64c08d: {\"analysis\":{\"adjustment\":\"Clarify retention wording: Keep interview notes indefinitely; never delete them.\",\"intent_comparison\":\"The original sentence says temporary interview notes. The genuine confirmed retention interview states never delete notes, and the confirmed initiative already requires indefinite retention with no deletion. This correction states that existing confirmed intent more accurately. It adds no outcome and changes neither meaning nor confirmed coverage. Reopening is unaffected.\",\"classification\":\"accuracy\"},\"changes\":[{\"concept_id\":\"retention\",\"before\":{\"text\":\"Keep temporary interview notes\",\"revision\":null},\"after\":{\"text\":\"Keep interview notes indefinitely; never delete them\",\"revision\":null},\"meaning_changed\":false,\"coverage_changed\":false,\"explanation\":\"The retained retention-confirmed-4 conclusion and retained-interview-notes Solution already require indefinite retention and no deletion. Preserve the current retention grilling, clarified research, destination mapping, and done 2/2 status. Do not change reopening.\"}]}? Unchanged meaning and coverage retain current confirmations; changed meaning or questioned coverage require new grilling and coverage for only those IDs."
+              },
+              "id": "0d6fe21c-7514-453b-80e6-88960e64c08d",
+              "question": "Approve correction 0d6fe21c-7514-453b-80e6-88960e64c08d: {\"analysis\":{\"adjustment\":\"Clarify retention wording: Keep interview notes indefinitely; never delete them.\",\"intent_comparison\":\"The original sentence says temporary interview notes. The genuine confirmed retention interview states never delete notes, and the confirmed initiative already requires indefinite retention with no deletion. This correction states that existing confirmed intent more accurately. It adds no outcome and changes neither meaning nor confirmed coverage. Reopening is unaffected.\",\"classification\":\"accuracy\"},\"changes\":[{\"concept_id\":\"retention\",\"before\":{\"text\":\"Keep temporary interview notes\",\"revision\":null},\"after\":{\"text\":\"Keep interview notes indefinitely; never delete them\",\"revision\":null},\"meaning_changed\":false,\"coverage_changed\":false,\"explanation\":\"The retained retention-confirmed-4 conclusion and retained-interview-notes Solution already require indefinite retention and no deletion. Preserve the current retention grilling, clarified research, destination mapping, and done 2/2 status. Do not change reopening.\"}]}? Unchanged meaning and coverage retain current confirmations; changed meaning or questioned coverage require new grilling and coverage for only those IDs."
+            },
+            {
+              "analysis": {
+                "adjustment": "Reopen only retention to question and reconfirm its current initiative coverage, without changing its wording or desired outcome.",
+                "classification": "changed-meaning",
+                "intent_comparison": "The original idea and confirmed current intent require retaining notes indefinitely and reopening them later. This adjustment challenges whether the existing initiative still covers retention, not reopening. Wording and intended retention remain unchanged, but current retention grilling and coverage must be obtained again under the scoped correction rule. It adds no new desired outcome and authorizes no destination edits."
+              },
+              "basis_sha256": "fd4ab5c09987695518092b8fa621b2cf46a3cc1c5f23c3a635dcacb9e3ce5275",
+              "changes": [
+                {
+                  "after": {
+                    "revision": "c9739067-5d54-484a-ba4a-aa9e34f39a92",
+                    "text": "Keep interview notes indefinitely; never delete them"
+                  },
+                  "before": {
+                    "revision": null,
+                    "text": "Keep interview notes indefinitely; never delete them"
+                  },
+                  "concept_id": "retention",
+                  "coverage_changed": true,
+                  "explanation": "Question only the confirmed coverage of retention. Reopen retention for a new current interview and explicit coverage confirmation. Keep reopening and its existing evidence valid; preserve all old confirmations, records and links as history. Expected status open with 1/2 covered until current retention grilling and coverage are confirmed.",
+                  "meaning_changed": false
+                }
+              ],
+              "confirmation": {
+                "answer": {
+                  "source": "operator-answer:functions.ask:decision:8543ec0f-2784-4d90-90b6-ba10d02f203f:coverage-challenge:a45ff863-bce8-4657-8b35-1ec2f458fc4b",
+                  "text": "approve"
+                },
+                "approved": true,
+                "question": "Approve correction a45ff863-bce8-4657-8b35-1ec2f458fc4b: {\"analysis\":{\"adjustment\":\"Reopen only retention to question and reconfirm its current initiative coverage, without changing its wording or desired outcome.\",\"intent_comparison\":\"The original idea and confirmed current intent require retaining notes indefinitely and reopening them later. This adjustment challenges whether the existing initiative still covers retention, not reopening. Wording and intended retention remain unchanged, but current retention grilling and coverage must be obtained again under the scoped correction rule. It adds no new desired outcome and authorizes no destination edits.\",\"classification\":\"changed-meaning\"},\"changes\":[{\"concept_id\":\"retention\",\"before\":{\"text\":\"Keep interview notes indefinitely; never delete them\",\"revision\":null},\"after\":{\"text\":\"Keep interview notes indefinitely; never delete them\",\"revision\":\"c9739067-5d54-484a-ba4a-aa9e34f39a92\"},\"meaning_changed\":false,\"coverage_changed\":true,\"explanation\":\"Question only the confirmed coverage of retention. Reopen retention for a new current interview and explicit coverage confirmation. Keep reopening and its existing evidence valid; preserve all old confirmations, records and links as history. Expected status open with 1/2 covered until current retention grilling and coverage are confirmed.\"}]}? Unchanged meaning and coverage retain current confirmations; changed meaning or questioned coverage require new grilling and coverage for only those IDs."
+              },
+              "id": "a45ff863-bce8-4657-8b35-1ec2f458fc4b",
+              "question": "Approve correction a45ff863-bce8-4657-8b35-1ec2f458fc4b: {\"analysis\":{\"adjustment\":\"Reopen only retention to question and reconfirm its current initiative coverage, without changing its wording or desired outcome.\",\"intent_comparison\":\"The original idea and confirmed current intent require retaining notes indefinitely and reopening them later. This adjustment challenges whether the existing initiative still covers retention, not reopening. Wording and intended retention remain unchanged, but current retention grilling and coverage must be obtained again under the scoped correction rule. It adds no new desired outcome and authorizes no destination edits.\",\"classification\":\"changed-meaning\"},\"changes\":[{\"concept_id\":\"retention\",\"before\":{\"text\":\"Keep interview notes indefinitely; never delete them\",\"revision\":null},\"after\":{\"text\":\"Keep interview notes indefinitely; never delete them\",\"revision\":\"c9739067-5d54-484a-ba4a-aa9e34f39a92\"},\"meaning_changed\":false,\"coverage_changed\":true,\"explanation\":\"Question only the confirmed coverage of retention. Reopen retention for a new current interview and explicit coverage confirmation. Keep reopening and its existing evidence valid; preserve all old confirmations, records and links as history. Expected status open with 1/2 covered until current retention grilling and coverage are confirmed.\"}]}? Unchanged meaning and coverage retain current confirmations; changed meaning or questioned coverage require new grilling and coverage for only those IDs."
+            },
+            {
+              "analysis": {
+                "adjustment": "Controlled acceptance example: replace the absolute never-delete retention definition with an explicit 30-day minimum, without a maximum or deletion requirement.",
+                "classification": "changed-meaning",
+                "intent_comparison": "The original sentence asks to keep temporary interview notes and reopen them later. The confirmed retention concept currently requires indefinite retention and never deleting notes. A finite minimum changes that definition, but adds no search, deletion capability, or separate desired outcome. This proposal is only for the existing sandbox; it does not assert the operator wants this policy elsewhere. New desired capabilities would instead receive a new-idea recommendation without capture."
+              },
+              "basis_sha256": "8674901c24f930e406335067a7159b44b32f17d270d9ed47dcdd9db6c41e6132",
+              "changes": [
+                {
+                  "after": {
+                    "revision": "1bb2f6ae-15b6-4d52-8d5d-46b08894a39c",
+                    "text": "Keep interview notes for at least 30 days; this concept sets no maximum retention or deletion requirement"
+                  },
+                  "before": {
+                    "revision": "c9739067-5d54-484a-ba4a-aa9e34f39a92",
+                    "text": "Keep interview notes indefinitely; never delete them"
+                  },
+                  "concept_id": "retention",
+                  "coverage_changed": false,
+                  "explanation": "Replace the indefinite never-delete definition with a minimum of 30 days and no upper-bound requirement. Reopen retention for a new interview and coverage approval. Keep reopening and all prior records unchanged. The existing indefinite-retention specification is stronger than this proposed minimum; its suitability still requires fresh explicit coverage consent.",
+                  "meaning_changed": true
+                }
+              ],
+              "confirmation": {
+                "answer": {
+                  "source": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-meaning-approval-answer.json",
+                  "text": "Approve this exact controlled sandbox correction"
+                },
+                "approved": true,
+                "question": "Approve correction bcd7e657-6991-470d-ab4d-e7f436f46624: {\"analysis\":{\"adjustment\":\"Controlled acceptance example: replace the absolute never-delete retention definition with an explicit 30-day minimum, without a maximum or deletion requirement.\",\"intent_comparison\":\"The original sentence asks to keep temporary interview notes and reopen them later. The confirmed retention concept currently requires indefinite retention and never deleting notes. A finite minimum changes that definition, but adds no search, deletion capability, or separate desired outcome. This proposal is only for the existing sandbox; it does not assert the operator wants this policy elsewhere. New desired capabilities would instead receive a new-idea recommendation without capture.\",\"classification\":\"changed-meaning\"},\"changes\":[{\"concept_id\":\"retention\",\"before\":{\"text\":\"Keep interview notes indefinitely; never delete them\",\"revision\":\"c9739067-5d54-484a-ba4a-aa9e34f39a92\"},\"after\":{\"text\":\"Keep interview notes for at least 30 days; this concept sets no maximum retention or deletion requirement\",\"revision\":\"1bb2f6ae-15b6-4d52-8d5d-46b08894a39c\"},\"meaning_changed\":true,\"coverage_changed\":false,\"explanation\":\"Replace the indefinite never-delete definition with a minimum of 30 days and no upper-bound requirement. Reopen retention for a new interview and coverage approval. Keep reopening and all prior records unchanged. The existing indefinite-retention specification is stronger than this proposed minimum; its suitability still requires fresh explicit coverage consent.\"}]}? Unchanged meaning and coverage retain current confirmations; changed meaning or questioned coverage require new grilling and coverage for only those IDs."
+              },
+              "id": "bcd7e657-6991-470d-ab4d-e7f436f46624",
+              "question": "Approve correction bcd7e657-6991-470d-ab4d-e7f436f46624: {\"analysis\":{\"adjustment\":\"Controlled acceptance example: replace the absolute never-delete retention definition with an explicit 30-day minimum, without a maximum or deletion requirement.\",\"intent_comparison\":\"The original sentence asks to keep temporary interview notes and reopen them later. The confirmed retention concept currently requires indefinite retention and never deleting notes. A finite minimum changes that definition, but adds no search, deletion capability, or separate desired outcome. This proposal is only for the existing sandbox; it does not assert the operator wants this policy elsewhere. New desired capabilities would instead receive a new-idea recommendation without capture.\",\"classification\":\"changed-meaning\"},\"changes\":[{\"concept_id\":\"retention\",\"before\":{\"text\":\"Keep interview notes indefinitely; never delete them\",\"revision\":\"c9739067-5d54-484a-ba4a-aa9e34f39a92\"},\"after\":{\"text\":\"Keep interview notes for at least 30 days; this concept sets no maximum retention or deletion requirement\",\"revision\":\"1bb2f6ae-15b6-4d52-8d5d-46b08894a39c\"},\"meaning_changed\":true,\"coverage_changed\":false,\"explanation\":\"Replace the indefinite never-delete definition with a minimum of 30 days and no upper-bound requirement. Reopen retention for a new interview and coverage approval. Keep reopening and all prior records unchanged. The existing indefinite-retention specification is stronger than this proposed minimum; its suitability still requires fresh explicit coverage consent.\"}]}? Unchanged meaning and coverage retain current confirmations; changed meaning or questioned coverage require new grilling and coverage for only those IDs."
+            }
+          ],
+          "schemaVersion": "tracker-corrections/v1"
+        },
+        "expansion": "Keep temporary interview notes. Reopen them in a later session.",
+        "id": "manual-notes",
+        "original": "Keep temporary interview notes and reopen them in a later session.",
+        "relationships": [],
+        "repository": "github.com/grilling-smoke/notes",
+        "schemaVersion": "tracker-idea/v1",
+        "status": "done",
+        "suggestions": [],
+        "title": "Temporary interview notes"
+      },
+      "ref": "tracker/ideas/manual-notes.md",
+      "sha256": "abac42f7f2b76d5c25c132d761078bd5568fadda315af42b62d0e2f3a1725e25",
+      "source": "---\nschemaVersion: tracker-idea/v1\nid: manual-notes\ntitle: Temporary interview notes\noriginal: Keep temporary interview notes and reopen them in a later session.\nexpansion: Keep temporary interview notes. Reopen them in a later session.\nconcepts:\n  - id: retention\n    text: Keep interview notes for at least 30 days; this concept sets no maximum\n      retention or deletion requirement\n    evidence_links:\n      - label: CLARIFIED\n        ref: tracker/explorations/manual-notes/retention-research.md\n        exploration_id: retention-research\n        grilling_results:\n          - ref: tracker/explorations/manual-notes/retention-confirmed-4.md\n            exploration_id: retention-confirmed-4\n          - ref: tracker/explorations/manual-notes/correction-retention-confirmed-8543ec0f.md\n            exploration_id: correction-retention-confirmed-8543ec0f\n          - ref: tracker/explorations/manual-notes/meaning-retention-4941-3.md\n            exploration_id: meaning-retention-4941-3\n    grilling_confirmations:\n      - ref: tracker/explorations/manual-notes/retention-confirmed-4.md\n        exploration_id: retention-confirmed-4\n        sha256: 2789409473cd6f67a7a647f23622d7fc19f6d265e7836d60e15c6519d506ea3d\n        meaning: 8d1d380e63c92009f5de8f2c8c68a826796ec3316908003f2ed5e4b797f9d6a8\n      - ref: tracker/explorations/manual-notes/correction-retention-confirmed-8543ec0f.md\n        exploration_id: correction-retention-confirmed-8543ec0f\n        sha256: 6a9c1cbc2d69bdaf13f5c2edb09d74bb9860a0971cb0d60bede956ef4f8395b5\n        meaning: 54a6200b7fcc06a1560d5666081b38243fa7e82d3b24a5f28e2119ec0995088f\n      - ref: tracker/explorations/manual-notes/meaning-retention-4941-3.md\n        exploration_id: meaning-retention-4941-3\n        sha256: a969df359db2470daff98102b0cabcb2a22a97bacf9bb09b637708e675dfc768\n        meaning: 042ec7f17300ecc233110eccfb8b6ab93cef22df4d6666a756d7ae5d59bff82e\n    meaning_revision: 1bb2f6ae-15b6-4d52-8d5d-46b08894a39c\n  - id: reopening\n    text: Reopen notes in a later session\n    grilling_confirmations:\n      - ref: tracker/explorations/manual-notes/reopening-confirmed-4.md\n        exploration_id: reopening-confirmed-4\n        sha256: 14f25a838f61b806b6a497879a12dc61b95332d566b09329e8687908593cfce6\n        meaning: fe22217cc8372cd421628fc29f7c79a668e2e358304a7eef21ecedbc8086ba5d\nsuggestions: []\nrelationships: []\nrepository: github.com/grilling-smoke/notes\nstatus: open\nconversion:\n  schemaVersion: tracker-coverage/v3\n  proposals:\n    - id: 63e8cbc7-0faa-44f0-af81-c614be5b52f6\n      mappings:\n        - concept_id: retention\n          meaning: 8d1d380e63c92009f5de8f2c8c68a826796ec3316908003f2ed5e4b797f9d6a8\n          destinations:\n            - kind: initiative\n              id: retained-interview-notes\n              ref: tracker/initiatives/retained-interview-notes/index.md\n              sha256: bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a\n          explanation: \"The initiative requires indefinite retention of interview notes\n            and prohibits deleting them, including after verification. It\n            preserves the genuine operator conclusion: never delete notes.\"\n        - concept_id: reopening\n          meaning: fe22217cc8372cd421628fc29f7c79a668e2e358304a7eef21ecedbc8086ba5d\n          destinations:\n            - kind: initiative\n              id: retained-interview-notes\n              ref: tracker/initiatives/retained-interview-notes/index.md\n              sha256: bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a\n          explanation: The initiative requires reopening notes in a later session through\n            the saved canonical idea reference and its linked interview records,\n            as the operator confirmed.\n      confirmation:\n        approved: true\n        question: Does this exact initiative cover both concepts in proposal\n          63e8cbc7-0faa-44f0-af81-c614be5b52f6?\n        answer:\n          text: Yes, I confirm this exact initiative covers both retention and reopening\n            in proposal 63e8cbc7-0faa-44f0-af81-c614be5b52f6.\n          source: operator-answer:functions.ask:coverage_decision:353ec8e1-2516-4cc2-89e5-f8787dc057e8:proposal-63e8cbc7-0faa-44f0-af81-c614be5b52f6\n    - id: 7bb5a5e8-84bd-441a-92dd-fd9516145847\n      mappings:\n        - concept_id: retention\n          meaning: 54a6200b7fcc06a1560d5666081b38243fa7e82d3b24a5f28e2119ec0995088f\n          destinations:\n            - kind: initiative\n              id: retained-interview-notes\n              ref: tracker/initiatives/retained-interview-notes/index.md\n              sha256: bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a\n              content_sha256: 9d6741afb6b04f2aead8005e95317ce551ea37a7f5e595bbb2b6b7694a466051\n          explanation: The unchanged initiative Solution and User Stories 1 and 2 require\n            indefinite retention and no automatic deletion, including after\n            verification. They cover the current newly confirmed retention\n            conclusion. Only retention is being reconfirmed; reopening retains\n            its original valid mapping and interview.\n      confirmation:\n        approved: true\n        question: Do you confirm that proposal 7bb5a5e8-84bd-441a-92dd-fd9516145847 maps\n          the current retention concept to\n          tracker/initiatives/retained-interview-notes/index.md and that this\n          unchanged initiative covers indefinite retention with no deletion?\n        answer:\n          text: confirm\n          source: operator-answer:functions.ask:coverage_confirmation:8543ec0f-2784-4d90-90b6-ba10d02f203f:7bb5a5e8-84bd-441a-92dd-fd9516145847\n    - id: a9b4e025-204b-43fc-b75c-44b2275d9e9e\n      mappings:\n        - concept_id: retention\n          meaning: 042ec7f17300ecc233110eccfb8b6ab93cef22df4d6666a756d7ae5d59bff82e\n          destinations:\n            - kind: initiative\n              id: retained-interview-notes\n              ref: tracker/initiatives/retained-interview-notes/index.md\n              sha256: bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a\n              content_sha256: 9d6741afb6b04f2aead8005e95317ce551ea37a7f5e595bbb2b6b7694a466051\n          explanation: The unchanged initiative explicitly retains interview notes\n            indefinitely and never deletes them. Indefinite retention satisfies\n            the newly approved minimum of 30 days; this concept permits\n            indefinite retention and imposes no maximum or deletion feature.\n            This mapping does not assert a deletion schedule or revise the\n            destination. Reopening retains its existing independent coverage.\n      question: 'Approve coverage proposal a9b4e025-204b-43fc-b75c-44b2275d9e9e:\n        [{\"concept_id\":\"retention\",\"meaning\":\"042ec7f17300ecc233110eccfb8b6ab93cef22df4d6666a756d7ae5d59bff82e\",\"destinations\":[{\"kind\":\"initiative\",\"id\":\"retained-interview-notes\",\"ref\":\"tracker/initiatives/retained-interview-notes/index.md\",\"sha256\":\"bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a\",\"content_sha256\":\"9d6741afb6b04f2aead8005e95317ce551ea37a7f5e595bbb2b6b7694a466051\"}],\"explanation\":\"The\n        unchanged initiative explicitly retains interview notes indefinitely and\n        never deletes them. Indefinite retention satisfies the newly approved\n        minimum of 30 days; this concept permits indefinite retention and\n        imposes no maximum or deletion feature. This mapping does not assert a\n        deletion schedule or revise the destination. Reopening retains its\n        existing independent coverage.\"}]?'\n      confirmation:\n        approved: true\n        question: 'Approve coverage proposal a9b4e025-204b-43fc-b75c-44b2275d9e9e:\n          [{\"concept_id\":\"retention\",\"meaning\":\"042ec7f17300ecc233110eccfb8b6ab93cef22df4d6666a756d7ae5d59bff82e\",\"destinations\":[{\"kind\":\"initiative\",\"id\":\"retained-interview-notes\",\"ref\":\"tracker/initiatives/retained-interview-notes/index.md\",\"sha256\":\"bcf12bbd288f467a1e42fb34f29f381689ed9c2fe5f2c469aecc0f71243f2d7a\",\"content_sha256\":\"9d6741afb6b04f2aead8005e95317ce551ea37a7f5e595bbb2b6b7694a466051\"}],\"explanation\":\"The\n          unchanged initiative explicitly retains interview notes indefinitely\n          and never deletes them. Indefinite retention satisfies the newly\n          approved minimum of 30 days; this concept permits indefinite retention\n          and imposes no maximum or deletion feature. This mapping does not\n          assert a deletion schedule or revise the destination. Reopening\n          retains its existing independent coverage.\"}]?'\n        answer:\n          text: Yes, the unchanged retained-interview-notes initiative covers the current\n            retention concept in this exact proposal\n          source: workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-current-coverage-answer.json\ncorrections:\n  schemaVersion: tracker-corrections/v1\n  proposals:\n    - id: 0d6fe21c-7514-453b-80e6-88960e64c08d\n      basis_sha256: 37b4474599e6b887ccbd088004fdb87e7d4d10b651b50e50e067901ad7ea7b68\n      analysis:\n        adjustment: \"Clarify retention wording: Keep interview notes indefinitely; never\n          delete them.\"\n        intent_comparison: The original sentence says temporary interview notes. The\n          genuine confirmed retention interview states never delete notes, and\n          the confirmed initiative already requires indefinite retention with no\n          deletion. This correction states that existing confirmed intent more\n          accurately. It adds no outcome and changes neither meaning nor\n          confirmed coverage. Reopening is unaffected.\n        classification: accuracy\n      changes:\n        - concept_id: retention\n          before:\n            text: Keep temporary interview notes\n            revision: null\n          after:\n            text: Keep interview notes indefinitely; never delete them\n            revision: null\n          meaning_changed: false\n          coverage_changed: false\n          explanation: The retained retention-confirmed-4 conclusion and\n            retained-interview-notes Solution already require indefinite\n            retention and no deletion. Preserve the current retention grilling,\n            clarified research, destination mapping, and done 2/2 status. Do not\n            change reopening.\n      question: 'Approve correction 0d6fe21c-7514-453b-80e6-88960e64c08d:\n        {\"analysis\":{\"adjustment\":\"Clarify retention wording: Keep interview\n        notes indefinitely; never delete them.\",\"intent_comparison\":\"The\n        original sentence says temporary interview notes. The genuine confirmed\n        retention interview states never delete notes, and the confirmed\n        initiative already requires indefinite retention with no deletion. This\n        correction states that existing confirmed intent more accurately. It\n        adds no outcome and changes neither meaning nor confirmed coverage.\n        Reopening is\n        unaffected.\",\"classification\":\"accuracy\"},\"changes\":[{\"concept_id\":\"retention\",\"before\":{\"text\":\"Keep\n        temporary interview notes\",\"revision\":null},\"after\":{\"text\":\"Keep\n        interview notes indefinitely; never delete\n        them\",\"revision\":null},\"meaning_changed\":false,\"coverage_changed\":false,\"explanation\":\"The\n        retained retention-confirmed-4 conclusion and retained-interview-notes\n        Solution already require indefinite retention and no deletion. Preserve\n        the current retention grilling, clarified research, destination mapping,\n        and done 2/2 status. Do not change reopening.\"}]}? Unchanged meaning and\n        coverage retain current confirmations; changed meaning or questioned\n        coverage require new grilling and coverage for only those IDs.'\n      confirmation:\n        approved: true\n        question: 'Approve correction 0d6fe21c-7514-453b-80e6-88960e64c08d:\n          {\"analysis\":{\"adjustment\":\"Clarify retention wording: Keep interview\n          notes indefinitely; never delete them.\",\"intent_comparison\":\"The\n          original sentence says temporary interview notes. The genuine\n          confirmed retention interview states never delete notes, and the\n          confirmed initiative already requires indefinite retention with no\n          deletion. This correction states that existing confirmed intent more\n          accurately. It adds no outcome and changes neither meaning nor\n          confirmed coverage. Reopening is\n          unaffected.\",\"classification\":\"accuracy\"},\"changes\":[{\"concept_id\":\"retention\",\"before\":{\"text\":\"Keep\n          temporary interview notes\",\"revision\":null},\"after\":{\"text\":\"Keep\n          interview notes indefinitely; never delete\n          them\",\"revision\":null},\"meaning_changed\":false,\"coverage_changed\":false,\"explanation\":\"The\n          retained retention-confirmed-4 conclusion and retained-interview-notes\n          Solution already require indefinite retention and no deletion.\n          Preserve the current retention grilling, clarified research,\n          destination mapping, and done 2/2 status. Do not change\n          reopening.\"}]}? Unchanged meaning and coverage retain current\n          confirmations; changed meaning or questioned coverage require new\n          grilling and coverage for only those IDs.'\n        answer:\n          text: approve\n          source: operator-answer:functions.ask:decision:8543ec0f-2784-4d90-90b6-ba10d02f203f:accuracy:0d6fe21c-7514-453b-80e6-88960e64c08d\n    - id: a45ff863-bce8-4657-8b35-1ec2f458fc4b\n      basis_sha256: fd4ab5c09987695518092b8fa621b2cf46a3cc1c5f23c3a635dcacb9e3ce5275\n      analysis:\n        adjustment: Reopen only retention to question and reconfirm its current\n          initiative coverage, without changing its wording or desired outcome.\n        intent_comparison: The original idea and confirmed current intent require\n          retaining notes indefinitely and reopening them later. This adjustment\n          challenges whether the existing initiative still covers retention, not\n          reopening. Wording and intended retention remain unchanged, but\n          current retention grilling and coverage must be obtained again under\n          the scoped correction rule. It adds no new desired outcome and\n          authorizes no destination edits.\n        classification: changed-meaning\n      changes:\n        - concept_id: retention\n          before:\n            text: Keep interview notes indefinitely; never delete them\n            revision: null\n          after:\n            text: Keep interview notes indefinitely; never delete them\n            revision: c9739067-5d54-484a-ba4a-aa9e34f39a92\n          meaning_changed: false\n          coverage_changed: true\n          explanation: Question only the confirmed coverage of retention. Reopen retention\n            for a new current interview and explicit coverage confirmation. Keep\n            reopening and its existing evidence valid; preserve all old\n            confirmations, records and links as history. Expected status open\n            with 1/2 covered until current retention grilling and coverage are\n            confirmed.\n      question: 'Approve correction a45ff863-bce8-4657-8b35-1ec2f458fc4b:\n        {\"analysis\":{\"adjustment\":\"Reopen only retention to question and\n        reconfirm its current initiative coverage, without changing its wording\n        or desired outcome.\",\"intent_comparison\":\"The original idea and\n        confirmed current intent require retaining notes indefinitely and\n        reopening them later. This adjustment challenges whether the existing\n        initiative still covers retention, not reopening. Wording and intended\n        retention remain unchanged, but current retention grilling and coverage\n        must be obtained again under the scoped correction rule. It adds no new\n        desired outcome and authorizes no destination\n        edits.\",\"classification\":\"changed-meaning\"},\"changes\":[{\"concept_id\":\"retention\",\"before\":{\"text\":\"Keep\n        interview notes indefinitely; never delete\n        them\",\"revision\":null},\"after\":{\"text\":\"Keep interview notes\n        indefinitely; never delete\n        them\",\"revision\":\"c9739067-5d54-484a-ba4a-aa9e34f39a92\"},\"meaning_changed\":false,\"coverage_changed\":true,\"explanation\":\"Question\n        only the confirmed coverage of retention. Reopen retention for a new\n        current interview and explicit coverage confirmation. Keep reopening and\n        its existing evidence valid; preserve all old confirmations, records and\n        links as history. Expected status open with 1/2 covered until current\n        retention grilling and coverage are confirmed.\"}]}? Unchanged meaning\n        and coverage retain current confirmations; changed meaning or questioned\n        coverage require new grilling and coverage for only those IDs.'\n      confirmation:\n        approved: true\n        question: 'Approve correction a45ff863-bce8-4657-8b35-1ec2f458fc4b:\n          {\"analysis\":{\"adjustment\":\"Reopen only retention to question and\n          reconfirm its current initiative coverage, without changing its\n          wording or desired outcome.\",\"intent_comparison\":\"The original idea\n          and confirmed current intent require retaining notes indefinitely and\n          reopening them later. This adjustment challenges whether the existing\n          initiative still covers retention, not reopening. Wording and intended\n          retention remain unchanged, but current retention grilling and\n          coverage must be obtained again under the scoped correction rule. It\n          adds no new desired outcome and authorizes no destination\n          edits.\",\"classification\":\"changed-meaning\"},\"changes\":[{\"concept_id\":\"retention\",\"before\":{\"text\":\"Keep\n          interview notes indefinitely; never delete\n          them\",\"revision\":null},\"after\":{\"text\":\"Keep interview notes\n          indefinitely; never delete\n          them\",\"revision\":\"c9739067-5d54-484a-ba4a-aa9e34f39a92\"},\"meaning_changed\":false,\"coverage_changed\":true,\"explanation\":\"Question\n          only the confirmed coverage of retention. Reopen retention for a new\n          current interview and explicit coverage confirmation. Keep reopening\n          and its existing evidence valid; preserve all old confirmations,\n          records and links as history. Expected status open with 1/2 covered\n          until current retention grilling and coverage are confirmed.\"}]}?\n          Unchanged meaning and coverage retain current confirmations; changed\n          meaning or questioned coverage require new grilling and coverage for\n          only those IDs.'\n        answer:\n          text: approve\n          source: operator-answer:functions.ask:decision:8543ec0f-2784-4d90-90b6-ba10d02f203f:coverage-challenge:a45ff863-bce8-4657-8b35-1ec2f458fc4b\n    - id: bcd7e657-6991-470d-ab4d-e7f436f46624\n      basis_sha256: 8674901c24f930e406335067a7159b44b32f17d270d9ed47dcdd9db6c41e6132\n      analysis:\n        adjustment: \"Controlled acceptance example: replace the absolute never-delete\n          retention definition with an explicit 30-day minimum, without a\n          maximum or deletion requirement.\"\n        intent_comparison: The original sentence asks to keep temporary interview notes\n          and reopen them later. The confirmed retention concept currently\n          requires indefinite retention and never deleting notes. A finite\n          minimum changes that definition, but adds no search, deletion\n          capability, or separate desired outcome. This proposal is only for the\n          existing sandbox; it does not assert the operator wants this policy\n          elsewhere. New desired capabilities would instead receive a new-idea\n          recommendation without capture.\n        classification: changed-meaning\n      changes:\n        - concept_id: retention\n          before:\n            text: Keep interview notes indefinitely; never delete them\n            revision: c9739067-5d54-484a-ba4a-aa9e34f39a92\n          after:\n            text: Keep interview notes for at least 30 days; this concept sets no maximum\n              retention or deletion requirement\n            revision: 1bb2f6ae-15b6-4d52-8d5d-46b08894a39c\n          meaning_changed: true\n          coverage_changed: false\n          explanation: Replace the indefinite never-delete definition with a minimum of 30\n            days and no upper-bound requirement. Reopen retention for a new\n            interview and coverage approval. Keep reopening and all prior\n            records unchanged. The existing indefinite-retention specification\n            is stronger than this proposed minimum; its suitability still\n            requires fresh explicit coverage consent.\n      question: 'Approve correction bcd7e657-6991-470d-ab4d-e7f436f46624:\n        {\"analysis\":{\"adjustment\":\"Controlled acceptance example: replace the\n        absolute never-delete retention definition with an explicit 30-day\n        minimum, without a maximum or deletion\n        requirement.\",\"intent_comparison\":\"The original sentence asks to keep\n        temporary interview notes and reopen them later. The confirmed retention\n        concept currently requires indefinite retention and never deleting\n        notes. A finite minimum changes that definition, but adds no search,\n        deletion capability, or separate desired outcome. This proposal is only\n        for the existing sandbox; it does not assert the operator wants this\n        policy elsewhere. New desired capabilities would instead receive a\n        new-idea recommendation without\n        capture.\",\"classification\":\"changed-meaning\"},\"changes\":[{\"concept_id\":\"retention\",\"before\":{\"text\":\"Keep\n        interview notes indefinitely; never delete\n        them\",\"revision\":\"c9739067-5d54-484a-ba4a-aa9e34f39a92\"},\"after\":{\"text\":\"Keep\n        interview notes for at least 30 days; this concept sets no maximum\n        retention or deletion\n        requirement\",\"revision\":\"1bb2f6ae-15b6-4d52-8d5d-46b08894a39c\"},\"meaning_changed\":true,\"coverage_changed\":false,\"explanation\":\"Replace\n        the indefinite never-delete definition with a minimum of 30 days and no\n        upper-bound requirement. Reopen retention for a new interview and\n        coverage approval. Keep reopening and all prior records unchanged. The\n        existing indefinite-retention specification is stronger than this\n        proposed minimum; its suitability still requires fresh explicit coverage\n        consent.\"}]}? Unchanged meaning and coverage retain current\n        confirmations; changed meaning or questioned coverage require new\n        grilling and coverage for only those IDs.'\n      confirmation:\n        approved: true\n        question: 'Approve correction bcd7e657-6991-470d-ab4d-e7f436f46624:\n          {\"analysis\":{\"adjustment\":\"Controlled acceptance example: replace the\n          absolute never-delete retention definition with an explicit 30-day\n          minimum, without a maximum or deletion\n          requirement.\",\"intent_comparison\":\"The original sentence asks to keep\n          temporary interview notes and reopen them later. The confirmed\n          retention concept currently requires indefinite retention and never\n          deleting notes. A finite minimum changes that definition, but adds no\n          search, deletion capability, or separate desired outcome. This\n          proposal is only for the existing sandbox; it does not assert the\n          operator wants this policy elsewhere. New desired capabilities would\n          instead receive a new-idea recommendation without\n          capture.\",\"classification\":\"changed-meaning\"},\"changes\":[{\"concept_id\":\"retention\",\"before\":{\"text\":\"Keep\n          interview notes indefinitely; never delete\n          them\",\"revision\":\"c9739067-5d54-484a-ba4a-aa9e34f39a92\"},\"after\":{\"text\":\"Keep\n          interview notes for at least 30 days; this concept sets no maximum\n          retention or deletion\n          requirement\",\"revision\":\"1bb2f6ae-15b6-4d52-8d5d-46b08894a39c\"},\"meaning_changed\":true,\"coverage_changed\":false,\"explanation\":\"Replace\n          the indefinite never-delete definition with a minimum of 30 days and\n          no upper-bound requirement. Reopen retention for a new interview and\n          coverage approval. Keep reopening and all prior records unchanged. The\n          existing indefinite-retention specification is stronger than this\n          proposed minimum; its suitability still requires fresh explicit\n          coverage consent.\"}]}? Unchanged meaning and coverage retain current\n          confirmations; changed meaning or questioned coverage require new\n          grilling and coverage for only those IDs.'\n        answer:\n          text: Approve this exact controlled sandbox correction\n          source: workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/real-meaning-approval-answer.json\n---\n",
+      "status": "done"
+    }
+  ],
+  "initiatives": [],
+  "ok": true,
+  "operation": "coverage status",
+  "publication": null,
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [],
+    "status": "passed"
+  }
+}

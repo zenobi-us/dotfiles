@@ -1,0 +1,78 @@
+{
+  "status": "completed",
+  "workflow_id": "idea-capture-and-conversion-07-corrections",
+  "phase_start": "fix-0012",
+  "receipt_id": "fix-result-78e21e23-2265-45be-a266-672e797b9f8d",
+  "source_commit": "61e5fa48e7d6615a00bf97739ac0cde48e5ac25b",
+  "source_tree": "3fade23af2ed7d1189f6206df8c922c5f7494b75",
+  "consumed_review_ref": "workflows/idea-capture-and-conversion-07-corrections/events/review-result-4556bdc3-ef9f-4fac-b547-63ad90494248.yaml",
+  "consumed_source_commit": "22f877d5b1e2432346fdef2a3866e6100a1e4899",
+  "resolved_finding_ids": [
+    "STD-4"
+  ],
+  "unresolved_finding_ids": [],
+  "unselected_finding_ids": [
+    "STD-2",
+    "STD-3"
+  ],
+  "protocol": {
+    "canonical_artifact_lock": "Resolve ancestor directories, retain the final filename, then use its .contract-upgrade.lock sibling. This matches the unchanged shared writer.",
+    "ordinary_idea_writers": "Create, approved update, correction proposal and approved correction acquire canonical .lock, then the canonical artifact lock before reading or writing.",
+    "exploration_writers": "Persistence, supporting attachment and grilling resolution acquire the same two locks in that order. Persisted research and saved attachments survive truthful cleanup-failure reporting.",
+    "ordinary_coverage": "The existing .lock serializes ordinary owner operations. Existing coverage calls unchanged safeUpgrade, which acquires the artifact lock once. First coverage uses that artifact lock around the existing direct publication. There is no reentrant artifact-lock acquisition.",
+    "selected_upgrade": "The unchanged shared safeUpgrade path acquires the same canonical artifact lock. Its pure adapter changes only coverage version during explicit selected upgrade.",
+    "generic_record_upgrade": "Public upgradeRecords accepts only canonical ticket/initiative selections. The generic record adapter rejects an idea. A consumer regression checks both exposed paths before publication.",
+    "shared_engine_and_worktree": "No shared-engine, worktree or control-plane source changed. Owner hooks remain pure."
+  },
+  "scope": {
+    "fix_paths": [
+      "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/artifact-contention.test.ts",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.ts",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.ts",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-locks.ts"
+    ],
+    "cumulative_paths_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/source-manifest.json",
+    "cumulative_path_count": 32,
+    "automatic_metadata": "The commit hook advances both matt-pocock metadata entries from0.1.63 to0.1.64. Both are in fix and cumulative scope."
+  },
+  "validation": {
+    "passing_checks": 20,
+    "unique_scoped_tests": 108,
+    "contention_regressions": 11,
+    "deterministic_order_alias_cases": 8,
+    "byte_proof_repetition": 8,
+    "passing_commands_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/validation-results.json",
+    "contention_proof_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/contention-proof.json",
+    "source_equivalence_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/source-equivalence.json",
+    "nonpassing_checks_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/nonpassing-checks.json"
+  },
+  "genuine_acceptance": {
+    "human_mutation_source_commit": "22f877d5b1e2432346fdef2a3866e6100a1e4899",
+    "current_execution": "Only fresh public read/list/status/coverage/destination operations ran against the new committed lock-fix source.",
+    "observed_state": "done2/2, current grilling ready, unchanged destination bytes, original text and unaffected reopening authority",
+    "preserved_prior_non_git_files_and_modes": 17,
+    "history": "Earlier40-operation/98-file/six-answer evidence and the later five genuine answers remain unchanged. No interview or consent was repeated.",
+    "fixture_upstream": false,
+    "fixture_mutated": false,
+    "push_claimed": false
+  },
+  "boundaries": {
+    "no_independent_review_verdict": true,
+    "fresh_full_review_required": true,
+    "tracker_goal_policy_unchanged": true,
+    "no_source_cleanup": true,
+    "no_integration": true,
+    "parent_owns_shutdown_acknowledgement_and_next_phase": true,
+    "worker_pane_left_alive": true
+  },
+  "limitations": [
+    "Typing remains exit2 with the exact five inherited diagnostics. No new source or test diagnostics remain.",
+    "LSP initialization failed. Source/import inspection replaced unavailable references.",
+    "The prior full legacy-records failure remains nonpassing. No whole-suite or full typing success is claimed.",
+    "Cross-stream inventory completeness and combined-candidate compatibility remain unproved. Parent integration checks and normal hooks remain separate."
+  ]
+}

@@ -1,0 +1,2073 @@
+{
+  "method": "Existing deterministic tests pause real writers after actual artifact lock acquisition. This isolated preload retains observed bytes before release and final bytes before fixture removal.",
+  "order": [
+    "correction canonical upgrade-first",
+    "correction canonical owner-first",
+    "correction ancestor-alias upgrade-first",
+    "correction ancestor-alias owner-first",
+    "attachment canonical upgrade-first",
+    "attachment canonical owner-first",
+    "attachment ancestor-alias upgrade-first",
+    "attachment ancestor-alias owner-first"
+  ],
+  "fixtures": [
+    "/var/home/zenobius/.cache/idea-goal.FYfrvk/artifact-contention-pBIJ0p",
+    "/var/home/zenobius/.cache/idea-goal.FYfrvk/artifact-contention-x7ZHGe",
+    "/var/home/zenobius/.cache/idea-goal.FYfrvk/artifact-contention-4moJfE",
+    "/var/home/zenobius/.cache/idea-goal.FYfrvk/artifact-contention-4PMkvH",
+    "/var/home/zenobius/.cache/idea-goal.FYfrvk/artifact-contention-jSUXN6",
+    "/var/home/zenobius/.cache/idea-goal.FYfrvk/artifact-contention-XERUgJ",
+    "/var/home/zenobius/.cache/idea-goal.FYfrvk/artifact-contention-nHZPNk",
+    "/var/home/zenobius/.cache/idea-goal.FYfrvk/artifact-contention-jS7i8s"
+  ],
+  "observations": [
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449",
+      "bytes": 295,
+      "snapshot": "contention-snapshot-23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "6a6639af9e7b1b0e54d8ee3c465b7fb5c05181fbeea2786a3acf6d4e0ba7c28a",
+      "bytes": 1732,
+      "snapshot": "contention-snapshot-6a6639af9e7b1b0e54d8ee3c465b7fb5c05181fbeea2786a3acf6d4e0ba7c28a.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "6a6639af9e7b1b0e54d8ee3c465b7fb5c05181fbeea2786a3acf6d4e0ba7c28a",
+      "bytes": 1732,
+      "snapshot": "contention-snapshot-6a6639af9e7b1b0e54d8ee3c465b7fb5c05181fbeea2786a3acf6d4e0ba7c28a.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "6a6639af9e7b1b0e54d8ee3c465b7fb5c05181fbeea2786a3acf6d4e0ba7c28a",
+      "bytes": 1732,
+      "snapshot": "contention-snapshot-6a6639af9e7b1b0e54d8ee3c465b7fb5c05181fbeea2786a3acf6d4e0ba7c28a.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "6a6639af9e7b1b0e54d8ee3c465b7fb5c05181fbeea2786a3acf6d4e0ba7c28a",
+      "bytes": 1732,
+      "snapshot": "contention-snapshot-6a6639af9e7b1b0e54d8ee3c465b7fb5c05181fbeea2786a3acf6d4e0ba7c28a.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "5a88c10b1e78986d6d22e03eec8cdc378b89aa4299c6aeca152ff0b72ca71c80",
+      "bytes": 1732,
+      "snapshot": "contention-snapshot-5a88c10b1e78986d6d22e03eec8cdc378b89aa4299c6aeca152ff0b72ca71c80.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "final-before-fixture-cleanup",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 1,
+      "stage": "final-before-fixture-cleanup",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "5a88c10b1e78986d6d22e03eec8cdc378b89aa4299c6aeca152ff0b72ca71c80",
+      "bytes": 1732,
+      "snapshot": "contention-snapshot-5a88c10b1e78986d6d22e03eec8cdc378b89aa4299c6aeca152ff0b72ca71c80.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449",
+      "bytes": 295,
+      "snapshot": "contention-snapshot-23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "05f5c097f76f5cbcea181d8ae0a9fe3df18ace5c5e0b6807f227b0edb3f75b8e",
+      "bytes": 1732,
+      "snapshot": "contention-snapshot-05f5c097f76f5cbcea181d8ae0a9fe3df18ace5c5e0b6807f227b0edb3f75b8e.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "05f5c097f76f5cbcea181d8ae0a9fe3df18ace5c5e0b6807f227b0edb3f75b8e",
+      "bytes": 1732,
+      "snapshot": "contention-snapshot-05f5c097f76f5cbcea181d8ae0a9fe3df18ace5c5e0b6807f227b0edb3f75b8e.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "05f5c097f76f5cbcea181d8ae0a9fe3df18ace5c5e0b6807f227b0edb3f75b8e",
+      "bytes": 1732,
+      "snapshot": "contention-snapshot-05f5c097f76f5cbcea181d8ae0a9fe3df18ace5c5e0b6807f227b0edb3f75b8e.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "05f5c097f76f5cbcea181d8ae0a9fe3df18ace5c5e0b6807f227b0edb3f75b8e",
+      "bytes": 1732,
+      "snapshot": "contention-snapshot-05f5c097f76f5cbcea181d8ae0a9fe3df18ace5c5e0b6807f227b0edb3f75b8e.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "31f01f830f926d00327f33102858619e0d651cf40519cd1c4315204e50677a9b",
+      "bytes": 2598,
+      "snapshot": "contention-snapshot-31f01f830f926d00327f33102858619e0d651cf40519cd1c4315204e50677a9b.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "31f01f830f926d00327f33102858619e0d651cf40519cd1c4315204e50677a9b",
+      "bytes": 2598,
+      "snapshot": "contention-snapshot-31f01f830f926d00327f33102858619e0d651cf40519cd1c4315204e50677a9b.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "31f01f830f926d00327f33102858619e0d651cf40519cd1c4315204e50677a9b",
+      "bytes": 2598,
+      "snapshot": "contention-snapshot-31f01f830f926d00327f33102858619e0d651cf40519cd1c4315204e50677a9b.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "880a948f81f0a87834310df20c7024523a47f6b863b6a64f0e3865587a8a8ac2",
+      "bytes": 2598,
+      "snapshot": "contention-snapshot-880a948f81f0a87834310df20c7024523a47f6b863b6a64f0e3865587a8a8ac2.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "final-before-fixture-cleanup",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 2,
+      "stage": "final-before-fixture-cleanup",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "880a948f81f0a87834310df20c7024523a47f6b863b6a64f0e3865587a8a8ac2",
+      "bytes": 2598,
+      "snapshot": "contention-snapshot-880a948f81f0a87834310df20c7024523a47f6b863b6a64f0e3865587a8a8ac2.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449",
+      "bytes": 295,
+      "snapshot": "contention-snapshot-23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "721f42ba0b3f3d8c738b49d1eaf64114702e0ae87dd2a449650583defe8ba65c",
+      "bytes": 1732,
+      "snapshot": "contention-snapshot-721f42ba0b3f3d8c738b49d1eaf64114702e0ae87dd2a449650583defe8ba65c.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "721f42ba0b3f3d8c738b49d1eaf64114702e0ae87dd2a449650583defe8ba65c",
+      "bytes": 1732,
+      "snapshot": "contention-snapshot-721f42ba0b3f3d8c738b49d1eaf64114702e0ae87dd2a449650583defe8ba65c.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "721f42ba0b3f3d8c738b49d1eaf64114702e0ae87dd2a449650583defe8ba65c",
+      "bytes": 1732,
+      "snapshot": "contention-snapshot-721f42ba0b3f3d8c738b49d1eaf64114702e0ae87dd2a449650583defe8ba65c.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "721f42ba0b3f3d8c738b49d1eaf64114702e0ae87dd2a449650583defe8ba65c",
+      "bytes": 1732,
+      "snapshot": "contention-snapshot-721f42ba0b3f3d8c738b49d1eaf64114702e0ae87dd2a449650583defe8ba65c.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "1871d7479a7f5ef50cff314d19676f8f05af0305330f75e3cb6c21e0849804c5",
+      "bytes": 1732,
+      "snapshot": "contention-snapshot-1871d7479a7f5ef50cff314d19676f8f05af0305330f75e3cb6c21e0849804c5.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "final-before-fixture-cleanup",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 3,
+      "stage": "final-before-fixture-cleanup",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "1871d7479a7f5ef50cff314d19676f8f05af0305330f75e3cb6c21e0849804c5",
+      "bytes": 1732,
+      "snapshot": "contention-snapshot-1871d7479a7f5ef50cff314d19676f8f05af0305330f75e3cb6c21e0849804c5.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449",
+      "bytes": 295,
+      "snapshot": "contention-snapshot-23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "ac810047de2e430b682a9eb148aad43df18ac58f2d57180d9b1dcda4dcf94218",
+      "bytes": 1732,
+      "snapshot": "contention-snapshot-ac810047de2e430b682a9eb148aad43df18ac58f2d57180d9b1dcda4dcf94218.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "ac810047de2e430b682a9eb148aad43df18ac58f2d57180d9b1dcda4dcf94218",
+      "bytes": 1732,
+      "snapshot": "contention-snapshot-ac810047de2e430b682a9eb148aad43df18ac58f2d57180d9b1dcda4dcf94218.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "ac810047de2e430b682a9eb148aad43df18ac58f2d57180d9b1dcda4dcf94218",
+      "bytes": 1732,
+      "snapshot": "contention-snapshot-ac810047de2e430b682a9eb148aad43df18ac58f2d57180d9b1dcda4dcf94218.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "ac810047de2e430b682a9eb148aad43df18ac58f2d57180d9b1dcda4dcf94218",
+      "bytes": 1732,
+      "snapshot": "contention-snapshot-ac810047de2e430b682a9eb148aad43df18ac58f2d57180d9b1dcda4dcf94218.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "3b500260d20bbdb30bafbebdbad9482b0d3e8a31aac9568167185258c38a2b7e",
+      "bytes": 2598,
+      "snapshot": "contention-snapshot-3b500260d20bbdb30bafbebdbad9482b0d3e8a31aac9568167185258c38a2b7e.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "3b500260d20bbdb30bafbebdbad9482b0d3e8a31aac9568167185258c38a2b7e",
+      "bytes": 2598,
+      "snapshot": "contention-snapshot-3b500260d20bbdb30bafbebdbad9482b0d3e8a31aac9568167185258c38a2b7e.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "3b500260d20bbdb30bafbebdbad9482b0d3e8a31aac9568167185258c38a2b7e",
+      "bytes": 2598,
+      "snapshot": "contention-snapshot-3b500260d20bbdb30bafbebdbad9482b0d3e8a31aac9568167185258c38a2b7e.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7e1b1c5c981ea14fa101d8eb8e710fc7d2c26ab43f33b620c1665de05bba0d81",
+      "bytes": 2598,
+      "snapshot": "contention-snapshot-7e1b1c5c981ea14fa101d8eb8e710fc7d2c26ab43f33b620c1665de05bba0d81.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "final-before-fixture-cleanup",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 4,
+      "stage": "final-before-fixture-cleanup",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7e1b1c5c981ea14fa101d8eb8e710fc7d2c26ab43f33b620c1665de05bba0d81",
+      "bytes": 2598,
+      "snapshot": "contention-snapshot-7e1b1c5c981ea14fa101d8eb8e710fc7d2c26ab43f33b620c1665de05bba0d81.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449",
+      "bytes": 295,
+      "snapshot": "contention-snapshot-23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "57c4d87bd012293a2d40ed52f0691d948cede7263fb22c2d8feb04db0c21e231",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-57c4d87bd012293a2d40ed52f0691d948cede7263fb22c2d8feb04db0c21e231.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "57c4d87bd012293a2d40ed52f0691d948cede7263fb22c2d8feb04db0c21e231",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-57c4d87bd012293a2d40ed52f0691d948cede7263fb22c2d8feb04db0c21e231.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "57c4d87bd012293a2d40ed52f0691d948cede7263fb22c2d8feb04db0c21e231",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-57c4d87bd012293a2d40ed52f0691d948cede7263fb22c2d8feb04db0c21e231.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "final-before-fixture-cleanup",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "final-before-fixture-cleanup",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "57c4d87bd012293a2d40ed52f0691d948cede7263fb22c2d8feb04db0c21e231",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-57c4d87bd012293a2d40ed52f0691d948cede7263fb22c2d8feb04db0c21e231.bin"
+    },
+    {
+      "fixture": 5,
+      "stage": "final-before-fixture-cleanup",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449",
+      "bytes": 295,
+      "snapshot": "contention-snapshot-23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7e96533ad98b4353eed1b924ce3d2e5e8f9177c5c98a34d2f9ea525f956cd7ea",
+      "bytes": 506,
+      "snapshot": "contention-snapshot-7e96533ad98b4353eed1b924ce3d2e5e8f9177c5c98a34d2f9ea525f956cd7ea.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7e96533ad98b4353eed1b924ce3d2e5e8f9177c5c98a34d2f9ea525f956cd7ea",
+      "bytes": 506,
+      "snapshot": "contention-snapshot-7e96533ad98b4353eed1b924ce3d2e5e8f9177c5c98a34d2f9ea525f956cd7ea.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7e96533ad98b4353eed1b924ce3d2e5e8f9177c5c98a34d2f9ea525f956cd7ea",
+      "bytes": 506,
+      "snapshot": "contention-snapshot-7e96533ad98b4353eed1b924ce3d2e5e8f9177c5c98a34d2f9ea525f956cd7ea.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "def61cf41ca4b080b7b52b9e1e172495fe66b697726df3922ac34ab65ef83212",
+      "bytes": 506,
+      "snapshot": "contention-snapshot-def61cf41ca4b080b7b52b9e1e172495fe66b697726df3922ac34ab65ef83212.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "final-before-fixture-cleanup",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "final-before-fixture-cleanup",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "def61cf41ca4b080b7b52b9e1e172495fe66b697726df3922ac34ab65ef83212",
+      "bytes": 506,
+      "snapshot": "contention-snapshot-def61cf41ca4b080b7b52b9e1e172495fe66b697726df3922ac34ab65ef83212.bin"
+    },
+    {
+      "fixture": 6,
+      "stage": "final-before-fixture-cleanup",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449",
+      "bytes": 295,
+      "snapshot": "contention-snapshot-23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "57c4d87bd012293a2d40ed52f0691d948cede7263fb22c2d8feb04db0c21e231",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-57c4d87bd012293a2d40ed52f0691d948cede7263fb22c2d8feb04db0c21e231.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "57c4d87bd012293a2d40ed52f0691d948cede7263fb22c2d8feb04db0c21e231",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-57c4d87bd012293a2d40ed52f0691d948cede7263fb22c2d8feb04db0c21e231.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "57c4d87bd012293a2d40ed52f0691d948cede7263fb22c2d8feb04db0c21e231",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-57c4d87bd012293a2d40ed52f0691d948cede7263fb22c2d8feb04db0c21e231.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "final-before-fixture-cleanup",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "final-before-fixture-cleanup",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "57c4d87bd012293a2d40ed52f0691d948cede7263fb22c2d8feb04db0c21e231",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-57c4d87bd012293a2d40ed52f0691d948cede7263fb22c2d8feb04db0c21e231.bin"
+    },
+    {
+      "fixture": 7,
+      "stage": "final-before-fixture-cleanup",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449",
+      "bytes": 295,
+      "snapshot": "contention-snapshot-23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47",
+      "bytes": 377,
+      "snapshot": "contention-snapshot-7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7e96533ad98b4353eed1b924ce3d2e5e8f9177c5c98a34d2f9ea525f956cd7ea",
+      "bytes": 506,
+      "snapshot": "contention-snapshot-7e96533ad98b4353eed1b924ce3d2e5e8f9177c5c98a34d2f9ea525f956cd7ea.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7e96533ad98b4353eed1b924ce3d2e5e8f9177c5c98a34d2f9ea525f956cd7ea",
+      "bytes": 506,
+      "snapshot": "contention-snapshot-7e96533ad98b4353eed1b924ce3d2e5e8f9177c5c98a34d2f9ea525f956cd7ea.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "7e96533ad98b4353eed1b924ce3d2e5e8f9177c5c98a34d2f9ea525f956cd7ea",
+      "bytes": 506,
+      "snapshot": "contention-snapshot-7e96533ad98b4353eed1b924ce3d2e5e8f9177c5c98a34d2f9ea525f956cd7ea.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "def61cf41ca4b080b7b52b9e1e172495fe66b697726df3922ac34ab65ef83212",
+      "bytes": 506,
+      "snapshot": "contention-snapshot-def61cf41ca4b080b7b52b9e1e172495fe66b697726df3922ac34ab65ef83212.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "observed-before-release-or-after-stale-rejection",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "final-before-fixture-cleanup",
+      "path": "repository/docs/agents/issue-tracker.md",
+      "sha256": "07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f",
+      "bytes": 97,
+      "snapshot": "contention-snapshot-07d68747c4f40eb9585f25fdc132799cb47375e518db6dd17f024c16d0c95f8f.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "final-before-fixture-cleanup",
+      "path": "repository/tracker/ideas/notes.md",
+      "sha256": "def61cf41ca4b080b7b52b9e1e172495fe66b697726df3922ac34ab65ef83212",
+      "bytes": 506,
+      "snapshot": "contention-snapshot-def61cf41ca4b080b7b52b9e1e172495fe66b697726df3922ac34ab65ef83212.bin"
+    },
+    {
+      "fixture": 8,
+      "stage": "final-before-fixture-cleanup",
+      "path": "repository/tracker/explorations/notes/research.md",
+      "sha256": "3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f",
+      "bytes": 587,
+      "snapshot": "contention-snapshot-3400c6b3e3036b5f4544fe61101c91bfd0283feb3060f78b40ced2504b25ac0f.bin"
+    }
+  ]
+}

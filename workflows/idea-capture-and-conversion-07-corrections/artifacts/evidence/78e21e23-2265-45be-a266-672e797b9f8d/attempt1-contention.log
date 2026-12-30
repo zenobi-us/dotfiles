@@ -1,0 +1,52 @@
+bun test v1.4.4 (38afee6c8)
+
+mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/artifact-contention.test.ts:
+114 |   const completion = Promise.withResolvers<number | null>();
+115 |   child.once("exit", completion.resolve); child.once("error", completion.reject);
+116 |   const exit = completion.promise;
+117 |   const lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]();
+118 |   const first = await lines.next();
+119 |   if (first.value !== "locked") throw new Error(`Writer did not reach its artifact lock: ${first.value}; ${stderr}`);
+                                                ^
+error: Writer did not reach its artifact lock: {"artifact":"/var/home/zenobius/.cache/idea-goal.FYfrvk/artifact-contention-G6PzBX/repository/tracker/ideas/notes.md","changed":true,"from":"tracker-coverage/v1","to":"tracker-coverage/v3","status":"completed"}; 
+      at pausedWriter (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/artifact-contention.test.ts:119:43)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/artifact-contention.test.ts:136:27)
+(fail) selected coverage upgrades contend with correction: upgrade first, ancestor alias=false [519.48ms]
+114 |   const completion = Promise.withResolvers<number | null>();
+115 |   child.once("exit", completion.resolve); child.once("error", completion.reject);
+116 |   const exit = completion.promise;
+117 |   const lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]();
+118 |   const first = await lines.next();
+119 |   if (first.value !== "locked") throw new Error(`Writer did not reach its artifact lock: ${first.value}; ${stderr}`);
+                                                ^
+error: Writer did not reach its artifact lock: {"artifact":"/var/home/zenobius/.cache/idea-goal.FYfrvk/artifact-contention-5hlAPz/selected-ideas/notes.md","changed":true,"from":"tracker-coverage/v1","to":"tracker-coverage/v3","status":"completed"}; 
+      at pausedWriter (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/artifact-contention.test.ts:119:43)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/artifact-contention.test.ts:136:27)
+(fail) selected coverage upgrades contend with correction: upgrade first, ancestor alias=true [482.78ms]
+114 |   const completion = Promise.withResolvers<number | null>();
+115 |   child.once("exit", completion.resolve); child.once("error", completion.reject);
+116 |   const exit = completion.promise;
+117 |   const lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]();
+118 |   const first = await lines.next();
+119 |   if (first.value !== "locked") throw new Error(`Writer did not reach its artifact lock: ${first.value}; ${stderr}`);
+                                                ^
+error: Writer did not reach its artifact lock: {"artifact":"/var/home/zenobius/.cache/idea-goal.FYfrvk/artifact-contention-tc9lP9/repository/tracker/ideas/notes.md","changed":true,"from":"tracker-coverage/v1","to":"tracker-coverage/v3","status":"completed"}; 
+      at pausedWriter (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/artifact-contention.test.ts:119:43)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/artifact-contention.test.ts:136:27)
+(fail) selected coverage upgrades contend with attachment: upgrade first, ancestor alias=false [571.09ms]
+114 |   const completion = Promise.withResolvers<number | null>();
+115 |   child.once("exit", completion.resolve); child.once("error", completion.reject);
+116 |   const exit = completion.promise;
+117 |   const lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]();
+118 |   const first = await lines.next();
+119 |   if (first.value !== "locked") throw new Error(`Writer did not reach its artifact lock: ${first.value}; ${stderr}`);
+                                                ^
+error: Writer did not reach its artifact lock: {"artifact":"/var/home/zenobius/.cache/idea-goal.FYfrvk/artifact-contention-6VNKBI/selected-ideas/notes.md","changed":true,"from":"tracker-coverage/v1","to":"tracker-coverage/v3","status":"completed"}; 
+      at pausedWriter (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/artifact-contention.test.ts:119:43)
+      at async <anonymous> (/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections/mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/artifact-contention.test.ts:136:27)
+(fail) selected coverage upgrades contend with attachment: upgrade first, ancestor alias=true [475.12ms]
+
+ 7 pass
+ 4 fail
+ 80 expect() calls
+Ran 11 tests across 1 file. [7.18s]

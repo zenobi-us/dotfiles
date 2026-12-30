@@ -1,0 +1,47 @@
+{
+  "source_commit": "61e5fa48e7d6615a00bf97739ac0cde48e5ac25b",
+  "source_tree": "3fade23af2ed7d1189f6206df8c922c5f7494b75",
+  "files": [
+    {
+      "kind": "projection",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/manifest.yaml",
+      "sha256": "d3bdc345dbf9ee09f6804f7a89ff354fc2568294a841da48a63cbbe07491a500",
+      "bytes": 386,
+      "media_type": "text/plain"
+    },
+    {
+      "kind": "projection",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/projections/pr-draft.md",
+      "sha256": "93cceedefd899a7364f2ae7cfd1019d9160821052cd7142dcc006fc033063e12",
+      "bytes": 4656,
+      "media_type": "text/markdown"
+    },
+    {
+      "kind": "projection",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/projections/implementation-log.md",
+      "sha256": "61f9a2905fccab143a237b7f1fd29f44f806692b2cec49afede2c5c2096d9eb9",
+      "bytes": 8813,
+      "media_type": "text/markdown"
+    },
+    {
+      "kind": "projection",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/projections/latest-status.yaml",
+      "sha256": "d6ad13b08701bb55f3cfeff1b5ffade1f08ff16875dd48cba9c78b43bbc5cecf",
+      "bytes": 1157,
+      "media_type": "text/plain"
+    }
+  ],
+  "draft_snapshot": {
+    "kind": "snapshot",
+    "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/pr-draft-fix-result-78e21e23-2265-45be-a266-672e797b9f8d.md",
+    "sha256": "921c9fd15a3abdb0a6dcced485f484bb1ed3a6c2e391aaf7e167a3cc5f002c4d",
+    "bytes": 4535,
+    "media_type": "text/markdown"
+  },
+  "view_owner_commands": [
+    "write-view.ts manifest patch",
+    "write-view.ts latest-status patch"
+  ],
+  "history_preserved": true,
+  "tracker_unchanged": true
+}

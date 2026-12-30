@@ -1,0 +1,24 @@
+---
+schemaVersion: tracker-exploration/v1
+id: research
+kind: research
+title: Retention evidence
+selection:
+  schemaVersion: tracker-exploration-selection/v1
+  repository: example.invalid/contention/fixture
+  idea_id: notes
+  idea_ref: tracker/ideas/notes.md
+  idea_sha256: 7cd56554c48e56bab23224253f8b7eac1388b15f3320b17d2a9fe63d1e566a47
+  scope: whole
+  concepts:
+    - id: keep
+      text: Keep notes
+status: completed
+findings:
+  - concept_id: keep
+    summary: Retain exact notes.
+    citations:
+      - title: Source
+        url: https://example.invalid/retention
+questions: []
+---

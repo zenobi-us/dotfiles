@@ -1,0 +1,182 @@
+{
+  "status": "passed",
+  "source_commit": "61e5fa48e7d6615a00bf97739ac0cde48e5ac25b",
+  "source_tree": "3fade23af2ed7d1189f6206df8c922c5f7494b75",
+  "method_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/contention-audit-preload-final.ts",
+  "observations_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/contention-byte-observations.json",
+  "test_path": "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/artifact-contention.test.ts",
+  "cases": [
+    {
+      "case": 1,
+      "ordering": "correction canonical upgrade-first",
+      "before": {
+        "fixture": 1,
+        "stage": "observed-before-release-or-after-stale-rejection",
+        "path": "repository/tracker/ideas/notes.md",
+        "sha256": "23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449",
+        "bytes": 295,
+        "snapshot": "contention-snapshot-23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449.bin"
+      },
+      "after": {
+        "fixture": 1,
+        "stage": "final-before-fixture-cleanup",
+        "path": "repository/tracker/ideas/notes.md",
+        "sha256": "5a88c10b1e78986d6d22e03eec8cdc378b89aa4299c6aeca152ff0b72ca71c80",
+        "bytes": 1732,
+        "snapshot": "contention-snapshot-5a88c10b1e78986d6d22e03eec8cdc378b89aa4299c6aeca152ff0b72ca71c80.bin"
+      },
+      "assertions": "The losing writer failed before its publication. The paused winner then completed. Owner-first cases also completed a later selected upgrade and compared exact preservation bytes. Upgrade-first attachment cases rejected the stale attachment without mutation."
+    },
+    {
+      "case": 2,
+      "ordering": "correction canonical owner-first",
+      "before": {
+        "fixture": 2,
+        "stage": "observed-before-release-or-after-stale-rejection",
+        "path": "repository/tracker/ideas/notes.md",
+        "sha256": "23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449",
+        "bytes": 295,
+        "snapshot": "contention-snapshot-23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449.bin"
+      },
+      "after": {
+        "fixture": 2,
+        "stage": "final-before-fixture-cleanup",
+        "path": "repository/tracker/ideas/notes.md",
+        "sha256": "880a948f81f0a87834310df20c7024523a47f6b863b6a64f0e3865587a8a8ac2",
+        "bytes": 2598,
+        "snapshot": "contention-snapshot-880a948f81f0a87834310df20c7024523a47f6b863b6a64f0e3865587a8a8ac2.bin"
+      },
+      "assertions": "The losing writer failed before its publication. The paused winner then completed. Owner-first cases also completed a later selected upgrade and compared exact preservation bytes. Upgrade-first attachment cases rejected the stale attachment without mutation."
+    },
+    {
+      "case": 3,
+      "ordering": "correction ancestor-alias upgrade-first",
+      "before": {
+        "fixture": 3,
+        "stage": "observed-before-release-or-after-stale-rejection",
+        "path": "repository/tracker/ideas/notes.md",
+        "sha256": "23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449",
+        "bytes": 295,
+        "snapshot": "contention-snapshot-23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449.bin"
+      },
+      "after": {
+        "fixture": 3,
+        "stage": "final-before-fixture-cleanup",
+        "path": "repository/tracker/ideas/notes.md",
+        "sha256": "1871d7479a7f5ef50cff314d19676f8f05af0305330f75e3cb6c21e0849804c5",
+        "bytes": 1732,
+        "snapshot": "contention-snapshot-1871d7479a7f5ef50cff314d19676f8f05af0305330f75e3cb6c21e0849804c5.bin"
+      },
+      "assertions": "The losing writer failed before its publication. The paused winner then completed. Owner-first cases also completed a later selected upgrade and compared exact preservation bytes. Upgrade-first attachment cases rejected the stale attachment without mutation."
+    },
+    {
+      "case": 4,
+      "ordering": "correction ancestor-alias owner-first",
+      "before": {
+        "fixture": 4,
+        "stage": "observed-before-release-or-after-stale-rejection",
+        "path": "repository/tracker/ideas/notes.md",
+        "sha256": "23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449",
+        "bytes": 295,
+        "snapshot": "contention-snapshot-23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449.bin"
+      },
+      "after": {
+        "fixture": 4,
+        "stage": "final-before-fixture-cleanup",
+        "path": "repository/tracker/ideas/notes.md",
+        "sha256": "7e1b1c5c981ea14fa101d8eb8e710fc7d2c26ab43f33b620c1665de05bba0d81",
+        "bytes": 2598,
+        "snapshot": "contention-snapshot-7e1b1c5c981ea14fa101d8eb8e710fc7d2c26ab43f33b620c1665de05bba0d81.bin"
+      },
+      "assertions": "The losing writer failed before its publication. The paused winner then completed. Owner-first cases also completed a later selected upgrade and compared exact preservation bytes. Upgrade-first attachment cases rejected the stale attachment without mutation."
+    },
+    {
+      "case": 5,
+      "ordering": "attachment canonical upgrade-first",
+      "before": {
+        "fixture": 5,
+        "stage": "observed-before-release-or-after-stale-rejection",
+        "path": "repository/tracker/ideas/notes.md",
+        "sha256": "23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449",
+        "bytes": 295,
+        "snapshot": "contention-snapshot-23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449.bin"
+      },
+      "after": {
+        "fixture": 5,
+        "stage": "final-before-fixture-cleanup",
+        "path": "repository/tracker/ideas/notes.md",
+        "sha256": "57c4d87bd012293a2d40ed52f0691d948cede7263fb22c2d8feb04db0c21e231",
+        "bytes": 377,
+        "snapshot": "contention-snapshot-57c4d87bd012293a2d40ed52f0691d948cede7263fb22c2d8feb04db0c21e231.bin"
+      },
+      "assertions": "The losing writer failed before its publication. The paused winner then completed. Owner-first cases also completed a later selected upgrade and compared exact preservation bytes. Upgrade-first attachment cases rejected the stale attachment without mutation."
+    },
+    {
+      "case": 6,
+      "ordering": "attachment canonical owner-first",
+      "before": {
+        "fixture": 6,
+        "stage": "observed-before-release-or-after-stale-rejection",
+        "path": "repository/tracker/ideas/notes.md",
+        "sha256": "23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449",
+        "bytes": 295,
+        "snapshot": "contention-snapshot-23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449.bin"
+      },
+      "after": {
+        "fixture": 6,
+        "stage": "final-before-fixture-cleanup",
+        "path": "repository/tracker/ideas/notes.md",
+        "sha256": "def61cf41ca4b080b7b52b9e1e172495fe66b697726df3922ac34ab65ef83212",
+        "bytes": 506,
+        "snapshot": "contention-snapshot-def61cf41ca4b080b7b52b9e1e172495fe66b697726df3922ac34ab65ef83212.bin"
+      },
+      "assertions": "The losing writer failed before its publication. The paused winner then completed. Owner-first cases also completed a later selected upgrade and compared exact preservation bytes. Upgrade-first attachment cases rejected the stale attachment without mutation."
+    },
+    {
+      "case": 7,
+      "ordering": "attachment ancestor-alias upgrade-first",
+      "before": {
+        "fixture": 7,
+        "stage": "observed-before-release-or-after-stale-rejection",
+        "path": "repository/tracker/ideas/notes.md",
+        "sha256": "23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449",
+        "bytes": 295,
+        "snapshot": "contention-snapshot-23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449.bin"
+      },
+      "after": {
+        "fixture": 7,
+        "stage": "final-before-fixture-cleanup",
+        "path": "repository/tracker/ideas/notes.md",
+        "sha256": "57c4d87bd012293a2d40ed52f0691d948cede7263fb22c2d8feb04db0c21e231",
+        "bytes": 377,
+        "snapshot": "contention-snapshot-57c4d87bd012293a2d40ed52f0691d948cede7263fb22c2d8feb04db0c21e231.bin"
+      },
+      "assertions": "The losing writer failed before its publication. The paused winner then completed. Owner-first cases also completed a later selected upgrade and compared exact preservation bytes. Upgrade-first attachment cases rejected the stale attachment without mutation."
+    },
+    {
+      "case": 8,
+      "ordering": "attachment ancestor-alias owner-first",
+      "before": {
+        "fixture": 8,
+        "stage": "observed-before-release-or-after-stale-rejection",
+        "path": "repository/tracker/ideas/notes.md",
+        "sha256": "23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449",
+        "bytes": 295,
+        "snapshot": "contention-snapshot-23f5d241c832870bb4815aa05aef4104118fd5e44334261f33a7bec9d5a74449.bin"
+      },
+      "after": {
+        "fixture": 8,
+        "stage": "final-before-fixture-cleanup",
+        "path": "repository/tracker/ideas/notes.md",
+        "sha256": "def61cf41ca4b080b7b52b9e1e172495fe66b697726df3922ac34ab65ef83212",
+        "bytes": 506,
+        "snapshot": "contention-snapshot-def61cf41ca4b080b7b52b9e1e172495fe66b697726df3922ac34ab65ef83212.bin"
+      },
+      "assertions": "The losing writer failed before its publication. The paused winner then completed. Owner-first cases also completed a later selected upgrade and compared exact preservation bytes. Upgrade-first attachment cases rejected the stale attachment without mutation."
+    }
+  ],
+  "pure_owner_hooks_unchanged": true,
+  "process_isolated_barriers": true,
+  "sleep_timing_used": false,
+  "real_fixture_untouched": true
+}

@@ -1,18 +1,11 @@
 {
-  state: REVIEW_FAILED,
-  latest_receipt: review-complete-0011,
-  latest_source_commit: 22f877d5b1e2432346fdef2a3866e6100a1e4899,
-  latest_source_tree: b65923000a32915afaa1c3d10684b4c8c37efed7,
+  state: FIXED,
+  latest_receipt: fix-complete-0013,
+  latest_source_commit: 61e5fa48e7d6615a00bf97739ac0cde48e5ac25b,
+  latest_source_tree: 3fade23af2ed7d1189f6206df8c922c5f7494b75,
   latest_review_verdict: FAILURE,
   open_findings:
     [
-      {
-          file: mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.ts,
-          id: STD-4,
-          line: 162,
-          ref: workflows/idea-capture-and-conversion-07-corrections/artifacts/reviews/review-review-result-4556bdc3-ef9f-4fac-b547-63ad90494248.md,
-          severity: medium
-        },
       {
           file: mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/corrections.ts,
           id: STD-2,

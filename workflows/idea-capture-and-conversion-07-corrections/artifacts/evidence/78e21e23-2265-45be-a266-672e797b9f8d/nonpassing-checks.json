@@ -1,0 +1,56 @@
+{
+  "source_commit": "61e5fa48e7d6615a00bf97739ac0cde48e5ac25b",
+  "source_tree": "3fade23af2ed7d1189f6206df8c922c5f7494b75",
+  "classification": "Nonzero and incomplete method checks remain separate from successful feature checks.",
+  "typing": {
+    "argv": [
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/node_modules/.bin/tsc",
+      "-p",
+      "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/typecheck-scoped.config.json",
+      "--pretty",
+      "false"
+    ],
+    "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "exit_code": 2,
+    "diagnostics": "Exactly five inherited diagnostics: three preintegration.ts and two grilling.test.ts. No introduced diagnostics.",
+    "log": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/typecheck-scoped.log",
+    "config": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/typecheck-scoped.config.json",
+    "baseline_log": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/typecheck-scoped.log",
+    "byte_equal_to_baseline": true
+  },
+  "prior_nonpassing_checks_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/nonpassing-checks.json",
+  "methods": [
+    {
+      "exit_code": 1,
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/attempt1-contention.log",
+      "cause": "Initial child test harness imported the shared writer before patching fs.open, so four upgrade-first cases did not pause. The final harness installs the barrier before dynamic module loading. Final eleven regressions pass."
+    },
+    {
+      "exit_code": 2,
+      "refs": [
+        "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/attempt1-typecheck-scoped.log",
+        "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/attempt2-typecheck-scoped.log"
+      ],
+      "cause": "Two new assertion-only typing diagnostics appeared in each intermediate test draft. Final assertions fix them. Final output matches all five inherited diagnostics exactly."
+    },
+    {
+      "exit_code": 1,
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/contention-byte-proof-attempt1.log",
+      "cause": "Initial Bun CLI flag order treated test as a script. Corrected test-subcommand flag order runs the eight cases."
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/contention-byte-proof.log",
+      "cause": "The first isolated byte collector retained snapshots but Bun test did not run its process exit callback. A new collector uses afterAll. The final eight-case proof contains all byte observations."
+    },
+    {
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/source-manifest-pre-metadata-check.json",
+      "cause": "An unsealed assembly draft omitted the automatic metadata bump from fix paths. The final source manifest includes both committed metadata paths and version0.1.63 to0.1.64."
+    }
+  ],
+  "baseline_limitations": [
+    "The older full legacy-records failure remains nonpassing and was not rerun.",
+    "LSP initialization failed because its TypeScript installation was unavailable. Source/import inspection replaced unavailable references; no global repair ran.",
+    "No full repository suite or full bundle typing success is claimed.",
+    "The real fixture has no upstream. No real dialogue, fixture mutation, push, tracker update, integration or cleanup occurred."
+  ]
+}

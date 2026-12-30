@@ -1,0 +1,64 @@
+---
+schemaVersion: tracker-idea/v1
+id: notes
+title: Notes
+original: Keep notes.
+expansion: Keep exact notes.
+concepts:
+  - id: keep
+    text: Keep exact notes
+    custom: retain
+suggestions: []
+relationships: []
+custom:
+  authored: true
+repository: example.invalid/contention/fixture
+status: open
+conversion:
+  schemaVersion: tracker-coverage/v1
+  proposals: []
+corrections:
+  schemaVersion: tracker-corrections/v1
+  proposals:
+    - id: b0d608a3-d2ee-4947-a2e0-cddd3c5fbfff
+      basis_sha256: 5525b5f7b4f8a75ccf417cbd2820b0e3fddaf43b47f09f533a83163e0887182d
+      analysis:
+        adjustment: Keep exact notes
+        intent_comparison: Preserve the same note retention intent.
+        classification: accuracy
+      changes:
+        - concept_id: keep
+          before:
+            text: Keep notes
+            revision: null
+          after:
+            text: Keep exact notes
+            revision: null
+          meaning_changed: false
+          coverage_changed: false
+          explanation: Accuracy only; retain meaning and coverage.
+      question: 'Approve correction b0d608a3-d2ee-4947-a2e0-cddd3c5fbfff:
+        {"analysis":{"adjustment":"Keep exact
+        notes","intent_comparison":"Preserve the same note retention
+        intent.","classification":"accuracy"},"changes":[{"concept_id":"keep","before":{"text":"Keep
+        notes","revision":null},"after":{"text":"Keep exact
+        notes","revision":null},"meaning_changed":false,"coverage_changed":false,"explanation":"Accuracy
+        only; retain meaning and coverage."}]}? Unchanged meaning and coverage
+        retain current confirmations; changed meaning or questioned coverage
+        require new grilling and coverage for only those IDs.'
+      confirmation:
+        approved: true
+        question: 'Approve correction b0d608a3-d2ee-4947-a2e0-cddd3c5fbfff:
+          {"analysis":{"adjustment":"Keep exact
+          notes","intent_comparison":"Preserve the same note retention
+          intent.","classification":"accuracy"},"changes":[{"concept_id":"keep","before":{"text":"Keep
+          notes","revision":null},"after":{"text":"Keep exact
+          notes","revision":null},"meaning_changed":false,"coverage_changed":false,"explanation":"Accuracy
+          only; retain meaning and coverage."}]}? Unchanged meaning and coverage
+          retain current confirmations; changed meaning or questioned coverage
+          require new grilling and coverage for only those IDs.'
+        answer:
+          text: Approve the exact accuracy correction.
+          source: simulated-current-correction-answer
+---
+Authored body.  

@@ -60,3 +60,18 @@ The [independent FAILURE](../events/review-result-5053e50d-078f-4037-a5fb-a5a319
 The operator approved a separate controlled30-day-minimum meaning correction for retention. It reopened1/2, received only a new retention interview and clarification approval, rejected both old-consent replays, then returned done2/2 after explicit /to-spec, genuine current coverage consent and observed local publication. Original text, reopening and all other old fixture files remain intact. The existing stronger destination stays unchanged. [Full report and exact provenance](../artifacts/evidence/4941d42e-bd6b-4214-bcd5-82edb77f981c/fix-report.json).
 
 Resolved by this fixer: STD-1, SPEC-1, SPEC-2. Unselected and unchanged: STD-2, STD-3. The prior FAILURE verdict remains source-bound toB185. New source requires distinct fresh review. No integration, push, tracker change or self-closure occurred.
+
+
+## Fix fix-result-78e21e23-2265-45be-a266-672e797b9f8d
+
+Source: 61e5fa48e7d6615a00bf97739ac0cde48e5ac25b, tree 3fade23af2ed7d1189f6206df8c922c5f7494b75. [Result](../events/fix-result-78e21e23-2265-45be-a266-672e797b9f8d.yaml).
+
+STD-4 is the only selected finding. All idea writers now share the canonical artifact lock with selected upgrades. Pure owner hooks and the shared engine remain unchanged. Cleanup failures retain saved outcomes.
+
+The fix changes six owner/test paths and both automatic metadata paths. [All eight fix paths and32 cumulative paths](../artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/source-manifest.json) retain committed hashes.
+
+108 scoped tests pass, including11 contention regressions. Eight order/alias cases also retain byte snapshots. The CLI build, four owner manifests, metadata agreement and current-source read-only proof pass. Typing retains exactly five inherited diagnostics. [Passing commands](../artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/validation-results.json). [Nonpassing checks](../artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/nonpassing-checks.json).
+
+The prior human mutations remain bound to22f877d5b1. New-source reads preserve done2/2, all17 prior files/modes and unaffected authority. No interview, real fixture mutation or push occurred.
+
+STD-2 and STD-3 remain unselected. This fix provides no independent review verdict. Parent validation, resource closure and fresh full review remain required. No goal, tracker, policy, integration or source cleanup changed.

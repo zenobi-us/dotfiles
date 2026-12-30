@@ -1,0 +1,34 @@
+{
+  "classification": "Artifact assembly methods; not product behavior failures.",
+  "source_commit": "61e5fa48e7d6615a00bf97739ac0cde48e5ac25b",
+  "source_tree": "3fade23af2ed7d1189f6206df8c922c5f7494b75",
+  "methods": [
+    {
+      "status": "corrected",
+      "exit_code": 1,
+      "operation": "Initial mq draft query",
+      "error": "Unknown selector .fields",
+      "correction": "The final query binds parsed JSON to input and uses input[\"fields\"] and input[\"body\"]. No draft file was published by the failed command."
+    },
+    {
+      "status": "corrected",
+      "exit_code": 1,
+      "operation": "Second mq draft query",
+      "error": "Invalid types for add: string, dict",
+      "correction": "Bracket selectors map over structured input. The final query uses named dictionary access. The literal documented OKF constructor works."
+    },
+    {
+      "status": "not-applicable",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/generated-markdown-validation.json",
+      "observation": "The versioned draft and projection validate. Generic OKF validation reports missing type on the existing ordinary implementation-log prose.",
+      "authority": "Worktree contract boundaries explicitly give ordinary implementation-log prose no independent schema. The existing prose was preserved and appended, not stamped or migrated."
+    },
+    {
+      "status": "passed",
+      "ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/draft-okf-validation.json",
+      "observation": "The final immutable versioned draft and generated PR draft both produce empty OKF error arrays."
+    }
+  ],
+  "metadata_draft_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/source-manifest-pre-metadata-check.json",
+  "authoritative_scope_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/78e21e23-2265-45be-a266-672e797b9f8d/source-manifest.json"
+}
