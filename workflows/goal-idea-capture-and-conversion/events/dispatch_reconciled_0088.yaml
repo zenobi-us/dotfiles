@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "dispatch_reconciled_0088",
+  "parent_event": "dispatch_observed_0087",
+  "kind": "dispatch_reconciled",
+  "created_at": "2026-12-30T21:32:08.361Z",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-07-corrections.md",
+  "phase": "review",
+  "attempt": 2,
+  "dispatch_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0086.yaml",
+  "worker_run_id": "d7855ccf-7e28-442f-a7f7-d8f2e997f6fb",
+  "domain_status": "blocked",
+  "result_ref": "workflows/idea-capture-and-conversion-07-corrections/events/review-result-d7855ccf-7e28-442f-a7f7-d8f2e997f6fb.yaml",
+  "complete_receipt_ref": "workflows/idea-capture-and-conversion-07-corrections/events/review-complete-0009.yaml",
+  "source_commit": "22f877d5b1e2432346fdef2a3866e6100a1e4899",
+  "source_tree": "b65923000a32915afaa1c3d10684b4c8c37efed7",
+  "axes_launched": 0,
+  "source_unchanged": true,
+  "worker_shutdown": "confirmed",
+  "acknowledged": true,
+  "dispatches_consumed": 25,
+  "remaining_dispatches": 5,
+  "fixes_consumed": {
+    "idea-capture-and-conversion-06-to-tickets": 2,
+    "idea-capture-and-conversion-07-corrections": 1
+  },
+  "configured_token_budget": 3000000,
+  "outstanding_dispatches": [],
+  "blocker_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/d7855ccf-7e28-442f-a7f7-d8f2e997f6fb/axis-contract-blocker.json",
+  "reason": "Caller handoff required an owning typed axis payload. Code-review intentionally owns prose and declares no body record; required muxer/result-delivery artifact transport requires a schema-bearing payload. The prior ad-hoc code-review-axis/v1 identity is not authoritative. No axes or product review occurred; no verdict invented.",
+  "next_action": "Request separately approved bounded generic prose transport adapter at result-delivery plus code-review guidance/tests, keeping code-review body prose and existing v2 transport/v4 worktree semantics unchanged. Preserve fixed product source and all prior history; fresh review follows repair."
+}

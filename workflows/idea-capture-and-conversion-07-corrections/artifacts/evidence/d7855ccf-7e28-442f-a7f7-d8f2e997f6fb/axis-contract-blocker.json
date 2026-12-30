@@ -1,0 +1,47 @@
+{
+  "observed_at": "2026-12-30T21:24:57.270Z",
+  "phase_authorized": true,
+  "source_commit": "22f877d5b1e2432346fdef2a3866e6100a1e4899",
+  "source_tree": "b65923000a32915afaa1c3d10684b4c8c37efed7",
+  "owner_manifest": {
+    "path": "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/code-review/contracts.json",
+    "produces": [],
+    "accepts": [],
+    "contracts": {},
+    "upgrades": []
+  },
+  "contract_validation": {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/code-review"
+    ],
+    "exit_code": 0
+  },
+  "contract_resolution": {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "/home/zenobius/.omp/agent/bundles/matt-pocock/skills/code-review",
+      "--contract",
+      "code-review-axis/v1"
+    ],
+    "exit_code": 1,
+    "stderr": "Requested contract has no authoritative definition in this manifest."
+  },
+  "authority": "code-review references/contracts.md declares both axes to be prose and says code-review owns no structured review-body record. result-delivery checks the declared domain identity but does not validate domain content.",
+  "prior_payload_observation": {
+    "identity": "schemaVersion: code-review-axis/v1",
+    "authority_established": false
+  },
+  "axes_launched": [],
+  "blocker": "The phase requires current owning typed axis schemas. No owner definition exists for the retained code-review-axis/v1 identity. No schema or fallback was invented.",
+  "lsp": {
+    "attempt": "symbols coverage.ts",
+    "result": "Failed to initialize TypeScript language server: Could not find a valid TypeScript installation."
+  },
+  "source_review_complete": false,
+  "source_modified": false
+}
