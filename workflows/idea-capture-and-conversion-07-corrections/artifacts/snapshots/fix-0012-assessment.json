@@ -1,0 +1,24 @@
+{
+  "observed_at": "2026-12-30T22:52:41.597Z",
+  "canonical_ref": "tracker/tickets/idea-capture-and-conversion-07-corrections.md",
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets"
+  ],
+  "source_commit": "22f877d5b1e2432346fdef2a3866e6100a1e4899",
+  "source_tree": "b65923000a32915afaa1c3d10684b4c8c37efed7",
+  "current_inspection": "fix/begin, requiredApprovalfalse, historyValidtrue; source unchanged and current usable STD-4 classified blocking.",
+  "current_review_ref": "workflows/idea-capture-and-conversion-07-corrections/events/review-result-4556bdc3-ef9f-4fac-b547-63ad90494248.yaml",
+  "accepted_review_ref": "workflows/idea-capture-and-conversion-07-corrections/events/review-complete-0011.yaml",
+  "worker_shutdown": "confirmed",
+  "goal_reconciliation_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reconciled_0093.yaml",
+  "last_complete_scope_inventory_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/review-0008-coordination.json",
+  "current_inventory_attempt_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/fix-0012-coordination-attempt.json",
+  "decision": "Original through-finish authority covers sole current STD-4. Known owned source and closed acknowledged prior worker, no outstanding own dispatch. Preserve unrelated streams and avoid shared-engine/worktree behavior changes. Unknown cross-stream inventory/compatibility stays a risk; private owning-record writers are the intended scope.",
+  "hazards": [
+    "Canonical lock identity across aliases",
+    "Common acquisition ordering and non-reentrant ordinary coverage/selected-upgrade paths",
+    "All registered owning writes of the same idea, including generic selected-upgrade route when exposed",
+    "Pure shared-upgrade owner hooks and truthful persisted-result/cleanup reporting"
+  ],
+  "integration": "Fresh entire-source review after fix; current-base candidate producer/consumer checks and normal hooks remain mandatory."
+}
