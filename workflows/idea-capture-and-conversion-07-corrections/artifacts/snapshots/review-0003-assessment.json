@@ -1,0 +1,41 @@
+{
+  "observed_at": "2026-12-30T10:41:11.848Z",
+  "canonical_ref": "tracker/tickets/idea-capture-and-conversion-07-corrections.md",
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/capturing-ideas",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec"
+  ],
+  "inventory_complete": false,
+  "hard_blockers": [],
+  "ownership": "unknown",
+  "reservations": [],
+  "source_observations": [
+    {
+      "checkout": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "source": {
+        "state": "available",
+        "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+        "branch": "feature/idea-capture-and-conversion-07-corrections",
+        "commit": "b185f0d721f1e6177425e6ad079eb9aae90da6b1",
+        "candidates": 1
+      },
+      "errors": []
+    }
+  ],
+  "worker_run": "8543ec0f-2784-4d90-90b6-ba10d02f203f",
+  "worker_shutdown": "confirmed",
+  "accepted_implementation_ref": "workflows/idea-capture-and-conversion-07-corrections/events/start-complete-0002.yaml",
+  "decision": "Fresh exact clean source review under original approved through-finish authority. Known caller-owned source and accepted implementation; no live owner/reservation. Unknown inventory does not prove compatibility; preserve unrelated streams and assess current-base contracts later.",
+  "review_base_commit": "225e53d1340dcd895d7eea960447420bd8b02826",
+  "source_commit": "b185f0d721f1e6177425e6ad079eb9aae90da6b1",
+  "source_tree": "764ec8b810be2dd4f05194bc61cb312240d2981e",
+  "remaining_risks": [
+    "Analyzed correction/v1 proposal identity, exact current approval, immutable original text and stable concept IDs",
+    "Shared per-concept meaning/revision/equivalence authority across ideas, research, grilling and conversion",
+    "Coverage/v2 content-versus-implementation freshness, publication evidence and historical/v1 selected upgrade guards",
+    "Public record correction/read/list/status/coverage/to-spec CLI and callers; no application/muxer dependency",
+    "Capture/grilling/to-spec owning contract manifests and generic correction playbooks"
+  ]
+}
