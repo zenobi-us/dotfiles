@@ -1,0 +1,25 @@
+{
+  "observed_at": "2026-12-30T22:28:20.125Z",
+  "canonical_ref": "tracker/tickets/idea-capture-and-conversion-07-corrections.md",
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/capturing-ideas",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec",
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json"
+  ],
+  "coordination_attempt_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/review-0010-coordination-attempt.json",
+  "source_inspection_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/review-0010-source-inspection.json",
+  "source_commit": "22f877d5b1e2432346fdef2a3866e6100a1e4899",
+  "source_tree": "b65923000a32915afaa1c3d10684b4c8c37efed7",
+  "review_base_commit": "62203eac4bdcb51277107b3f7850f27b6e3a5f79",
+  "decision": "Fresh read-only exact-source review under original approval. Current canonical inspector gives review/retry, no required approval, historyValidtrue and no diagnostics. Known source provenance is accepted fix0007 and accepted blocked review0009; both workers fully stopped. Goal88 reconciles the only prior reservation. No source, scope or owner change is observed. Full inventory timed out, so cross-stream completeness/compatibility stays unknown; no global compatibility claim or exclusive integration operation occurs.",
+  "last_verified_source_inventory_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/review-0008-coordination.json",
+  "stopped_worker_refs": [
+    "workflows/idea-capture-and-conversion-07-corrections/events/fix-complete-0007.yaml",
+    "workflows/idea-capture-and-conversion-07-corrections/events/review-complete-0009.yaml"
+  ],
+  "preserve": "All unrelated source/schema/resolver/tracker streams; frozen source and sealed genuine evidence. Stop if source changes or concrete ownership/reservation conflict appears.",
+  "integration": "Current-base affected-interface assessment and19 candidate checks+normalhook still required. Root-only prose prerequisite remains separate from frozen product source."
+}

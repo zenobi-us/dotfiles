@@ -1,0 +1,5 @@
+{
+  "reference": "file:references/contracts/prose-v1.json",
+  "path": "/home/zenobius/.omp/agent/bundles/agent-core/skills/result-delivery/references/contracts/prose-v1.json",
+  "content": "{\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n  \"title\": \"result-prose/v1\",\n  \"description\": \"Generic carrier for nonempty unversioned prose. This identity versions only the carrier, not the report body or its domain claims. Delivery uses the existing result-delivery/v2 envelope.\",\n  \"type\": \"object\",\n  \"required\": [\"schemaVersion\", \"text\"],\n  \"properties\": {\n    \"schemaVersion\": { \"const\": \"result-prose/v1\" },\n    \"text\": { \"type\": \"string\", \"minLength\": 1, \"pattern\": \"\\\\S\" }\n  },\n  \"additionalProperties\": false\n}\n"
+}
