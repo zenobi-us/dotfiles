@@ -2,7 +2,7 @@
 // This CLI exposes the same delivery boundary used directly by operation CLIs.
 import { Crust } from "@crustjs/core@^0.0.19";
 import { helpPlugin } from "@crustjs/plugins@^0.1.2";
-import { acknowledgeResult, deliverResult, loadDeliveryContext, readDeliveredResult, readDeliveryReference } from "./delivery.ts";
+import { acknowledgeResult, createProseResult, deliverResult, loadDeliveryContext, readDeliveredResult, readDeliveryReference, type DeliveryContext } from "./delivery.ts";
 
 const app = new Crust("result-delivery").meta({
   description: "Route result output, publish durable artifacts, and verify or acknowledge a handoff.",
@@ -20,6 +20,16 @@ const route = app.sub("route")
     });
   });
 
+async function presentationContext(file?: string, format?: string): Promise<DeliveryContext> {
+  if (format !== undefined && format !== "human" && format !== "json") throw new Error("--format must be human or json.");
+  const context = await loadDeliveryContext(file);
+  if (format !== undefined && context.mode !== "artifact-reference") {
+    context.mode = format;
+    context.audience = format === "json" ? "machine" : "human";
+  }
+  return context;
+}
+
 const emit = app.sub("emit")
   .meta({ description: "Deliver a domain JSON object from --input or stdin. Artifact delivery cannot be overridden." })
   .flags({
@@ -29,14 +39,7 @@ const emit = app.sub("emit")
   })
   .run(async ({ flags }) => {
     await reportErrors(async () => {
-      if (flags.format !== undefined && flags.format !== "human" && flags.format !== "json") {
-        throw new Error("--format must be human or json.");
-      }
-      const context = await loadDeliveryContext(flags.context);
-      if (flags.format !== undefined && context.mode !== "artifact-reference") {
-        context.mode = flags.format;
-        context.audience = flags.format === "json" ? "machine" : "human";
-      }
+      const context = await presentationContext(flags.context, flags.format);
       if (flags.input === undefined && process.stdin.isTTY) throw new Error("Pass --input or pipe a domain JSON object to stdin.");
       const source = flags.input === undefined ? await Bun.stdin.text() : await Bun.file(flags.input).text();
       let result: unknown;
@@ -47,6 +50,23 @@ const emit = app.sub("emit")
       }
       if (result === null || typeof result !== "object" || Array.isArray(result)) throw new Error("Input must contain a JSON object.");
       console.log(await deliverResult(result as Record<string, unknown>, context));
+    });
+  });
+
+const emitProse = app.sub("emit-prose")
+  .meta({ description: "Deliver unversioned UTF-8 prose in the owned result-prose/v1 carrier." })
+  .flags({
+    ...contextFlag,
+    input: { type: "string", description: "Read UTF-8 prose from this file instead of stdin." },
+    format: { type: "string", description: "Presentation: human or json. Does not replace assigned artifact delivery." },
+  })
+  .run(async ({ flags }) => {
+    await reportErrors(async () => {
+      const context = await presentationContext(flags.context, flags.format);
+      if (flags.input === undefined && process.stdin.isTTY) throw new Error("Pass --input or pipe UTF-8 prose to stdin.");
+      const bytes = flags.input === undefined ? await Bun.stdin.arrayBuffer() : await Bun.file(flags.input).arrayBuffer();
+      const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+      console.log(await deliverResult(createProseResult(text), context));
     });
   });
 
@@ -90,4 +110,4 @@ async function reportErrors(action: () => Promise<void>): Promise<void> {
   }
 }
 
-app.use(helpPlugin()).command(route).command(emit).command(read).command(ack).execute();
+app.use(helpPlugin()).command(route).command(emit).command(emitProse).command(read).command(ack).execute();

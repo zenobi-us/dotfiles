@@ -9,6 +9,9 @@ import { fileURLToPath } from "node:url";
 import { loadContracts } from "../../skill-contracts/scripts/contracts.ts";
 import currentDefinition from "../references/contracts/delivery-v2.json";
 import historicalDefinition from "../references/contracts/delivery-v1.json";
+import proseDefinition from "../references/contracts/prose-v1.json";
+
+export type ProseResult = { schemaVersion: "result-prose/v1"; text: string };
 
 export interface DeliveryContext {
   schemaVersion: "result-delivery/v2";
@@ -32,6 +35,17 @@ const validators = {
   "result-delivery/v1": ajv.compile(historicalDefinition),
   "result-delivery/v2": ajv.compile(currentDefinition),
 };
+const proseValidator = ajv.compile(proseDefinition);
+
+export function assertProseResult(value: unknown): asserts value is ProseResult {
+  if (!proseValidator(value)) throw new Error(`Invalid result-prose/v1 payload: ${ajv.errorsText(proseValidator.errors)}`);
+}
+
+export function createProseResult(text: string): ProseResult {
+  const result: ProseResult = { schemaVersion: "result-prose/v1", text };
+  assertProseResult(result);
+  return result;
+}
 
 /** Rejects malformed contexts, including incomplete artifact identities. */
 export function parseDeliveryContext(value: unknown): DeliveryContext {
@@ -86,12 +100,14 @@ export async function deliverResult(result: Record<string, unknown>, context: De
   const parsed = parseDeliveryContext(context);
   object(result, "Domain result");
   const canonical = canonicalJson(result);
-  if (parsed.mode === "json") return JSON.stringify(JSON.parse(canonical), null, 2);
-  if (parsed.mode === "human") return humanResult(JSON.parse(canonical));
+  const normalized: Record<string, unknown> = JSON.parse(canonical);
+  if (parsed.mode !== "artifact-reference") validateOwnedPayload(normalized);
+  if (parsed.mode === "json") return JSON.stringify(normalized, null, 2);
+  if (parsed.mode === "human") return humanResult(normalized);
   const artifact = artifactContext(parsed);
-  validateResult(result, artifact);
+  validateResult(normalized, artifact);
   const sha256 = digest(canonical);
-  const envelope = { schemaVersion: SCHEMA, kind: "result", runId: artifact.runId, operationId: artifact.operationId, sha256, ref: artifact.target.ref, resultSchema: artifact.target.schema, result: JSON.parse(canonical) };
+  const envelope = { schemaVersion: SCHEMA, kind: "result", runId: artifact.runId, operationId: artifact.operationId, sha256, ref: artifact.target.ref, resultSchema: artifact.target.schema, result: normalized };
   const directory = await openParent(artifact.target.path);
   try {
     await publishTransportAt(directory, basename(artifact.target.path), envelope);
@@ -172,9 +188,17 @@ function text(value: unknown, field: string): string {
 }
 
 function validateResult(result: Record<string, unknown>, context: ArtifactContext): void {
-  // The owner validates domain structure. Transport checks only the assigned identity.
+  // Other owners validate their domain structure; this owner also validates its prose carrier.
   const identity = Object.hasOwn(result, "schemaVersion") ? result.schemaVersion : result.schema;
   if (identity !== context.target.schema || (Object.hasOwn(result, "schema") && Object.hasOwn(result, "schemaVersion"))) throw new Error("Domain result schema does not match target.schema.");
+  validateOwnedPayload(result);
+}
+
+function validateOwnedPayload(result: Record<string, unknown>): void {
+  const current = result.schemaVersion;
+  const historical = result.schema;
+  if ((typeof current === "string" && current.startsWith("result-prose/"))
+    || (typeof historical === "string" && historical.startsWith("result-prose/"))) assertProseResult(result);
 }
 
 function canonicalJson(value: unknown, ancestors = new Set<object>()): string {
@@ -348,6 +372,7 @@ function safeText(value: string): string {
 }
 
 function humanResult(result: Record<string, unknown>): string {
+  if (result.schemaVersion === "result-prose/v1") return (result as ProseResult).text.split("\n").map(safeText).join("\n");
   const validation = resultObject(result.validation);
   const publication = resultObject(result.publication);
   const plan = resultObject(result.plan);

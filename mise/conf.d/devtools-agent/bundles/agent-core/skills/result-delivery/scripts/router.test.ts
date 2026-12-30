@@ -41,6 +41,59 @@ async function cli(args: string[], options: { stdin?: string; context?: string; 
 }
 
 describe("public delivery CLI", () => {
+  test("prose file delivery uses the assigned envelope, verified read and matching acknowledgement", async () => {
+    const prose = "# Standards\n\nNo blocker. Reviewed source abc123.\n\n## Spec\nApproved meaning preserved — no capture.\n";
+    context.target!.schema = "result-prose/v1";
+    await writeFile(contextFile, JSON.stringify(context));
+    const input = join(root, "report.md");
+    await writeFile(input, prose);
+    const emitted = await cli(["emit-prose", "--format", "human", "--input", input], { context: contextFile, role: "child" });
+    expect(emitted.code).toBe(0);
+    const reference = JSON.parse(emitted.stdout);
+    expect(reference.schemaVersion).toBe("result-delivery/v2");
+    expect(reference.resultSchema).toBe("result-prose/v1");
+    const bytes = await readFile(context.target!.path, "utf8");
+    const read = await cli(["read"], { context: contextFile });
+    expect(read.code).toBe(0);
+    expect(JSON.parse(read.stdout)).toEqual({ schemaVersion: "result-prose/v1", text: prose });
+    const ack = await cli(["ack", "--sha256", reference.sha256], { context: contextFile });
+    expect(ack.code).toBe(0);
+    expect(JSON.parse(ack.stdout)).toEqual({ ...reference, kind: "acknowledgement" });
+    const recovered = await cli(["emit-prose", "--context", contextFile, "--input", input]);
+    expect(recovered.code).toBe(0);
+    expect(JSON.parse(recovered.stdout)).toEqual(reference);
+    expect(await readFile(context.target!.path, "utf8")).toBe(bytes);
+  });
+
+  test("prose stdin supports human and machine presentation without adding a body identity", async () => {
+    const prose = "# Spec\n\nNo missing requirement.\n";
+    const human = await cli(["emit-prose"], { stdin: prose });
+    expect(human.code).toBe(0);
+    expect(human.stdout).toBe(`${prose}\n`);
+    const machine = await cli(["emit-prose", "--format", "json"], { stdin: prose });
+    expect(machine.code).toBe(0);
+    expect(JSON.parse(machine.stdout)).toEqual({ schemaVersion: "result-prose/v1", text: prose });
+    expect(await readdir(root)).toEqual(["context.json"]);
+  });
+
+  test("invalid prose, wrong assigned schema and missing child context cannot publish", async () => {
+    for (const invocation of [
+      cli(["emit-prose"], { stdin: " \n\t" }),
+      cli(["emit-prose", "--context", contextFile], { stdin: "Valid prose." }),
+      cli(["emit-prose"], { stdin: "Valid prose.", role: "child" }),
+    ]) {
+      const result = await invocation;
+      expect(result.code).toBe(1);
+      expect(result.stdout).toBe("");
+    }
+    const input = join(root, "invalid-utf8");
+    await writeFile(input, Buffer.from([0xff]));
+    const invalid = await cli(["emit-prose", "--input", input]);
+    expect(invalid.code).toBe(1);
+    expect(invalid.stdout).toBe("");
+    expect(await readdir(root)).toEqual(["context.json", "invalid-utf8"]);
+  });
+
   test("route defaults to human output without consulting terminal or muxer markers", async () => {
     const routed = await cli(["route"]);
     expect(routed.code).toBe(0);

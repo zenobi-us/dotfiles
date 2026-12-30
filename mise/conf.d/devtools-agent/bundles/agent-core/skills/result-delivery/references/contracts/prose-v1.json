@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "result-prose/v1",
+  "description": "Generic carrier for nonempty unversioned prose. This identity versions only the carrier, not the report body or its domain claims. Delivery uses the existing result-delivery/v2 envelope.",
+  "type": "object",
+  "required": ["schemaVersion", "text"],
+  "properties": {
+    "schemaVersion": { "const": "result-prose/v1" },
+    "text": { "type": "string", "minLength": 1, "pattern": "\\S" }
+  },
+  "additionalProperties": false
+}
