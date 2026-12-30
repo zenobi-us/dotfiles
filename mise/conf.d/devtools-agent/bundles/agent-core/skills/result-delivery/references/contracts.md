@@ -1,6 +1,6 @@
 # Delivery contracts
 
-`contracts.json` declares one transport family with explicit record kinds. The authoritative JSON definitions are `contracts/delivery-v2.json` and `contracts/delivery-v1.json`. Shared consumers reference these files; they do not copy their definitions.
+`contracts.json` declares the transport family and a separate generic prose carrier. The transport definitions are `contracts/delivery-v2.json` and `contracts/delivery-v1.json`. The carrier definition is `contracts/prose-v1.json`. These paths are relative to this reference directory. Shared consumers reference these authoritative files.
 
 ## Current and historical identities
 
@@ -15,6 +15,9 @@ New transport records use only `schemaVersion: result-delivery/v2`. The v1 reade
 | `ack` stdout and new sidecar | result-delivery/v2 | acknowledgement |
 | JSON `emit` and `read` stdout | Domain-owned | Unchanged domain result |
 | Human `emit` stdout | Plain text | Short outcome and canonical references |
+| Generic prose payload | result-prose/v1 | Only `schemaVersion` and opaque nonempty `text`; body stays unversioned prose |
+
+For prose-only operations, read [Prose handoff](prose.md). The owner validates the generic carrier during delivery and reading. It does not interpret or version the prose body. Existing result-delivery/v2 envelopes and v1 readers remain unchanged.
 
 Transport acceptance does not validate domain content. The owner validates the domain result before delivery. Transport checks that exactly one domain identity field matches `target.schema`. It retains every domain field and computes SHA-256 over canonical JSON. `target.schema` and `resultSchema` describe the expected payload contract; they are not transport identity fields.
 
@@ -45,4 +48,7 @@ Matching duplicate delivery and acknowledgement can use retained v1 envelopes an
 ```
 
 For a retained context, keep its existing `schema: result-delivery/v1` identity and target unchanged. Human format flags never remove an assigned artifact handoff.
+
+
+
 

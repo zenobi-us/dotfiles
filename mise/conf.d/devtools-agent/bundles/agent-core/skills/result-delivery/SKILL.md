@@ -22,6 +22,7 @@ Produce the domain result once. Deliver it through the caller's contract. Show h
 | Condition | Read | Output |
 |---|---|---|
 | Human session without a required handoff | references/human-session.md | Short outcome and canonical references |
+| Prose without a domain record | references/prose.md | Owned generic carrier; body stays prose |
 | Child with an artifact contract | references/delegated-agent.md | Immutable result and a small reference |
 | Explicit machine JSON | references/machine-client.md | One JSON document on stdout |
 | Missing, conflicting or interrupted handoff | references/delivery-recovery.md | Retained state and a precise delivery error |
@@ -42,5 +43,6 @@ Artifact I/O currently requires Linux with /proc/self/fd and existing target par
 - **Completed review means success:** Show the review verdict and blocking findings. A completed review can have verdict FAILURE.
 
 Read references/validation.md when changing the route or checking the observed baseline, pressure cases and regression coverage.
+
 
 
