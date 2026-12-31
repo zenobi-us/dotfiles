@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "install",
+    "--filter",
+    "@zenobis/agent-bundle-agent-core",
+    "--filter",
+    "@zenobis/agent-bundle-matt-pocock",
+    "--frozen-lockfile",
+    "--ignore-scripts"
+  ],
+  "actual_argv": [
+    "timeout",
+    "--kill-after=5s",
+    "120s",
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "install",
+    "--filter",
+    "@zenobis/agent-bundle-agent-core",
+    "--filter",
+    "@zenobis/agent-bundle-matt-pocock",
+    "--frozen-lockfile",
+    "--ignore-scripts"
+  ],
+  "cwd": "/var/home/zenobius/.cache/idea-goal.FYfrvk/finish-worktrees/integration-44565694-78f4-407d-9c41-7e661a0db053",
+  "exit_code": 0,
+  "stdout": "bun install v1.4.4 (38afee6c8)\n\n+ typescript@5.9.3\n\n300 packages installed [408.00ms]\n",
+  "stderr": ""
+}

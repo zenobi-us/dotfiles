@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "timeout",
+    "--kill-after=1s",
+    "10s",
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "test",
+    "--timeout",
+    "30000",
+    "--test-name-pattern",
+    "^ticket breakdown requires its own approval; a coverage answer does not disclose slices$",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts"
+  ],
+  "cwd": "/var/home/zenobius/.cache/idea-goal.FYfrvk/finish-worktrees/integration-ac31ac2c-7434-4b79-952b-6cb95888e479",
+  "stdout": "bun test v1.4.4 (38afee6c8)\n",
+  "stderr": "\n 1 pass\n 45 filtered out\n 0 fail\n 4 expect() calls\nRan 1 test across 1 file. [2.16s]\n",
+  "exit_code": 0,
+  "duration_ms": 2282.2565139999997
+}

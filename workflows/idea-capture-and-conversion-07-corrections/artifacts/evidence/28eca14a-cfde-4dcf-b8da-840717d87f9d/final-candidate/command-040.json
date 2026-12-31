@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "bun",
+    "-e",
+    "const m=await Bun.file(\"mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\").json();const p=await Bun.file(\"mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json\").json();if(m.plugins.find(x=>x.name===p.name)?.version!==p.version)throw new Error(\"Plugin version metadata disagree\");"
+  ],
+  "actual_argv": [
+    "timeout",
+    "--kill-after=5s",
+    "60s",
+    "bun",
+    "-e",
+    "const m=await Bun.file(\"mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\").json();const p=await Bun.file(\"mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json\").json();if(m.plugins.find(x=>x.name===p.name)?.version!==p.version)throw new Error(\"Plugin version metadata disagree\");"
+  ],
+  "cwd": "/var/home/zenobius/.cache/idea-goal.FYfrvk/finish-worktrees/integration-44565694-78f4-407d-9c41-7e661a0db053",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

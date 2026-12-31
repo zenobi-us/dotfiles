@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "test",
+    "--timeout",
+    "30000",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts",
+    "--test-name-pattern",
+    "actual initiative update|membership projection|selected record kind|ticket update and bulk|ticket updates support|mixed stores keep|standalone ticket check|CLI failures retain|actual CLI plans"
+  ],
+  "actual_argv": [
+    "timeout",
+    "--kill-after=5s",
+    "60s",
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "test",
+    "--timeout",
+    "30000",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts",
+    "--test-name-pattern",
+    "actual initiative update|membership projection|selected record kind|ticket update and bulk|ticket updates support|mixed stores keep|standalone ticket check|CLI failures retain|actual CLI plans"
+  ],
+  "cwd": "/var/home/zenobius/.cache/idea-goal.FYfrvk/finish-worktrees/integration-44565694-78f4-407d-9c41-7e661a0db053",
+  "exit_code": 0,
+  "stdout": "bun test v1.4.4 (38afee6c8)\n",
+  "stderr": "Error: mq::runtime\n\n  × Runtime error: Failed to read file /var/home/zenobius/.cache/idea-\n  │ goal.FYfrvk/records-migration-fUDaYV/repository/records/issues/\n  │ missing.md: /var/home/zenobius/.cache/idea-goal.FYfrvk/records-migration-\n  │ fUDaYV/repository/records/issues/missing.md not found\n   ╭─[:1:39]\n 1 │ import \"github.com/harehare/okf.mq\" | read_file(filename)\n   ·                                       ────┬────\n   ·                                           ╰── error occurred here\n   ╰────\n  help: A runtime error occurred during evaluation.\n\nError: mq::runtime\n\n  × Runtime error: Failed to read file /var/home/zenobius/.cache/idea-\n  │ goal.FYfrvk/records-migration-fUDaYV/repository/records/issues/\n  │ missing.md: /var/home/zenobius/.cache/idea-goal.FYfrvk/records-migration-\n  │ fUDaYV/repository/records/issues/missing.md not found\n   ╭─[:1:39]\n 1 │ import \"github.com/harehare/okf.mq\" | read_file(filename)\n   ·                                       ────┬────\n   ·                                           ╰── error occurred here\n   ╰────\n  help: A runtime error occurred during evaluation.\n\n\n 9 pass\n 33 filtered out\n 0 fail\n 81 expect() calls\nRan 9 tests across 1 file. [23.66s]\n"
+}

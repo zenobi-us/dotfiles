@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "--install=fallback",
+    "test",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/result-delivery/scripts/prose.test.ts"
+  ],
+  "actual_argv": [
+    "timeout",
+    "--kill-after=5s",
+    "60s",
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "--install=fallback",
+    "test",
+    "mise/conf.d/devtools-agent/bundles/agent-core/skills/result-delivery/scripts/prose.test.ts"
+  ],
+  "cwd": "/var/home/zenobius/.cache/idea-goal.FYfrvk/finish-worktrees/integration-44565694-78f4-407d-9c41-7e661a0db053",
+  "exit_code": 0,
+  "stdout": "bun test v1.4.4 (38afee6c8)\n",
+  "stderr": "\n 11 pass\n 0 fail\n 48 expect() calls\nRan 11 tests across 1 file. [218.00ms]\n"
+}

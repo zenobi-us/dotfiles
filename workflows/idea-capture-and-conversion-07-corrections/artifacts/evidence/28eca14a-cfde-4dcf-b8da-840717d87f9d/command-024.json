@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "test",
+    "--timeout",
+    "30000",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts"
+  ],
+  "actual_argv": [
+    "timeout",
+    "--kill-after=5s",
+    "60s",
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "test",
+    "--timeout",
+    "30000",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts"
+  ],
+  "cwd": "/var/home/zenobius/.cache/idea-goal.FYfrvk/finish-worktrees/integration-ac31ac2c-7434-4b79-952b-6cb95888e479",
+  "exit_code": 124,
+  "stdout": "bun test v1.4.4 (38afee6c8)\n",
+  "stderr": ""
+}

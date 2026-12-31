@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "wt",
+    "-C",
+    "/var/home/zenobius/.cache/idea-goal.FYfrvk/finish-worktrees/integration-44565694-78f4-407d-9c41-7e661a0db053",
+    "--config-set",
+    "merge.ff=true",
+    "merge",
+    "master",
+    "--no-commit",
+    "--no-rebase",
+    "--no-remove",
+    "--no-hooks",
+    "--format=json"
+  ],
+  "actual_argv": [
+    "wt",
+    "-C",
+    "/var/home/zenobius/.cache/idea-goal.FYfrvk/finish-worktrees/integration-44565694-78f4-407d-9c41-7e661a0db053",
+    "--config-set",
+    "merge.ff=true",
+    "merge",
+    "master",
+    "--no-commit",
+    "--no-rebase",
+    "--no-remove",
+    "--no-hooks",
+    "--format=json"
+  ],
+  "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "exit_code": 0,
+  "stdout": "{\n  \"branch\": \"integration/44565694-78f4-407d-9c41-7e661a0db053\",\n  \"target\": \"master\",\n  \"committed\": false,\n  \"squashed\": false,\n  \"rebased\": false,\n  \"merged\": true,\n  \"removed\": false\n}\n",
+  "stderr": "◎ Merging 1 commit to master @ 9de40639 (no commit/squash/rebase needed)\n  * 9de40639 fix: idea-capture-and-conversion-07-corrections\n   .../bundles/.claude-plugin/marketplace.json        |   2 +-\n   .../bundles/matt-pocock/.claude-plugin/plugin.json |   2 +-\n   .../matt-pocock/skills/capturing-ideas/SKILL.md    |   2 +-\n   .../skills/capturing-ideas/contracts.json          |   5 +-\n   .../capturing-ideas/references/corrections.md      |  14 +\n   .../matt-pocock/skills/grilling/contracts.json     |   3 +-\n   .../skills/reading-and-writing-tickets/SKILL.md    |   4 +\n   .../reading-and-writing-tickets/contracts.json     |  19 +-\n   .../references/contracts/corrections-v1.json       |  33 ++\n   .../references/contracts/coverage-upgrade.md       |  11 +\n   .../references/contracts/coverage-v2.json          | 135 ++++++++\n   .../references/contracts/coverage-v3.json          |  45 +++\n   .../references/corrections.md                      |  38 +++\n   .../references/coverage.md                         |   6 +-\n   .../references/grilling.md                         |   4 +-\n   .../references/ideas.md                            |   2 +-\n   .../scripts/artifact-contention.test.ts            | 224 ++++++++++++\n   .../scripts/corrections.ts                         | 121 +++++++\n   .../scripts/coverage-schema.ts                     |  16 +\n   .../scripts/coverage-upgrade.ts                    |  56 +++\n   .../scripts/coverage.test.ts                       | 299 +++++++++++++++-\n   .../scripts/coverage.ts                            |  82 +++--\n   .../scripts/destinations.ts                        |  31 ++\n   .../scripts/explorations.ts                        | 139 ++++----\n   .../scripts/grilling.test.ts                       |  19 +-\n   .../scripts/grilling.ts                            |   6 +-\n   .../scripts/idea-schema.ts                         |   3 +\n   .../reading-and-writing-tickets/scripts/ideas.ts   | 376 ++++++++++++---------\n   .../scripts/record-locks.ts                        |   8 +\n   .../reading-and-writing-tickets/scripts/records.ts |   7 +-\n   .../matt-pocock/skills/to-spec/contracts.json      |   7 +-\n   .../skills/to-spec/references/idea-conversion.md   |   4 +-\n   32 files changed, 1428 insertions(+), 295 deletions(-)\n✓ Merged to master (1 commit, 32 files, +1428, -295)\n○ Worktree preserved (--no-remove)\n"
+}

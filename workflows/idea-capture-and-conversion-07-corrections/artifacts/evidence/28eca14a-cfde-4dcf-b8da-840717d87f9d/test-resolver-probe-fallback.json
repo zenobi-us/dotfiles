@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "timeout",
+    "--kill-after=1s",
+    "6s",
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "--install=fallback",
+    "test",
+    "--test-name-pattern",
+    "^__finish_import_only_no_matching_test__$",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts"
+  ],
+  "cwd": "/var/home/zenobius/.cache/idea-goal.FYfrvk/finish-worktrees/integration-ac31ac2c-7434-4b79-952b-6cb95888e479",
+  "stdout": "bun test v1.4.4 (38afee6c8)\n",
+  "stderr": "\nerror: regex \"^__finish_import_only_no_matching_test__$\" matched 0 tests. Searched 1 file (skipping 46 tests) [225.00ms]\n",
+  "exit_code": 1
+}

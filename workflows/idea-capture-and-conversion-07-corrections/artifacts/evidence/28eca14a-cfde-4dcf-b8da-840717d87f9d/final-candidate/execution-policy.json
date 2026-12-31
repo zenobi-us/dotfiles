@@ -1,0 +1,26 @@
+{
+  "authorization": "Parent2634771 approved execution-only coverage cumulative cap300s in current finish0019. No new phase or source work.",
+  "original_whole_file_cap_seconds": 60,
+  "coverage_whole_file_cap_seconds": 300,
+  "per_test_timeout_ms": 30000,
+  "original21_argv_unchanged": true,
+  "fallback_added": false,
+  "tests_filtered": false,
+  "other_caps": "Install120s; all remaining checks60s",
+  "resolver_diagnosis": "Retracted. Default/fallback import-only discoveries finished224/225ms and registered46tests. First case passed811ms, second2.16s. Header-only output does not establish import failure.",
+  "preserved_failure_candidate": {
+    "branch": "integration/ac31ac2c-7434-4b79-952b-6cb95888e479",
+    "workspace": "/var/home/zenobius/.cache/idea-goal.FYfrvk/finish-worktrees/integration-ac31ac2c-7434-4b79-952b-6cb95888e479",
+    "commit": "878a3fff62bb8bd8dd1ba137bb889467f9d0b642"
+  },
+  "evidence_refs": [
+    "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/28eca14a-cfde-4dcf-b8da-840717d87f9d/resolver-probe-default.json",
+    "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/28eca14a-cfde-4dcf-b8da-840717d87f9d/resolver-probe-fallback.json",
+    "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/28eca14a-cfde-4dcf-b8da-840717d87f9d/test-resolver-probe-default.json",
+    "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/28eca14a-cfde-4dcf-b8da-840717d87f9d/test-resolver-probe-fallback.json",
+    "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/28eca14a-cfde-4dcf-b8da-840717d87f9d/first-test-trace.json",
+    "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/28eca14a-cfde-4dcf-b8da-840717d87f9d/first-test-subprocesses.jsonl",
+    "workflows/idea-capture-and-conversion-07-corrections/artifacts/evidence/28eca14a-cfde-4dcf-b8da-840717d87f9d/second-test-timing.json"
+  ],
+  "acceptance": "Run every original obligation once on new final candidate, preserve failed prior attempt and actual argv/full logs. Normal owner gates unchanged."
+}

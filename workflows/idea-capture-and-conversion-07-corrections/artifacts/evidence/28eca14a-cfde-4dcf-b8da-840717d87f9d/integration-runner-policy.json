@@ -1,0 +1,10 @@
+{
+  "operation": "Unchanged installed applyIntegration exported owner, same policy/source/base/reservation/normal hook/Worktrunk/publication path as CLI apply",
+  "frozen_checks_unchanged": true,
+  "checks": 21,
+  "supervision": "Exact frozen argv; timeout120s install and60s remaining, kill-after5s; no retry",
+  "evidence": "All stdout and stderr retained; helper CLI drops successful stderr. Actual returned candidate realpath/device/capacity checked before install.",
+  "placement_env": "WORKTRUNK_WORKTREE_PATH=/var/home/zenobius/.cache/idea-goal.FYfrvk/finish-worktrees/{{ branch | sanitize }}",
+  "source_changes": false,
+  "hook_bypass": false
+}

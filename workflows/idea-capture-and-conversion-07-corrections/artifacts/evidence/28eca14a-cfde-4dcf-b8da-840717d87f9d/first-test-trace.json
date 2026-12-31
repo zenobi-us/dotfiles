@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "timeout",
+    "--kill-after=1s",
+    "8s",
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "test",
+    "--preload",
+    "/var/home/zenobius/.cache/idea-goal.FYfrvk/finish-0019-trace-preload.ts",
+    "--test-name-pattern",
+    "^mixed ticket breakdown is wholly gated before existing updates or new writes$",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts"
+  ],
+  "cwd": "/var/home/zenobius/.cache/idea-goal.FYfrvk/finish-worktrees/integration-ac31ac2c-7434-4b79-952b-6cb95888e479",
+  "stdout": "bun test v1.4.4 (38afee6c8)\n",
+  "stderr": "\n 1 pass\n 45 filtered out\n 0 fail\n 3 expect() calls\nRan 1 test across 1 file. [811.00ms]\n",
+  "exit_code": 0
+}

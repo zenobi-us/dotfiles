@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "bash",
+    "-c",
+    "set -e; output=$(mktemp \"${TMPDIR:?}/idea-records.XXXXXX\"); trap 'rm -f \"$output\"' EXIT; mise exec -- bun build mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts --target bun --packages external --outfile \"$output\""
+  ],
+  "actual_argv": [
+    "timeout",
+    "--kill-after=5s",
+    "60s",
+    "bash",
+    "-c",
+    "set -e; output=$(mktemp \"${TMPDIR:?}/idea-records.XXXXXX\"); trap 'rm -f \"$output\"' EXIT; mise exec -- bun build mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts --target bun --packages external --outfile \"$output\""
+  ],
+  "cwd": "/var/home/zenobius/.cache/idea-goal.FYfrvk/finish-worktrees/integration-44565694-78f4-407d-9c41-7e661a0db053",
+  "exit_code": 0,
+  "stdout": "Bundled 79 modules in 11ms\n\n  idea-records.ltgNZJ  0.34 MB  (entry point)\n\n",
+  "stderr": ""
+}

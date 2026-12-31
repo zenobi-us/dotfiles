@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "timeout",
+    "--kill-after=1s",
+    "5s",
+    "mise",
+    "exec",
+    "--",
+    "bun",
+    "--install=fallback",
+    "-e",
+    "await import(\"./mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.ts\");console.log(\"IDEA MODULE RESOLVED\")"
+  ],
+  "cwd": "/var/home/zenobius/.cache/idea-goal.FYfrvk/finish-worktrees/integration-ac31ac2c-7434-4b79-952b-6cb95888e479",
+  "stdout": "IDEA MODULE RESOLVED\n",
+  "stderr": "",
+  "exit_code": 0
+}

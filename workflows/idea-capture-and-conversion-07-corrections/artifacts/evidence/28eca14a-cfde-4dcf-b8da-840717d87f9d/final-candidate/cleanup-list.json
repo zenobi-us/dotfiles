@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "cleanup-list-result/v1",
+  "repo": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "target": "master",
+  "removable": [
+    {
+      "branch": "integration/edbf7116-48f7-4bda-aa63-13d9acc07964",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-edbf7116-48f7-4bda-aa63-13d9acc07964",
+      "kind": "worktree",
+      "branch_deleted": true,
+      "reason": "all changes in",
+      "target": "master"
+    },
+    {
+      "branch": null,
+      "path": "/tmp/roguelite-pages-publish",
+      "kind": "stale_worktree",
+      "branch_deleted": false,
+      "reason": "ancestor of",
+      "target": "master"
+    },
+    {
+      "branch": "integration/44565694-78f4-407d-9c41-7e661a0db053",
+      "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/finish-worktrees/integration-44565694-78f4-407d-9c41-7e661a0db053",
+      "kind": "worktree",
+      "branch_deleted": true,
+      "reason": "ancestor of",
+      "target": "master"
+    },
+    {
+      "branch": "integration/ac31ac2c-7434-4b79-952b-6cb95888e479",
+      "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/finish-worktrees/integration-ac31ac2c-7434-4b79-952b-6cb95888e479",
+      "kind": "worktree",
+      "branch_deleted": true,
+      "reason": "all changes in",
+      "target": "master"
+    },
+    {
+      "branch": "archive/worktree-legacy-finish-attempts-421f00759a4e",
+      "path": null,
+      "kind": "branch_only",
+      "branch_deleted": true,
+      "reason": "all changes in",
+      "target": "master"
+    }
+  ],
+  "kept": [
+    {
+      "branch": "feature/idea-capture-and-conversion-07-corrections",
+      "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+      "processes": [
+        {
+          "pid": 3983903,
+          "command": "zsh",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+          "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+          "startTicks": "44770331"
+        },
+        {
+          "pid": 3984929,
+          "command": "omp",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+          "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+          "startTicks": "44770834"
+        },
+        {
+          "pid": 3997279,
+          "command": "python3",
+          "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+          "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+          "startTicks": "44780867"
+        }
+      ],
+      "reason": "processes run in the worktree: PID 3983903 (zsh) start 44770331 boot b08edc0f-9f7f-47dd-94ce-9dae37859a4a cwd /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections; PID 3984929 (omp) start 44770834 boot b08edc0f-9f7f-47dd-94ce-9dae37859a4a cwd /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections; PID 3997279 (python3) start 44780867 boot b08edc0f-9f7f-47dd-94ce-9dae37859a4a cwd /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections"
+    }
+  ]
+}
