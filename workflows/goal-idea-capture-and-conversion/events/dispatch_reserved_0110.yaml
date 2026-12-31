@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "dispatch_reserved_0110",
+  "parent_event": "limits_renewed_0109",
+  "kind": "dispatch_reserved",
+  "created_at": "2026-12-31T01:00:34.374Z",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-07-corrections.md",
+  "phase": "finish",
+  "attempt": 3,
+  "dispatch_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0110.yaml",
+  "phase_start_ref": "workflows/idea-capture-and-conversion-07-corrections/events/finish-0019.yaml",
+  "source_commit": "61e5fa48e7d6615a00bf97739ac0cde48e5ac25b",
+  "source_tree": "3fade23af2ed7d1189f6206df8c922c5f7494b75",
+  "review_complete_ref": "workflows/idea-capture-and-conversion-07-corrections/events/review-complete-0015.yaml",
+  "prior_finish_complete_ref": "workflows/idea-capture-and-conversion-07-corrections/events/finish-complete-0018.yaml",
+  "approval_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/storage-finish-recovery-0109.json",
+  "finish_authorization_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/finish-authorization-0019.json",
+  "coordination_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/finish-0019-coordination-attempt.json",
+  "coordination_assessment_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/finish-0019-assessment.json",
+  "scope_paths": [
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/capturing-ideas",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec",
+    "mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json",
+    "mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json"
+  ],
+  "integration_checks": 21,
+  "dispatch_limit": 32,
+  "dispatches_consumed": 31,
+  "remaining_dispatches": 1,
+  "configured_token_budget": 3500000,
+  "fixes_consumed": {
+    "idea-capture-and-conversion-06-to-tickets": 2,
+    "idea-capture-and-conversion-07-corrections": 2
+  },
+  "remaining_ticket_fix_cycles": 0,
+  "outstanding_dispatches": [
+    "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0110.yaml"
+  ],
+  "recovery_remaining_operations": [
+    "Reconcile actual base/remote/source/candidate state and prove no prior product integration; preserve all failure evidence and old candidate.",
+    "Use per-process WORKTRUNK_WORKTREE_PATH home-backed candidate placement; verify actual path/filesystem before dependency install. No saved configuration change or unrelated deletion.",
+    "Prepare fresh exact-reviewed-source/current-base plan, hold integration branch reservation, execute all21 declared checks and normal hooks with bound full logs.",
+    "Only after passing candidate gates, direct squash/nonforce origin/master publication and prove exact mapping/remote ancestry; no repeated verified merge.",
+    "Complete and publish canonical07 ticket via owner; verify exact remote bytes.",
+    "After product/tracker publication, close only recorded source and every prior/new owned candidate through Worktrunk cleanup; preserve dirty/busy/unknown resources.",
+    "Publish truthful bounded final result; parent verifies actual effects, stops worker and acknowledges."
+  ],
+  "execution_workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "candidate_placement": "Home filesystem via per-process Worktrunk worktree-path environment override; no persistent config change."
+}

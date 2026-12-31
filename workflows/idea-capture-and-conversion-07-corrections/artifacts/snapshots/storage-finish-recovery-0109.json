@@ -1,0 +1,41 @@
+{
+  "approved_at": "2026-12-31T00:58:52.890Z",
+  "user_answer": {
+    "finish_recovery": "approve-owned-dependency-relocation-scoped-finish-recovery-and-32-dispatches"
+  },
+  "goal_run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "canonical_ticket_ref": "tracker/tickets/idea-capture-and-conversion-07-corrections.md",
+  "source_commit": "61e5fa48e7d6615a00bf97739ac0cde48e5ac25b",
+  "source_tree": "3fade23af2ed7d1189f6206df8c922c5f7494b75",
+  "prior_dispatch_limit": 30,
+  "new_dispatch_limit": 32,
+  "consumed_dispatches": 30,
+  "remaining_dispatches": 2,
+  "configured_cumulative_token_budget": 3500000,
+  "fixes_consumed": {
+    "idea-capture-and-conversion-06-to-tickets": 2,
+    "idea-capture-and-conversion-07-corrections": 2
+  },
+  "remaining_ticket_fix_cycles": 0,
+  "authorization": "Resolve only owned dependency capacity/placement without deleting unrelated files; fresh source-preserving current-base finish validation/direct squash/nonforce origin-master publication/ticket completion/owned source and all recorded candidate cleanup after verified publication, then final whole-goal acceptance. Preserve same run/scope/all usage. No optional source fix or approval replay.",
+  "relocation": {
+    "from": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-edbf7116-48f7-4bda-aa63-13d9acc07964/node_modules",
+    "to": "/var/home/zenobius/.cache/idea-goal.FYfrvk/finish-recovery-dc96f7c8-partial-node_modules",
+    "completed": true,
+    "partial_dependencies_preserved": true,
+    "unrelated_files_deleted": false
+  },
+  "placement": {
+    "method": "Per-process WORKTRUNK_WORKTREE_PATH environment override passed through unchanged integration helper to Worktrunk; no persistent config edit or hook bypass.",
+    "template": "/var/home/zenobius/.cache/idea-goal.FYfrvk/finish-worktrees/{{ branch | sanitize }}",
+    "available_home_kib": 60403164,
+    "helper_boundary": "integration.ts applyIntegration lines111-121 delegates candidate creation to wt and inventories actual path; environment inherited by child processes.",
+    "lsp_symbols": "Root integration.ts document symbols succeeded; no unavailable-reference claim."
+  },
+  "publication": {
+    "pending_failure_metadata_commit": "d3c5e38cd05826647b48872dba27df31a33cd6a7",
+    "pushed": true,
+    "product_integrated": false,
+    "original_candidate_preserved": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-edbf7116-48f7-4bda-aa63-13d9acc07964"
+  }
+}
