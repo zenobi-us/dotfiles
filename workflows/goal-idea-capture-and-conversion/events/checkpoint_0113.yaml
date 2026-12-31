@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "checkpoint_0113",
+  "parent_event": "dispatch_reconciled_0112",
+  "kind": "checkpoint",
+  "created_at": "2026-12-31T07:45:10.550Z",
+  "status": "cleanup_only_recovery_authorized",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-07-corrections.md",
+  "approval_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/source-session-closure-approval-0020.json",
+  "source_owner_disposition_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/source-owner-release-0020.json",
+  "last_valid_receipt": "workflows/idea-capture-and-conversion-07-corrections/events/finish-complete-0020.yaml",
+  "source_commit": "61e5fa48e7d6615a00bf97739ac0cde48e5ac25b",
+  "source_tree": "3fade23af2ed7d1189f6206df8c922c5f7494b75",
+  "accepted_mapping": {
+    "merged_commit": "9de4063987fbffb31a8afb193c1997dc7f4f1bbc",
+    "tree": "8f4d0b74fd9be18af10228541705427cfcebf229",
+    "base_before": "a6068bd5c0a7ef79038828b93ac084ddc2421c71",
+    "tracker_commit": "9c413b87e35fccaefa79a72ee181854fac7878dc"
+  },
+  "parent_published_verification_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/parent-publication-verification-0020.txt",
+  "parent_integrated_checks": "13tests166assertions passed on published-main code; four env-i public reads/list-all calls show both retained ideasdone2/2. No app/muxer environment.",
+  "dispatch_limit": 32,
+  "dispatches_consumed": 31,
+  "remaining_dispatches": 1,
+  "configured_token_budget": 3500000,
+  "outstanding_dispatches": [],
+  "next_action": "Reserve distinct cleanup-only finalfinish worker. Only exactsource cleanup and terminal evidence permitted, then final six-ticket verification. No new integration/publication/ticket mutation or source/code edit."
+}

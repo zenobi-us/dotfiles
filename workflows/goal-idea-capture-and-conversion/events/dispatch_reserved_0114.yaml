@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "dispatch_reserved_0114",
+  "parent_event": "checkpoint_0113",
+  "kind": "dispatch_reserved",
+  "created_at": "2026-12-31T07:45:10.553Z",
+  "ticket_ref": "tracker/tickets/idea-capture-and-conversion-07-corrections.md",
+  "phase": "finish",
+  "attempt": 4,
+  "dispatch_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0114.yaml",
+  "phase_start_ref": "workflows/idea-capture-and-conversion-07-corrections/events/finish-0021.yaml",
+  "source_commit": "61e5fa48e7d6615a00bf97739ac0cde48e5ac25b",
+  "source_tree": "3fade23af2ed7d1189f6206df8c922c5f7494b75",
+  "prior_finish_complete_ref": "workflows/idea-capture-and-conversion-07-corrections/events/finish-complete-0020.yaml",
+  "approval_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/source-session-closure-approval-0020.json",
+  "source_owner_disposition_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/source-owner-release-0020.json",
+  "finish_authorization_ref": "workflows/idea-capture-and-conversion-07-corrections/artifacts/snapshots/finish-authorization-0021.json",
+  "recovery_remaining_operations": [
+    "Verify existing source61e5/tree3fade, accepted integration9de/expectedtree/parents/basea606, published tracker9c4 exactbytes and current remote ancestry; no domain replay.",
+    "Verify human-approved normal owner-block closure and actual source clean/busy/port guards. Preserve any new unknown owner; no force or signals.",
+    "Remove only exact source worktree and branch through cleanup-merged --min-age0s and Worktrunk. All3candidate resources already absent; verify, do not recreate.",
+    "Verify exact source/branch absence, retained reviewed source objects, unchanged unrelated base bytes/index, and publish terminal FINISHED evidence from surviving context. No integration/push/ticket-completion repetition."
+  ],
+  "dispatch_limit": 32,
+  "dispatches_consumed": 32,
+  "remaining_dispatches": 0,
+  "configured_token_budget": 3500000,
+  "fixes_consumed": {
+    "idea-capture-and-conversion-06-to-tickets": 2,
+    "idea-capture-and-conversion-07-corrections": 2
+  },
+  "remaining_ticket_fix_cycles": 0,
+  "outstanding_dispatches": [
+    "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0114.yaml"
+  ],
+  "next_action": "Distinct fresh surviving-context worker; sourcecleanup only, no repeated accepted operations. Then independent parent closure/final goal acceptance."
+}
