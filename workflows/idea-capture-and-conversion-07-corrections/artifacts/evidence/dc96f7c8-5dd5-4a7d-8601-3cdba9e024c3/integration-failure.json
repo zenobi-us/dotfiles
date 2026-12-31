@@ -1,0 +1,570 @@
+{
+  "error": "Integration validation failed: mise exec -- bun install --filter @zenobis/agent-bundle-agent-core --filter @zenobis/agent-bundle-matt-pocock --frozen-lockfile --ignore-scripts\nRetained candidate b0f14ee04197f713063ece77b6e135685378f112, branch integration/edbf7116-48f7-4bda-aa63-13d9acc07964, workspace /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-edbf7116-48f7-4bda-aa63-13d9acc07964. Validation: [{\"argv\":[\"wt\",\"-C\",\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-edbf7116-48f7-4bda-aa63-13d9acc07964\",\"hook\",\"pre-merge\",\"--var\",\"target=master\",\"--var\",\"target_worktree_path=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\"],\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-edbf7116-48f7-4bda-aa63-13d9acc07964\",\"exit_code\":0,\"output\":\"\",\"source_commit\":\"b0f14ee04197f713063ece77b6e135685378f112\",\"source_tree\":\"5c706b6df14356f08697f88500af6ad6cccb3cc5\"},{\"argv\":[\"mise\",\"exec\",\"--\",\"bun\",\"install\",\"--filter\",\"@zenobis/agent-bundle-agent-core\",\"--filter\",\"@zenobis/agent-bundle-matt-pocock\",\"--frozen-lockfile\",\"--ignore-scripts\"],\"cwd\":\"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-edbf7116-48f7-4bda-aa63-13d9acc07964\",\"exit_code\":1,\"output\":\"bun install v1.4.4 (38afee6c8)\\n\\n+ typescript@5.9.3\\n\\n230 packages installed [450.00ms]\\nFailed to install 70 packages\\n\\nENOSPC: No space left on device: failed to link package: yaml@2.9.1 (write)\\nENOSPC: No space left on device: failed to link package: node-fetch@3.3.2 (write)\\nENOSPC: No space left on device: failed to link package: @oh-my-pi/pi-natives-linux-x64@19.4.9 (write)\\nENOSPC: No space left on device: failed to link package: @silvia-odwyer/photon-node@0.3.4 (copyfile)\\nENOSPC: No space left on device: failed to link package: cross-spawn@7.0.6 (write)\\nENOSPC: No space left on device: failed to link package: web-streams-polyfill@3.3.3 (write)\\nENOSPC: No space left on device: failed to link package: path-key@3.1.1 (copyfile)\\nENOSPC: No space left on device: failed to link package: protobufjs@7.6.6 (write)\\nENOSPC: No space left on device: failed to link package: minimatch@10.2.6 (write)\\nENOSPC: No space left on device: failed to link package: lucide-react@1.92.0 (write)\\nENOSPC: No space left on device: failed to link package: chalk@6.0.0 (copyfile)\\nENOSPC: No space left on device: failed to link package: https-proxy-agent@7.0.6 (copyfile)\\nENOSPC: No space left on device: failed to link package: bun-types@1.4.5 (write)\\nENOSPC: No space left on device: failed to link package: @oh-my-pi/pi-coding-agent@19.4.9 (write)\\nENOSPC: No space left on device: failed to link package: @oh-my-pi/pi-tui@19.4.9 (write)\\nENOSPC: No space left on device: failed to link package: ajv@8.20.0 (write)\\nENOSPC: No space left on device: failed to link package: puppeteer-core@25.18.1 (copyfile)\\nENOSPC: No space left on device: failed to link package: jiti@2.7.0 (copyfile)\\nENOSPC: No space left on device: failed to link package: balanced-match@4.0.4 (copyfile)\\nENOSPC: No space left on device: failed to link package: p-retry@4.6.2 (copyfile)\\nENOSPC: No space left on device: failed to link package: @mixmark-io/domino@2.2.0 (write)\\nENOSPC: No space left on device: failed to link package: micromark-util-symbol@2.0.1 (write)\\nENOSPC: No space left on device: failed to link package: @earendil-works/pi-codemode@1.4.0 (copyfile)\\nENOSPC: No space left on device: failed to link package: axe-core@4.14.1 (copyfile)\\nENOSPC: No space left on device: failed to link package: @earendil-works/pi-coding-agent@1.4.0 (write)\\nENOSPC: No space left on device: failed to link package: google-auth-library@10.9.1 (copyfile)\\nENOSPC: No space left on device: failed to link package: long@5.3.2 (copyfile)\\nENOSPC: No space left on device: failed to link package: @protobufjs/pool@1.1.0 (copyfile)\\nENOSPC: No space left on device: failed to link package: brace-expansion@5.0.12 (copyfile)\\nENOSPC: No space left on device: failed to link package: @earendil-works/pi-ai@1.4.0 (copyfile)\\nENOSPC: No space left on device: failed to link package: extend@3.0.2 (copyfile)\\nENOSPC: No space left on device: failed to link package: wrap-ansi@9.0.2 (copyfile)\\nENOSPC: No space left on device: failed to link package: @babel/types@8.1.8 (copyfile)\\nENOSPC: No space left on device: failed to link package: @aws-sdk/xml-builder@3.972.41 (copyfile)\\nENOSPC: No space left on device: failed to link package: partial-json@0.1.7 (copyfile)\\nENOSPC: No space left on device: failed to link package: micromark-util-normalize-identifier@2.0.1 (copyfile)\\nENOSPC: No space left on device: failed to link package: ecdsa-sig-formatter@1.0.11 (copyfile)\\nENOSPC: No space left on device: failed to link package: ignore@7.0.8 (write)\\nENOSPC: No space left on device: failed to link package: @earendil-works/pi-mcp@1.4.0 (copyfile)\\nENOSPC: No space left on device: failed to link package: require-from-string@2.0.2 (write)\\nENOSPC: No space left on device: failed to link package: gaxios@7.3.1 (write)\\nENOSPC: No space left on device: failed to link package: strip-ansi@7.2.0 (copyfile)\\nENOSPC: No space left on device: failed to link package: @opentelemetry/sdk-trace@3.1.1 (copyfile)\\nENOSPC: No space left on device: failed to link package: safe-buffer@5.2.1 (copyfile)\\nENOSPC: No space left on device: failed to link package: tslib@2.8.1 (copyfile)\\nENOSPC: No space left on device: failed to link package: @protobufjs/path@1.1.2 (copyfile)\\nENOSPC: No space left on device: failed to link package: @protobufjs/utf8@1.1.2 (copyfile)\\nENOSPC: No space left on device: failed to link package: micromark-util-resolve-all@2.0.1 (copyfile)\\nENOSPC: No space left on device: failed to link package: @smithy/types@4.19.0 (copyfile)\\nENOENT: No such file or directory: failed to link package: highlight.js@10.7.3 (open)\\nENOSPC: No space left on device: failed to link package: he@1.2.0 (copyfile)\\nENOSPC: No space left on device: failed to link package: @protobufjs/float@1.0.2 (copyfile)\\nENOSPC: No space left on device: failed to link package: @smithy/core@3.36.2 (write)\\nENOSPC: No space left on device: failed to link package: @oh-my-pi/pi-agent-core@19.4.9 (write)\\nENOSPC: No space left on device: failed to link package: @oh-my-pi/pi-ai@19.4.9 (copyfile)\\nENOSPC: No space left on device: failed to link package: openai@7.19.0 (write)\\nENOSPC: No space left on device: failed to link package: @opentelemetry/exporter-trace-otlp-proto@0.301.2 (write)\\nENOSPC: No space left on device: failed to link package: @opentelemetry/api@1.10.0 (write)\\nENOSPC: No space left on device: failed to link package: json-schema-to-ts@3.1.1 (write)\\nENOSPC: No space left on device: failed to link package: @opentelemetry/resources@3.1.1 (write)\\nENOSPC: No space left on device: failed to link package: rollup@4.63.1 (copyfile)\\nENOENT: No such file or directory: failed to link package: @oh-my-pi/omptype@19.4.9 (open)\\nENOSPC: No space left on device: failed to link package: @anthropic-ai/sdk@0.129.0 (write)\\nENOSPC: No space left on device: failed to link package: chokidar@3.6.0 (copyfile)\\nENOSPC: No space left on device: failed to link package: typebox@1.3.27 (write)\\nENOENT: No such file or directory: failed to link package: @oh-my-pi/pi-catalog@19.4.9 (open)\\nENOSPC: No space left on device: failed to link package: chromium-bidi@157.0.8090-0 (write)\\nENOSPC: No space left on device: failed to link package: @oh-my-pi/snapcompact@19.4.9 (copyfile)\\nENOSPC: No space left on device: failed to link package: @aws-sdk/eventstream-handler-node@3.972.38 (copyfile)\\nENOSPC: No space left on device: failed to link package: @oh-my-pi/omp-stats@19.4.9 (copyfile)\\n\",\"source_commit\":\"b0f14ee04197f713063ece77b6e135685378f112\",\"source_tree\":\"5c706b6df14356f08697f88500af6ad6cccb3cc5\"}]",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "actual_argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "git@github.com:zenobi-us/dotfiles.git\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/cli.ts",
+        "resolve",
+        "alignment",
+        "--json"
+      ],
+      "actual_argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/cli.ts",
+        "resolve",
+        "alignment",
+        "--json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"shared-context-resolution/v1\",\n  \"kind\": \"alignment\",\n  \"adapter\": \"markdown\",\n  \"store\": \"repository\",\n  \"root\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n  \"ref\": \".\",\n  \"publication\": \"repository\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/home/zenobius/.cache/worktree-integration/mq.lock",
+        "-I",
+        "raw",
+        "-F",
+        "json",
+        "import \"github.com/harehare/okf.mq\" | okf::okf_parse(.)",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/docs/agents/issue-tracker.md"
+      ],
+      "actual_argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/home/zenobius/.cache/worktree-integration/mq.lock",
+        "-I",
+        "raw",
+        "-F",
+        "json",
+        "import \"github.com/harehare/okf.mq\" | okf::okf_parse(.)",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/docs/agents/issue-tracker.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "{\n  \"frontmatter\": {\n    \"backend\": \"local-markdown\",\n    \"integration-method\": \"squash\",\n    \"integration-via\": \"direct\",\n    \"initiative-root\": \"tracker/initiatives\",\n    \"issue-root\": \"tracker/tickets\"\n  },\n  \"body\": \"# Issue tracker: Local Markdown\\n\\nLocal Markdown tickets are the source of truth. GitHub Issues are not the ticket store for these skills.\\n\\n## Paths\\n\\nUse the shared-context CLI to resolve every physical path. Ticket and initiative roots are relative to their selected stores.\\n\\n- Tracker collection: `shared-context resolve tracker --json`.\\n- Ticket collection: `shared-context resolve tickets --json`.\\n- Initiative collection: `shared-context resolve initiatives --json`.\\n- Ticket: `shared-context resolve ticket --id <stable-id> --json`.\\n- Initiative: `shared-context resolve initiative --id <initiative-id> --json`.\\n\\nDo not construct paths from `ALIGNMENT_ROOT` or frontmatter roots.\\n\\n## Ticket operations\\n\\nUse the `reading-and-writing-tickets` skill for initiative and ticket reads, writes, comments, membership, claims, and completion. Use the `commit` skill for tracker commits. Use `mq-query` for local Markdown content. Claims, reviews, and completion operations apply to executable tickets, not initiative specifications.\\n\\nStore each ticket at its resolved path. Use a stable ID as the filename. Store the title and sequence in frontmatter. Use these metadata fields: `id`, `title`, `type`, `triage`, `work_status`, `blocked_by`, and `parent` when applicable.\\n\\nNew tickets declare `schema: tracker-ticket/v1`; initiative indexes declare `schema: tracker-initiative/v1`. The ticket skill's shared validator owns field rules. Supported unversioned records remain readable; changing them requires an approved migration. Unknown explicit versions block writes. Use the ticket skill's `check` and `migrate plan/apply/check` operations; do not use storage migration or ad hoc schema edits.\\n\\nKeep `triage` separate from `work_status`. Triage describes readiness. Work status describes implementation progress. Use the role mapping in [Triage labels](triage-labels.md).\\n\\nSet `work_status: claimed` before implementation. Set `work_status: completed` only after verification, merge, and push succeed. A local implementation or successful test alone does not complete a ticket.\\n\\nAppend comments and conversation history under `## Comments`. Store review bodies under the resolved workflow's `artifacts/reviews/` directory. Add the verdict and review link to ticket comments.\\n\\n## Initiatives and wayfinding\\n\\nA spec is an initiative. Use one directory per resolved initiative. Its `index.md` holds `id` and `title` frontmatter, the complete specification, child ticket links under `## Tickets`, and discussion under `## Comments`. An optional `plan.md` holds execution planning, not a second specification. Publish through the ticket skill's initiative operation; do not create new specification tickets or separate `spec.md` files.\\n\\nFor wayfinding, use the initiative's `plan.md` as the map. Store child tickets at their resolved ticket paths. Set `parent` to the initiative ID and keep the initiative's child links consistent. Verify both through tracker discovery after membership changes. Preserve specification text and discussion.\\n\\nExisting specification tickets and separate specification files remain readable. Moving them or reparenting their children requires explicit migration approval. A new publication convention does not authorize migration.\\n\\nStore direct blockers in `blocked_by: [ticket-id, ...]`. Do not maintain a second authoritative reverse edge. Query open, unblocked, and unclaimed child tickets through the ticket skill.\\n\\nFor a resolved decision, append the answer under `## Answer` and link it from the initiative plan. Apply the same completion requirements as other tickets.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "rev-parse",
+        "--path-format=absolute",
+        "--git-common-dir"
+      ],
+      "actual_argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "rev-parse",
+        "--path-format=absolute",
+        "--git-common-dir"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "rev-parse",
+        "refs/heads/master"
+      ],
+      "actual_argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "rev-parse",
+        "refs/heads/master"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "c4cbaccac4744c79beb45248c7dc088859120d62\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+        "rev-parse",
+        "HEAD"
+      ],
+      "actual_argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "61e5fa48e7d6615a00bf97739ac0cde48e5ac25b\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+        "rev-parse",
+        "--path-format=absolute",
+        "--git-common-dir"
+      ],
+      "actual_argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+        "rev-parse",
+        "--path-format=absolute",
+        "--git-common-dir"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "rev-parse",
+        "--path-format=absolute",
+        "--git-common-dir"
+      ],
+      "actual_argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "rev-parse",
+        "--path-format=absolute",
+        "--git-common-dir"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/.git\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+        "status",
+        "--porcelain=v1"
+      ],
+      "actual_argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+        "status",
+        "--porcelain=v1"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "actual_argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "git@github.com:zenobi-us/dotfiles.git\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/cli.ts",
+        "resolve",
+        "alignment",
+        "--json"
+      ],
+      "actual_argv": [
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/cli.ts",
+        "resolve",
+        "alignment",
+        "--json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "{\n  \"schemaVersion\": \"shared-context-resolution/v1\",\n  \"kind\": \"alignment\",\n  \"adapter\": \"markdown\",\n  \"store\": \"repository\",\n  \"root\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n  \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n  \"ref\": \".\",\n  \"publication\": \"repository\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/home/zenobius/.cache/worktree-integration/mq.lock",
+        "-I",
+        "raw",
+        "-F",
+        "json",
+        "import \"github.com/harehare/okf.mq\" | okf::okf_parse(.)",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/docs/agents/issue-tracker.md"
+      ],
+      "actual_argv": [
+        "mise",
+        "exec",
+        "--",
+        "mq",
+        "--allow-http-import",
+        "--lockfile",
+        "/home/zenobius/.cache/worktree-integration/mq.lock",
+        "-I",
+        "raw",
+        "-F",
+        "json",
+        "import \"github.com/harehare/okf.mq\" | okf::okf_parse(.)",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/docs/agents/issue-tracker.md"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "{\n  \"frontmatter\": {\n    \"backend\": \"local-markdown\",\n    \"integration-method\": \"squash\",\n    \"integration-via\": \"direct\",\n    \"initiative-root\": \"tracker/initiatives\",\n    \"issue-root\": \"tracker/tickets\"\n  },\n  \"body\": \"# Issue tracker: Local Markdown\\n\\nLocal Markdown tickets are the source of truth. GitHub Issues are not the ticket store for these skills.\\n\\n## Paths\\n\\nUse the shared-context CLI to resolve every physical path. Ticket and initiative roots are relative to their selected stores.\\n\\n- Tracker collection: `shared-context resolve tracker --json`.\\n- Ticket collection: `shared-context resolve tickets --json`.\\n- Initiative collection: `shared-context resolve initiatives --json`.\\n- Ticket: `shared-context resolve ticket --id <stable-id> --json`.\\n- Initiative: `shared-context resolve initiative --id <initiative-id> --json`.\\n\\nDo not construct paths from `ALIGNMENT_ROOT` or frontmatter roots.\\n\\n## Ticket operations\\n\\nUse the `reading-and-writing-tickets` skill for initiative and ticket reads, writes, comments, membership, claims, and completion. Use the `commit` skill for tracker commits. Use `mq-query` for local Markdown content. Claims, reviews, and completion operations apply to executable tickets, not initiative specifications.\\n\\nStore each ticket at its resolved path. Use a stable ID as the filename. Store the title and sequence in frontmatter. Use these metadata fields: `id`, `title`, `type`, `triage`, `work_status`, `blocked_by`, and `parent` when applicable.\\n\\nNew tickets declare `schema: tracker-ticket/v1`; initiative indexes declare `schema: tracker-initiative/v1`. The ticket skill's shared validator owns field rules. Supported unversioned records remain readable; changing them requires an approved migration. Unknown explicit versions block writes. Use the ticket skill's `check` and `migrate plan/apply/check` operations; do not use storage migration or ad hoc schema edits.\\n\\nKeep `triage` separate from `work_status`. Triage describes readiness. Work status describes implementation progress. Use the role mapping in [Triage labels](triage-labels.md).\\n\\nSet `work_status: claimed` before implementation. Set `work_status: completed` only after verification, merge, and push succeed. A local implementation or successful test alone does not complete a ticket.\\n\\nAppend comments and conversation history under `## Comments`. Store review bodies under the resolved workflow's `artifacts/reviews/` directory. Add the verdict and review link to ticket comments.\\n\\n## Initiatives and wayfinding\\n\\nA spec is an initiative. Use one directory per resolved initiative. Its `index.md` holds `id` and `title` frontmatter, the complete specification, child ticket links under `## Tickets`, and discussion under `## Comments`. An optional `plan.md` holds execution planning, not a second specification. Publish through the ticket skill's initiative operation; do not create new specification tickets or separate `spec.md` files.\\n\\nFor wayfinding, use the initiative's `plan.md` as the map. Store child tickets at their resolved ticket paths. Set `parent` to the initiative ID and keep the initiative's child links consistent. Verify both through tracker discovery after membership changes. Preserve specification text and discussion.\\n\\nExisting specification tickets and separate specification files remain readable. Moving them or reparenting their children requires explicit migration approval. A new publication convention does not authorize migration.\\n\\nStore direct blockers in `blocked_by: [ticket-id, ...]`. Do not maintain a second authoritative reverse edge. Query open, unblocked, and unclaimed child tickets through the ticket skill.\\n\\nFor a resolved decision, append the answer under `## Answer` and link it from the initiative plan. Apply the same completion requirements as other tickets.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "check-ref-format",
+        "--branch",
+        "master"
+      ],
+      "actual_argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "check-ref-format",
+        "--branch",
+        "master"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "master\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "rev-parse",
+        "--verify",
+        "refs/heads/master^{commit}"
+      ],
+      "actual_argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "rev-parse",
+        "--verify",
+        "refs/heads/master^{commit}"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "c4cbaccac4744c79beb45248c7dc088859120d62\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "rev-parse",
+        "--verify",
+        "61e5fa48e7d6615a00bf97739ac0cde48e5ac25b^{tree}"
+      ],
+      "actual_argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "rev-parse",
+        "--verify",
+        "61e5fa48e7d6615a00bf97739ac0cde48e5ac25b^{tree}"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "3fade23af2ed7d1189f6206df8c922c5f7494b75\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "merge-tree",
+        "--write-tree",
+        "c4cbaccac4744c79beb45248c7dc088859120d62",
+        "61e5fa48e7d6615a00bf97739ac0cde48e5ac25b"
+      ],
+      "actual_argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "merge-tree",
+        "--write-tree",
+        "c4cbaccac4744c79beb45248c7dc088859120d62",
+        "61e5fa48e7d6615a00bf97739ac0cde48e5ac25b"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "5c706b6df14356f08697f88500af6ad6cccb3cc5\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "show-ref",
+        "--verify",
+        "--quiet",
+        "refs/worktree-reviews/61e5fa48e7d6615a00bf97739ac0cde48e5ac25b"
+      ],
+      "actual_argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "show-ref",
+        "--verify",
+        "--quiet",
+        "refs/worktree-reviews/61e5fa48e7d6615a00bf97739ac0cde48e5ac25b"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "update-ref",
+        "refs/worktree-reviews/61e5fa48e7d6615a00bf97739ac0cde48e5ac25b",
+        "61e5fa48e7d6615a00bf97739ac0cde48e5ac25b",
+        "0000000000000000000000000000000000000000"
+      ],
+      "actual_argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "update-ref",
+        "refs/worktree-reviews/61e5fa48e7d6615a00bf97739ac0cde48e5ac25b",
+        "61e5fa48e7d6615a00bf97739ac0cde48e5ac25b",
+        "0000000000000000000000000000000000000000"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "commit-tree",
+        "5c706b6df14356f08697f88500af6ad6cccb3cc5",
+        "-p",
+        "c4cbaccac4744c79beb45248c7dc088859120d62",
+        "-m",
+        "fix: idea-capture-and-conversion-07-corrections\n\nIntegrate reviewed source 61e5fa48e7d6615a00bf97739ac0cde48e5ac25b.\nReview: review-result-ae4b4d56-d5c9-44c6-b02d-1006ee42e902.\n"
+      ],
+      "actual_argv": [
+        "git",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "commit-tree",
+        "5c706b6df14356f08697f88500af6ad6cccb3cc5",
+        "-p",
+        "c4cbaccac4744c79beb45248c7dc088859120d62",
+        "-m",
+        "fix: idea-capture-and-conversion-07-corrections\n\nIntegrate reviewed source 61e5fa48e7d6615a00bf97739ac0cde48e5ac25b.\nReview: review-result-ae4b4d56-d5c9-44c6-b02d-1006ee42e902.\n"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "b0f14ee04197f713063ece77b6e135685378f112\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "wt",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "switch",
+        "--create",
+        "integration/edbf7116-48f7-4bda-aa63-13d9acc07964",
+        "--base",
+        "b0f14ee04197f713063ece77b6e135685378f112",
+        "--no-cd",
+        "--no-hooks"
+      ],
+      "actual_argv": [
+        "wt",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "switch",
+        "--create",
+        "integration/edbf7116-48f7-4bda-aa63-13d9acc07964",
+        "--base",
+        "b0f14ee04197f713063ece77b6e135685378f112",
+        "--no-cd",
+        "--no-hooks"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "◎ Creating worktree for integration/edbf7116-48f7-4bda-aa63-13d9acc07964...\nPreparing worktree (new branch 'integration/edbf7116-48f7-4bda-aa63-13d9acc07964')\nUpdating files:  16% (4516/27541)\rUpdating files:  17% (4682/27541)\rUpdating files:  18% (4958/27541)\rUpdating files:  19% (5233/27541)\rUpdating files:  20% (5509/27541)\rUpdating files:  21% (5784/27541)\rUpdating files:  22% (6060/27541)\rUpdating files:  23% (6335/27541)\rUpdating files:  24% (6610/27541)\rUpdating files:  25% (6886/27541)\rUpdating files:  26% (7161/27541)\rUpdating files:  27% (7437/27541)\rUpdating files:  28% (7712/27541)\rUpdating files:  29% (7987/27541)\rUpdating files:  30% (8263/27541)\rUpdating files:  31% (8538/27541)\rUpdating files:  32% (8814/27541)\rUpdating files:  33% (9089/27541)\rUpdating files:  34% (9364/27541)\rUpdating files:  34% (9423/27541)\rUpdating files:  35% (9640/27541)\rUpdating files:  36% (9915/27541)\rUpdating files:  37% (10191/27541)\rUpdating files:  38% (10466/27541)\rUpdating files:  39% (10741/27541)\rUpdating files:  40% (11017/27541)\rUpdating files:  41% (11292/27541)\rUpdating files:  42% (11568/27541)\rUpdating files:  43% (11843/27541)\rUpdating files:  44% (12119/27541)\rUpdating files:  45% (12394/27541)\rUpdating files:  46% (12669/27541)\rUpdating files:  47% (12945/27541)\rUpdating files:  48% (13220/27541)\rUpdating files:  49% (13496/27541)\rUpdating files:  50% (13771/27541)\rUpdating files:  51% (14046/27541)\rUpdating files:  51% (14171/27541)\rUpdating files:  52% (14322/27541)\rUpdating files:  53% (14597/27541)\rUpdating files:  54% (14873/27541)\rUpdating files:  55% (15148/27541)\rUpdating files:  56% (15423/27541)\rUpdating files:  57% (15699/27541)\rUpdating files:  58% (15974/27541)\rUpdating files:  59% (16250/27541)\rUpdating files:  60% (16525/27541)\rUpdating files:  61% (16801/27541)\rUpdating files:  62% (17076/27541)\rUpdating files:  63% (17351/27541)\rUpdating files:  64% (17627/27541)\rUpdating files:  65% (17902/27541)\rUpdating files:  66% (18178/27541)\rUpdating files:  67% (18453/27541)\rUpdating files:  67% (18633/27541)\rUpdating files:  68% (18728/27541)\rUpdating files:  69% (19004/27541)\rUpdating files:  70% (19279/27541)\rUpdating files:  71% (19555/27541)\rUpdating files:  72% (19830/27541)\rUpdating files:  73% (20105/27541)\rUpdating files:  74% (20381/27541)\rUpdating files:  75% (20656/27541)\rUpdating files:  76% (20932/27541)\rUpdating files:  77% (21207/27541)\rUpdating files:  78% (21482/27541)\rUpdating files:  79% (21758/27541)\rUpdating files:  79% (21901/27541)\rUpdating files:  80% (22033/27541)\rUpdating files:  81% (22309/27541)\rUpdating files:  82% (22584/27541)\rUpdating files:  83% (22860/27541)\rUpdating files:  84% (23135/27541)\rUpdating files:  85% (23410/27541)\rUpdating files:  86% (23686/27541)\rUpdating files:  87% (23961/27541)\rUpdating files:  88% (24237/27541)\rUpdating files:  89% (24512/27541)\rUpdating files:  90% (24787/27541)\rUpdating files:  91% (25063/27541)\rUpdating files:  92% (25338/27541)\rUpdating files:  93% (25614/27541)\rUpdating files:  94% (25889/27541)\rUpdating files:  94% (25957/27541)\rUpdating files:  95% (26164/27541)\rUpdating files:  96% (26440/27541)\rUpdating files:  97% (26715/27541)\rUpdating files:  98% (26991/27541)\rUpdating files:  99% (27266/27541)\rUpdating files: 100% (27541/27541)\rUpdating files: 100% (27541/27541), done.\nHEAD is now at b0f14ee0 fix: idea-capture-and-conversion-07-corrections\n✓ Created branch integration/edbf7116-48f7-4bda-aa63-13d9acc07964 from b0f14ee04197f713063ece77b6e135685378f112 and worktree @ /run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-edbf7116-48f7-4bda-aa63-13d9acc07964\n"
+    },
+    {
+      "argv": [
+        "wt",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "--config-set",
+        "list.full=false",
+        "--config-set",
+        "list.summary=false",
+        "list",
+        "--format=json"
+      ],
+      "actual_argv": [
+        "wt",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+        "--config-set",
+        "list.full=false",
+        "--config-set",
+        "list.summary=false",
+        "list",
+        "--format=json"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+      "exit_code": 0,
+      "stdout": "{\n  \"schema\": 2,\n  \"repo\": {\n    \"default_branch\": \"master\",\n    \"forge\": {\n      \"url\": \"https://github.com/zenobi-us/dotfiles\",\n      \"provider\": \"github\",\n      \"host\": \"github.com\",\n      \"owner\": \"zenobi-us\",\n      \"name\": \"dotfiles\",\n      \"remote\": \"origin\"\n    }\n  },\n  \"collected\": {\n    \"ci\": false,\n    \"summary\": false\n  },\n  \"items\": [\n    {\n      \"branch\": \"master\",\n      \"head\": {\n        \"sha\": \"c4cbaccac4744c79beb45248c7dc088859120d62\",\n        \"short_sha\": \"c4cbacca\",\n        \"subject\": \"chore(idea-capture-and-conversion-07-corrections): record surviving-context finisher\",\n        \"committed_at\": \"2026-12-31T00:33:54Z\"\n      },\n      \"worktree\": {\n        \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles\",\n        \"modified_at\": \"2026-12-31T00:37:18Z\",\n        \"main\": true,\n        \"current\": true,\n        \"previous\": true,\n        \"detached\": false,\n        \"branch_mismatch\": false,\n        \"duplicate_branch\": false,\n        \"changes\": {\n          \"staged\": false,\n          \"modified\": true,\n          \"untracked\": true,\n          \"renamed\": false,\n          \"deleted\": false,\n          \"conflicted\": false,\n          \"diff\": {\n            \"added\": 965,\n            \"deleted\": 35\n          }\n        }\n      },\n      \"upstream\": {\n        \"remote\": \"origin\",\n        \"branch\": \"master\",\n        \"ahead\": 0,\n        \"behind\": 0\n      },\n      \"display\": {\n        \"state\": \"is_main\",\n        \"symbols\": \"!?^|\",\n        \"statusline\": \"master  \\u001b[36m!\\u001b[39m\\u001b[36m?\\u001b[39m\\u001b[2m^\\u001b[22m\\u001b[2m|\\u001b[22m  @\\u001b[32m+965\\u001b[0m \\u001b[31m-35\\u001b[0m\"\n      }\n    },\n    {\n      \"branch\": \"integration/edbf7116-48f7-4bda-aa63-13d9acc07964\",\n      \"head\": {\n        \"sha\": \"b0f14ee04197f713063ece77b6e135685378f112\",\n        \"short_sha\": \"b0f14ee0\",\n        \"subject\": \"fix: idea-capture-and-conversion-07-corrections\",\n        \"committed_at\": \"2026-12-31T00:37:11Z\"\n      },\n      \"worktree\": {\n        \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-edbf7116-48f7-4bda-aa63-13d9acc07964\",\n        \"modified_at\": \"2026-12-31T00:37:11Z\",\n        \"main\": false,\n        \"current\": false,\n        \"previous\": false,\n        \"detached\": false,\n        \"branch_mismatch\": false,\n        \"duplicate_branch\": false,\n        \"changes\": {\n          \"staged\": false,\n          \"modified\": false,\n          \"untracked\": false,\n          \"renamed\": false,\n          \"deleted\": false,\n          \"conflicted\": false,\n          \"diff\": {\n            \"added\": 0,\n            \"deleted\": 0\n          }\n        }\n      },\n      \"default_branch\": {\n        \"ahead\": 1,\n        \"behind\": 0,\n        \"diff\": {\n          \"added\": 1428,\n          \"deleted\": 295\n        },\n        \"orphan\": false,\n        \"merge_conflicts\": false\n      },\n      \"display\": {\n        \"state\": \"ahead\",\n        \"symbols\": \"↑\",\n        \"statusline\": \"integration/edbf7116-48f7-4bda-aa63-13d9acc07964  \\u001b[2m↑\\u001b[22m  \\u001b[32m↑1\\u001b[0m  ^\\u001b[32m+1428\\u001b[0m \\u001b[31m-295\\u001b[0m\"\n      }\n    },\n    {\n      \"branch\": \"feature/idea-capture-and-conversion-07-corrections\",\n      \"head\": {\n        \"sha\": \"61e5fa48e7d6615a00bf97739ac0cde48e5ac25b\",\n        \"short_sha\": \"61e5fa48\",\n        \"subject\": \"fix: idea-capture-and-conversion-07-corrections locks\",\n        \"committed_at\": \"2026-12-30T23:09:31Z\"\n      },\n      \"worktree\": {\n        \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections\",\n        \"modified_at\": \"2026-12-30T23:09:31Z\",\n        \"main\": false,\n        \"current\": false,\n        \"previous\": false,\n        \"detached\": false,\n        \"branch_mismatch\": false,\n        \"duplicate_branch\": false,\n        \"changes\": {\n          \"staged\": false,\n          \"modified\": false,\n          \"untracked\": false,\n          \"renamed\": false,\n          \"deleted\": false,\n          \"conflicted\": false,\n          \"diff\": {\n            \"added\": 0,\n            \"deleted\": 0\n          }\n        }\n      },\n      \"default_branch\": {\n        \"ahead\": 5,\n        \"behind\": 30,\n        \"diff\": {\n          \"added\": 1428,\n          \"deleted\": 295\n        },\n        \"orphan\": false,\n        \"merge_conflicts\": false\n      },\n      \"display\": {\n        \"state\": \"diverged\",\n        \"symbols\": \"↕\",\n        \"statusline\": \"feature/idea-capture-and-conversion-07-corrections  \\u001b[2m↕\\u001b[22m  \\u001b[32m↑5\\u001b[0m \\u001b[2m\\u001b[31m↓30\\u001b[0m  ^\\u001b[32m+1428\\u001b[0m \\u001b[31m-295\\u001b[0m\"\n      }\n    },\n    {\n      \"branch\": \"resolution/worktree-receipt-recovery-05-worktree-0032\",\n      \"head\": {\n        \"sha\": \"39fe0af441bff9e5ba7e7fb2e37481fa355b7f82\",\n        \"short_sha\": \"39fe0af4\",\n        \"subject\": \"fix: replay worktree-receipt-recovery-05-worktree\",\n        \"committed_at\": \"2026-12-27T12:22:54Z\"\n      },\n      \"worktree\": {\n        \"path\": \"/tmp/finish-0032-resolution-candidate\",\n        \"modified_at\": \"2026-12-27T12:22:54Z\",\n        \"main\": false,\n        \"current\": false,\n        \"previous\": false,\n        \"detached\": false,\n        \"branch_mismatch\": true,\n        \"duplicate_branch\": false,\n        \"changes\": {\n          \"staged\": false,\n          \"modified\": false,\n          \"untracked\": false,\n          \"renamed\": false,\n          \"deleted\": false,\n          \"conflicted\": false,\n          \"diff\": {\n            \"added\": 0,\n            \"deleted\": 0\n          }\n        }\n      },\n      \"default_branch\": {\n        \"ahead\": 11,\n        \"behind\": 538,\n        \"diff\": {\n          \"added\": 1178480,\n          \"deleted\": 1829\n        },\n        \"orphan\": false,\n        \"merge_conflicts\": true\n      },\n      \"display\": {\n        \"state\": \"would_conflict\",\n        \"symbols\": \"⚐✗\",\n        \"statusline\": \"resolution/worktree-receipt-recovery-05-worktree-0032  \\u001b[2m⚐\\u001b[22m\\u001b[33m✗\\u001b[39m  \\u001b[32m↑11\\u001b[0m \\u001b[2m\\u001b[31m↓538\\u001b[0m  ^\\u001b[32m+1178480\\u001b[0m \\u001b[31m-1829\\u001b[0m\"\n      }\n    },\n    {\n      \"branch\": \"feature/worktree-receipt-recovery-05-worktree\",\n      \"head\": {\n        \"sha\": \"36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf\",\n        \"short_sha\": \"36b2f0e4\",\n        \"subject\": \"fix(worktree): retain roots (worktree-receipt-recovery-05-worktree)\",\n        \"committed_at\": \"2026-12-27T00:43:29Z\"\n      },\n      \"worktree\": {\n        \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree\",\n        \"modified_at\": \"2026-12-27T00:43:29Z\",\n        \"main\": false,\n        \"current\": false,\n        \"previous\": false,\n        \"detached\": false,\n        \"branch_mismatch\": true,\n        \"duplicate_branch\": false,\n        \"changes\": {\n          \"staged\": false,\n          \"modified\": false,\n          \"untracked\": false,\n          \"renamed\": false,\n          \"deleted\": false,\n          \"conflicted\": false,\n          \"diff\": {\n            \"added\": 0,\n            \"deleted\": 0\n          }\n        }\n      },\n      \"default_branch\": {\n        \"ahead\": 7,\n        \"behind\": 538,\n        \"diff\": {\n          \"added\": 784,\n          \"deleted\": 26\n        },\n        \"orphan\": false,\n        \"merge_conflicts\": true\n      },\n      \"display\": {\n        \"state\": \"would_conflict\",\n        \"symbols\": \"⚐✗\",\n        \"statusline\": \"feature/worktree-receipt-recovery-05-worktree  \\u001b[2m⚐\\u001b[22m\\u001b[33m✗\\u001b[39m  \\u001b[32m↑7\\u001b[0m \\u001b[2m\\u001b[31m↓538\\u001b[0m  ^\\u001b[32m+784\\u001b[0m \\u001b[31m-26\\u001b[0m\"\n      }\n    },\n    {\n      \"branch\": \"resolution/worktree-receipt-recovery-05-worktree\",\n      \"head\": {\n        \"sha\": \"36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf\",\n        \"short_sha\": \"36b2f0e4\",\n        \"subject\": \"fix(worktree): retain roots (worktree-receipt-recovery-05-worktree)\",\n        \"committed_at\": \"2026-12-27T00:43:29Z\"\n      },\n      \"worktree\": {\n        \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-worktree-receipt-recovery-05-worktree\",\n        \"modified_at\": \"2026-12-27T04:11:39Z\",\n        \"main\": false,\n        \"current\": false,\n        \"previous\": false,\n        \"detached\": false,\n        \"branch_mismatch\": false,\n        \"duplicate_branch\": false,\n        \"changes\": {\n          \"staged\": true,\n          \"modified\": true,\n          \"untracked\": true,\n          \"renamed\": false,\n          \"deleted\": true,\n          \"conflicted\": false,\n          \"diff\": {\n            \"added\": 1176778,\n            \"deleted\": 1837\n          }\n        }\n      },\n      \"default_branch\": {\n        \"ahead\": 7,\n        \"behind\": 538,\n        \"diff\": {\n          \"added\": 784,\n          \"deleted\": 26\n        },\n        \"orphan\": false,\n        \"merge_conflicts\": true\n      },\n      \"display\": {\n        \"state\": \"would_conflict\",\n        \"symbols\": \"+!?✘✗\",\n        \"statusline\": \"resolution/worktree-receipt-recovery-05-worktree  \\u001b[36m+\\u001b[39m\\u001b[36m!\\u001b[39m\\u001b[36m?\\u001b[39m\\u001b[33m✗\\u001b[39m  @\\u001b[32m+1176778\\u001b[0m \\u001b[31m-1837\\u001b[0m  \\u001b[32m↑7\\u001b[0m \\u001b[2m\\u001b[31m↓538\\u001b[0m  ^\\u001b[32m+784\\u001b[0m \\u001b[31m-26\\u001b[0m\"\n      }\n    },\n    {\n      \"branch\": \"feature/skill-contract-manifests-18-manifest-coverage\",\n      \"head\": {\n        \"sha\": \"23552e8398f162889159fc35c18b73b41bd905cc\",\n        \"short_sha\": \"23552e83\",\n        \"subject\": \"feat: close pixelcore coverage (skill-contract-manifests-18-manifest-coverage)\",\n        \"committed_at\": \"2026-12-24T10:58:37Z\"\n      },\n      \"worktree\": {\n        \"path\": \"/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage\",\n        \"modified_at\": \"2026-12-24T11:18:08Z\",\n        \"main\": false,\n        \"current\": false,\n        \"previous\": false,\n        \"detached\": false,\n        \"branch_mismatch\": false,\n        \"duplicate_branch\": false,\n        \"changes\": {\n          \"staged\": false,\n          \"modified\": true,\n          \"untracked\": false,\n          \"renamed\": false,\n          \"deleted\": false,\n          \"conflicted\": false,\n          \"diff\": {\n            \"added\": 0,\n            \"deleted\": 5\n          }\n        }\n      },\n      \"default_branch\": {\n        \"ahead\": 7,\n        \"behind\": 204,\n        \"diff\": {\n          \"added\": 2811,\n          \"deleted\": 26\n        },\n        \"orphan\": false,\n        \"merge_conflicts\": true\n      },\n      \"display\": {\n        \"state\": \"would_conflict\",\n        \"symbols\": \"!✗\",\n        \"statusline\": \"feature/skill-contract-manifests-18-manifest-coverage  \\u001b[36m!\\u001b[39m\\u001b[33m✗\\u001b[39m  @\\u001b[31m-5\\u001b[0m  \\u001b[32m↑7\\u001b[0m \\u001b[2m\\u001b[31m↓204\\u001b[0m  ^\\u001b[32m+2811\\u001b[0m \\u001b[31m-26\\u001b[0m\"\n      }\n    },\n    {\n      \"branch\": null,\n      \"head\": {\n        \"sha\": \"c5d0efdd05b9f948abd658731b1e2eb87562eb8c\",\n        \"short_sha\": \"c5d0efdd\",\n        \"subject\": null,\n        \"committed_at\": null\n      },\n      \"worktree\": {\n        \"path\": \"/tmp/roguelite-pages-publish\",\n        \"modified_at\": null,\n        \"main\": false,\n        \"current\": false,\n        \"previous\": false,\n        \"detached\": true,\n        \"prunable\": {\n          \"reason\": \"gitdir file points to non-existent location\"\n        },\n        \"branch_mismatch\": false,\n        \"duplicate_branch\": false,\n        \"operation\": null,\n        \"changes\": null\n      },\n      \"default_branch\": {\n        \"ahead\": null,\n        \"behind\": null,\n        \"diff\": null,\n        \"orphan\": null,\n        \"integration\": null,\n        \"merge_conflicts\": null\n      },\n      \"upstream\": null,\n      \"marker\": null,\n      \"display\": {\n        \"symbols\": \"⊟\",\n        \"statusline\": \"c5d0efdd  \\u001b[33m⊟\\u001b[39m\"\n      }\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "wt",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-edbf7116-48f7-4bda-aa63-13d9acc07964",
+        "hook",
+        "pre-merge",
+        "--var",
+        "target=master",
+        "--var",
+        "target_worktree_path=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles"
+      ],
+      "actual_argv": [
+        "wt",
+        "-C",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-edbf7116-48f7-4bda-aa63-13d9acc07964",
+        "hook",
+        "pre-merge",
+        "--var",
+        "target=master",
+        "--var",
+        "target_worktree_path=/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-edbf7116-48f7-4bda-aa63-13d9acc07964",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "▲ No pre-merge hooks configured\n"
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "install",
+        "--filter",
+        "@zenobis/agent-bundle-agent-core",
+        "--filter",
+        "@zenobis/agent-bundle-matt-pocock",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ],
+      "actual_argv": [
+        "timeout",
+        "--kill-after=5s",
+        "120s",
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "install",
+        "--filter",
+        "@zenobis/agent-bundle-agent-core",
+        "--filter",
+        "@zenobis/agent-bundle-matt-pocock",
+        "--frozen-lockfile",
+        "--ignore-scripts"
+      ],
+      "cwd": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-edbf7116-48f7-4bda-aa63-13d9acc07964",
+      "exit_code": 1,
+      "stdout": "bun install v1.4.4 (38afee6c8)\n\n+ typescript@5.9.3\n\n230 packages installed [450.00ms]\nFailed to install 70 packages\n",
+      "stderr": "ENOSPC: No space left on device: failed to link package: yaml@2.9.1 (write)\nENOSPC: No space left on device: failed to link package: node-fetch@3.3.2 (write)\nENOSPC: No space left on device: failed to link package: @oh-my-pi/pi-natives-linux-x64@19.4.9 (write)\nENOSPC: No space left on device: failed to link package: @silvia-odwyer/photon-node@0.3.4 (copyfile)\nENOSPC: No space left on device: failed to link package: cross-spawn@7.0.6 (write)\nENOSPC: No space left on device: failed to link package: web-streams-polyfill@3.3.3 (write)\nENOSPC: No space left on device: failed to link package: path-key@3.1.1 (copyfile)\nENOSPC: No space left on device: failed to link package: protobufjs@7.6.6 (write)\nENOSPC: No space left on device: failed to link package: minimatch@10.2.6 (write)\nENOSPC: No space left on device: failed to link package: lucide-react@1.92.0 (write)\nENOSPC: No space left on device: failed to link package: chalk@6.0.0 (copyfile)\nENOSPC: No space left on device: failed to link package: https-proxy-agent@7.0.6 (copyfile)\nENOSPC: No space left on device: failed to link package: bun-types@1.4.5 (write)\nENOSPC: No space left on device: failed to link package: @oh-my-pi/pi-coding-agent@19.4.9 (write)\nENOSPC: No space left on device: failed to link package: @oh-my-pi/pi-tui@19.4.9 (write)\nENOSPC: No space left on device: failed to link package: ajv@8.20.0 (write)\nENOSPC: No space left on device: failed to link package: puppeteer-core@25.18.1 (copyfile)\nENOSPC: No space left on device: failed to link package: jiti@2.7.0 (copyfile)\nENOSPC: No space left on device: failed to link package: balanced-match@4.0.4 (copyfile)\nENOSPC: No space left on device: failed to link package: p-retry@4.6.2 (copyfile)\nENOSPC: No space left on device: failed to link package: @mixmark-io/domino@2.2.0 (write)\nENOSPC: No space left on device: failed to link package: micromark-util-symbol@2.0.1 (write)\nENOSPC: No space left on device: failed to link package: @earendil-works/pi-codemode@1.4.0 (copyfile)\nENOSPC: No space left on device: failed to link package: axe-core@4.14.1 (copyfile)\nENOSPC: No space left on device: failed to link package: @earendil-works/pi-coding-agent@1.4.0 (write)\nENOSPC: No space left on device: failed to link package: google-auth-library@10.9.1 (copyfile)\nENOSPC: No space left on device: failed to link package: long@5.3.2 (copyfile)\nENOSPC: No space left on device: failed to link package: @protobufjs/pool@1.1.0 (copyfile)\nENOSPC: No space left on device: failed to link package: brace-expansion@5.0.12 (copyfile)\nENOSPC: No space left on device: failed to link package: @earendil-works/pi-ai@1.4.0 (copyfile)\nENOSPC: No space left on device: failed to link package: extend@3.0.2 (copyfile)\nENOSPC: No space left on device: failed to link package: wrap-ansi@9.0.2 (copyfile)\nENOSPC: No space left on device: failed to link package: @babel/types@8.1.8 (copyfile)\nENOSPC: No space left on device: failed to link package: @aws-sdk/xml-builder@3.972.41 (copyfile)\nENOSPC: No space left on device: failed to link package: partial-json@0.1.7 (copyfile)\nENOSPC: No space left on device: failed to link package: micromark-util-normalize-identifier@2.0.1 (copyfile)\nENOSPC: No space left on device: failed to link package: ecdsa-sig-formatter@1.0.11 (copyfile)\nENOSPC: No space left on device: failed to link package: ignore@7.0.8 (write)\nENOSPC: No space left on device: failed to link package: @earendil-works/pi-mcp@1.4.0 (copyfile)\nENOSPC: No space left on device: failed to link package: require-from-string@2.0.2 (write)\nENOSPC: No space left on device: failed to link package: gaxios@7.3.1 (write)\nENOSPC: No space left on device: failed to link package: strip-ansi@7.2.0 (copyfile)\nENOSPC: No space left on device: failed to link package: @opentelemetry/sdk-trace@3.1.1 (copyfile)\nENOSPC: No space left on device: failed to link package: safe-buffer@5.2.1 (copyfile)\nENOSPC: No space left on device: failed to link package: tslib@2.8.1 (copyfile)\nENOSPC: No space left on device: failed to link package: @protobufjs/path@1.1.2 (copyfile)\nENOSPC: No space left on device: failed to link package: @protobufjs/utf8@1.1.2 (copyfile)\nENOSPC: No space left on device: failed to link package: micromark-util-resolve-all@2.0.1 (copyfile)\nENOSPC: No space left on device: failed to link package: @smithy/types@4.19.0 (copyfile)\nENOENT: No such file or directory: failed to link package: highlight.js@10.7.3 (open)\nENOSPC: No space left on device: failed to link package: he@1.2.0 (copyfile)\nENOSPC: No space left on device: failed to link package: @protobufjs/float@1.0.2 (copyfile)\nENOSPC: No space left on device: failed to link package: @smithy/core@3.36.2 (write)\nENOSPC: No space left on device: failed to link package: @oh-my-pi/pi-agent-core@19.4.9 (write)\nENOSPC: No space left on device: failed to link package: @oh-my-pi/pi-ai@19.4.9 (copyfile)\nENOSPC: No space left on device: failed to link package: openai@7.19.0 (write)\nENOSPC: No space left on device: failed to link package: @opentelemetry/exporter-trace-otlp-proto@0.301.2 (write)\nENOSPC: No space left on device: failed to link package: @opentelemetry/api@1.10.0 (write)\nENOSPC: No space left on device: failed to link package: json-schema-to-ts@3.1.1 (write)\nENOSPC: No space left on device: failed to link package: @opentelemetry/resources@3.1.1 (write)\nENOSPC: No space left on device: failed to link package: rollup@4.63.1 (copyfile)\nENOENT: No such file or directory: failed to link package: @oh-my-pi/omptype@19.4.9 (open)\nENOSPC: No space left on device: failed to link package: @anthropic-ai/sdk@0.129.0 (write)\nENOSPC: No space left on device: failed to link package: chokidar@3.6.0 (copyfile)\nENOSPC: No space left on device: failed to link package: typebox@1.3.27 (write)\nENOENT: No such file or directory: failed to link package: @oh-my-pi/pi-catalog@19.4.9 (open)\nENOSPC: No space left on device: failed to link package: chromium-bidi@157.0.8090-0 (write)\nENOSPC: No space left on device: failed to link package: @oh-my-pi/snapcompact@19.4.9 (copyfile)\nENOSPC: No space left on device: failed to link package: @aws-sdk/eventstream-handler-node@3.972.38 (copyfile)\nENOSPC: No space left on device: failed to link package: @oh-my-pi/omp-stats@19.4.9 (copyfile)\n"
+    }
+  ]
+}

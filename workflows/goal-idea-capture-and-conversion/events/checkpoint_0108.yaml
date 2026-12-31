@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "checkpoint_0108",
+  "parent_event": "dispatch_reconciled_0107",
+  "kind": "checkpoint",
+  "created_at": "2026-12-31T00:44:35.546Z",
+  "status": "paused_for_dependency_capacity_and_scoped_finish_recovery",
+  "dispatch_limit": 30,
+  "dispatches_consumed": 30,
+  "remaining_dispatches": 0,
+  "configured_token_budget": 3500000,
+  "fixes_consumed": {
+    "idea-capture-and-conversion-06-to-tickets": 2,
+    "idea-capture-and-conversion-07-corrections": 2
+  },
+  "remaining_ticket_fix_cycles": 0,
+  "outstanding_dispatches": [],
+  "active_child_sessions": [],
+  "completed_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md"
+  ],
+  "remaining_ticket_ref": "tracker/tickets/idea-capture-and-conversion-07-corrections.md",
+  "last_valid_receipt": "workflows/idea-capture-and-conversion-07-corrections/events/finish-complete-0018.yaml",
+  "source_branch": "feature/idea-capture-and-conversion-07-corrections",
+  "source_worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+  "source_commit": "61e5fa48e7d6615a00bf97739ac0cde48e5ac25b",
+  "source_tree": "3fade23af2ed7d1189f6206df8c922c5f7494b75",
+  "source_review": "SUCCESS at unchanged61e5; 51tests328assertions retained, not candidate acceptance",
+  "candidate_workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-edbf7116-48f7-4bda-aa63-13d9acc07964",
+  "candidate_branch": "integration/edbf7116-48f7-4bda-aa63-13d9acc07964",
+  "candidate_commit": "b0f14ee04197f713063ece77b6e135685378f112",
+  "publication": "No product merge/push/ticket completion/cleanup. Parent independently verified base/remotec4cb, candidateb0f and source61e5. Publish only failure metadata/checkpoint.",
+  "storage_observation": {
+    "failure": "ENOSPC from actual dependency install, not rerun",
+    "alternative_fs": "/var/home/zenobius/.cache/idea-goal.FYfrvk",
+    "alternative_available_kib": 60403164,
+    "partial_candidate_dependencies": "151MiB",
+    "unrelated_files_deleted": false
+  },
+  "canonical_decision": {
+    "action": "finish",
+    "mode": "reconcile",
+    "requiredApproval": true,
+    "historyValid": true,
+    "diagnostics": []
+  },
+  "next_action": "Ask scoped approval to recover only dependency placement/current-base validation/integration/publication/ticket completion/owned cleanup and final acceptance; renew dispatch ceiling to32 preserving all30consumed, same3.5m cumulative allowance, no optional fix/new source. Do not resume/reuse stopped worker or remove candidate/source before authorized boundaries."
+}

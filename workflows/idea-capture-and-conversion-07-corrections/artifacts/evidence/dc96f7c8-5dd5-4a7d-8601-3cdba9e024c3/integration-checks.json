@@ -1,0 +1,232 @@
+[
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "install",
+      "--filter",
+      "@zenobis/agent-bundle-agent-core",
+      "--filter",
+      "@zenobis/agent-bundle-matt-pocock",
+      "--frozen-lockfile",
+      "--ignore-scripts"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-schema.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-upgrade.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/dep-tree-markdown.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/layout.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/api.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts",
+      "--test-name-pattern",
+      "actual initiative update|membership projection|selected record kind|ticket update and bulk|ticket updates support|mixed stores keep|standalone ticket check|CLI failures retain|actual CLI plans"
+    ]
+  },
+  {
+    "argv": [
+      "bash",
+      "-c",
+      "set -e; output=$(mktemp \"${TMPDIR:?}/idea-records.XXXXXX\"); trap 'rm -f \"$output\"' EXIT; mise exec -- bun build mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts --target bun --packages external --outfile \"$output\""
+    ]
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets"
+    ]
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/capturing-ideas"
+    ]
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling"
+    ]
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "validate",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec"
+    ]
+  },
+  {
+    "argv": [
+      "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+      "resolve",
+      "--skill",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets",
+      "--contract",
+      "tracker-coverage/v3"
+    ]
+  },
+  {
+    "argv": [
+      "bun",
+      "-e",
+      "const m=await Bun.file(\"mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\").json();const p=await Bun.file(\"mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json\").json();if(m.plugins.find(x=>x.name===p.name)?.version!==p.version)throw new Error(\"Plugin version metadata disagree\");"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/result-delivery/scripts/prose.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/artifact-contention.test.ts"
+    ]
+  },
+  {
+    "argv": [
+      "mise",
+      "exec",
+      "--",
+      "bun",
+      "--install=fallback",
+      "test",
+      "--timeout",
+      "30000",
+      "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/upgrades.test.ts"
+    ]
+  }
+]

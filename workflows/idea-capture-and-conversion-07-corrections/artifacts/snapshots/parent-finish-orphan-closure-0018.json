@@ -1,0 +1,52 @@
+{
+  "observed_at": "2026-12-31T00:42:20.855Z",
+  "run_id": "dc96f7c8-5dd5-4a7d-8601-3cdba9e024c3",
+  "verified_owned_processes": [
+    {
+      "pid": 604785,
+      "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+      "startTicks": "45483905",
+      "run": "dc96f7c8-5dd5-4a7d-8601-3cdba9e024c3",
+      "owner_verified": true,
+      "command": [
+        "node",
+        "/home/zenobius/.local/share/mise/installs/npm-typescript-language-server/latest/node_modules/.bin/../.mise/typescript-language-server@6.0.1/node_modules/typescript-language-server/lib/cli.mjs"
+      ]
+    },
+    {
+      "pid": 604799,
+      "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+      "startTicks": "45483912",
+      "run": "dc96f7c8-5dd5-4a7d-8601-3cdba9e024c3",
+      "owner_verified": true,
+      "command": [
+        "/var/home/zenobius/.local/share/mise/installs/node/22.23.5/bin/node",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/node_modules/typescript/lib/tsserver.js"
+      ]
+    },
+    {
+      "pid": 604800,
+      "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+      "startTicks": "45483912",
+      "run": "dc96f7c8-5dd5-4a7d-8601-3cdba9e024c3",
+      "owner_verified": true,
+      "command": [
+        "/var/home/zenobius/.local/share/mise/installs/node/22.23.5/bin/node",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/node_modules/typescript/lib/tsserver.js"
+      ]
+    },
+    {
+      "pid": 604814,
+      "bootId": "b08edc0f-9f7f-47dd-94ce-9dae37859a4a",
+      "startTicks": "45483921",
+      "run": "dc96f7c8-5dd5-4a7d-8601-3cdba9e024c3",
+      "owner_verified": true,
+      "command": [
+        "/var/home/zenobius/.local/share/mise/installs/node/22.23.5/bin/node",
+        "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles/node_modules/.bun/typescript@5.9.3/node_modules/typescript/lib/typingsInstaller.js"
+      ]
+    }
+  ],
+  "signal": "SIGTERM",
+  "no_broad_kill": true
+}

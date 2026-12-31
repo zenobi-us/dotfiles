@@ -1,0 +1,264 @@
+{
+  "observed_at": "2026-12-31T00:38:57.951Z",
+  "base": {
+    "commit": "c4cbaccac4744c79beb45248c7dc088859120d62",
+    "tree": "1a2a87df810b8c56ca83ce1f28069863ccce82e4"
+  },
+  "remote": {
+    "name": "origin",
+    "ref": "refs/heads/master",
+    "observed_commit": "c4cbaccac4744c79beb45248c7dc088859120d62"
+  },
+  "source": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "branch": "feature/idea-capture-and-conversion-07-corrections",
+    "base_branch": "master",
+    "commit": "61e5fa48e7d6615a00bf97739ac0cde48e5ac25b",
+    "tree": "3fade23af2ed7d1189f6206df8c922c5f7494b75",
+    "porcelain": ""
+  },
+  "candidate": {
+    "branch": "integration/edbf7116-48f7-4bda-aa63-13d9acc07964",
+    "workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-edbf7116-48f7-4bda-aa63-13d9acc07964",
+    "commit": "b0f14ee04197f713063ece77b6e135685378f112",
+    "tree": "5c706b6df14356f08697f88500af6ad6cccb3cc5",
+    "porcelain": "",
+    "ignored_partial_dependencies_retained": true
+  },
+  "product_integrated": false,
+  "pushed": false,
+  "ticket_work_status": "claimed",
+  "source_removed": false,
+  "candidate_removed": false,
+  "filesystem": {
+    "store_size": "458G",
+    "store_used": "435G",
+    "store_available": "9.2M",
+    "store_use": "100%",
+    "home_available": "58G",
+    "store_inode_use": "23%"
+  },
+  "not_run": [
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/coverage.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/grilling.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/explorations.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/ideas.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-schema.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/record-upgrade.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/dep-tree-markdown.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/layout.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/shared-context/scripts/shared-context/test/api.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.test.ts",
+        "--test-name-pattern",
+        "actual initiative update|membership projection|selected record kind|ticket update and bulk|ticket updates support|mixed stores keep|standalone ticket check|CLI failures retain|actual CLI plans"
+      ]
+    },
+    {
+      "argv": [
+        "bash",
+        "-c",
+        "set -e; output=$(mktemp \"${TMPDIR:?}/idea-records.XXXXXX\"); trap 'rm -f \"$output\"' EXIT; mise exec -- bun build mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/records.ts --target bun --packages external --outfile \"$output\""
+      ]
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets"
+      ]
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/capturing-ideas"
+      ]
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/grilling"
+      ]
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "validate",
+        "--skill",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/to-spec"
+      ]
+    },
+    {
+      "argv": [
+        "/home/zenobius/.omp/agent/bundles/agent-core/skills/skill-contracts/scripts/router.ts",
+        "resolve",
+        "--skill",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets",
+        "--contract",
+        "tracker-coverage/v3"
+      ]
+    },
+    {
+      "argv": [
+        "bun",
+        "-e",
+        "const m=await Bun.file(\"mise/conf.d/devtools-agent/bundles/.claude-plugin/marketplace.json\").json();const p=await Bun.file(\"mise/conf.d/devtools-agent/bundles/matt-pocock/.claude-plugin/plugin.json\").json();if(m.plugins.find(x=>x.name===p.name)?.version!==p.version)throw new Error(\"Plugin version metadata disagree\");"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "test",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/result-delivery/scripts/prose.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/reading-and-writing-tickets/scripts/artifact-contention.test.ts"
+      ]
+    },
+    {
+      "argv": [
+        "mise",
+        "exec",
+        "--",
+        "bun",
+        "--install=fallback",
+        "test",
+        "--timeout",
+        "30000",
+        "mise/conf.d/devtools-agent/bundles/agent-core/skills/skill-contracts/scripts/upgrades.test.ts"
+      ]
+    }
+  ],
+  "remaining_operations": [
+    "Resolve Store filesystem capacity outside this phase; preserve unrelated resources.",
+    "Fresh authorized finish must recheck base, prepare and validate frozen source; do not reuse passing hook as full candidate validation.",
+    "Publish product only after all21checks and normal hook pass; complete/publish ticket; scoped cleanup afterwards."
+  ],
+  "limits": "No dependency retry, source edit, data mutation, broad suite, typing check, merge, push or cleanup after ENOSPC. Historical nonpassing checks remain unchanged."
+}
