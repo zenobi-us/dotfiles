@@ -8,7 +8,7 @@ sequence: 7
 title: Correct converted ideas without losing valid coverage
 triage: ready-for-agent
 type: enhancement
-work_status: "claimed"
+work_status: "completed"
 ---
 
 ## What to build
