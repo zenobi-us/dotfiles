@@ -1,0 +1,15 @@
+{
+  "observed_at": "2026-12-31T00:32:31.510Z",
+  "dispatch_ref": "workflows/goal-idea-capture-and-conversion/events/dispatch_reserved_0102.yaml",
+  "phase_start": "finish-0016",
+  "exit_code": 1,
+  "error": "Artifact reference must name a file under the resolved workflow artifacts or evidence run.",
+  "cause": "Checksum-bound renewal artifact was in goal workflow rather than ticket workflow. Copy exact approved bytes into07 workflow before a new reservation; do not weaken owner validation.",
+  "worker_allocated": false,
+  "phase_start_published": false,
+  "source_unchanged": true,
+  "inspector_action": "finish/begin/no approval/historyValid/no diagnostics",
+  "last_worker_state": "inactive",
+  "consumed_dispatches": 29,
+  "remaining_dispatches": 1
+}
