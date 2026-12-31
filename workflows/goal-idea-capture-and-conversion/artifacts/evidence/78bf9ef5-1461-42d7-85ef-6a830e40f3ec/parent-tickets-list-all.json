@@ -1,0 +1,214 @@
+{
+  "backend": "local-markdown",
+  "changes": null,
+  "ideas": [
+    {
+      "counts": {
+        "covered": 2,
+        "total": 2
+      },
+      "coverage": {
+        "concepts": [
+          {
+            "checked": true,
+            "destinations": [
+              {
+                "id": "retain-reopen-notes",
+                "kind": "ticket",
+                "ref": "tracker/tickets/retain-reopen-notes.md",
+                "sha256": "cedfd05f267dae13e38bbae1ed38afa318da24744adb37e1e4f309ad570b8d24"
+              },
+              {
+                "id": "existing-note-fixture",
+                "kind": "ticket",
+                "ref": "tracker/tickets/existing-note-fixture.md",
+                "sha256": "226410c9d7c615a70305d8e6df5dd40c18338376a0a4eeb1764cf2d6cb0bf248"
+              }
+            ],
+            "id": "retention"
+          },
+          {
+            "checked": true,
+            "destinations": [
+              {
+                "id": "retain-reopen-notes",
+                "kind": "ticket",
+                "ref": "tracker/tickets/retain-reopen-notes.md",
+                "sha256": "cedfd05f267dae13e38bbae1ed38afa318da24744adb37e1e4f309ad570b8d24"
+              },
+              {
+                "id": "verify-note-reopening",
+                "kind": "ticket",
+                "ref": "tracker/tickets/verify-note-reopening.md",
+                "sha256": "cc81ccc68f9e3eb6b5673697f96eae790497054fac709d46a77cb4f695311d76"
+              }
+            ],
+            "id": "reopening"
+          }
+        ],
+        "counts": {
+          "covered": 2,
+          "total": 2
+        },
+        "status": "done"
+      },
+      "id": "manual-notes",
+      "path": "/var/home/zenobius/.cache/idea-goal.FYfrvk/ticket06-real.7gfjwo/tracker/ideas/manual-notes.md",
+      "record": {
+        "concepts": [
+          {
+            "checked": true,
+            "evidence_links": [
+              {
+                "exploration_id": "retention-research",
+                "grilling_results": [
+                  {
+                    "exploration_id": "retention-confirmed-4",
+                    "ref": "tracker/explorations/manual-notes/retention-confirmed-4.md"
+                  }
+                ],
+                "label": "CLARIFIED",
+                "ref": "tracker/explorations/manual-notes/retention-research.md"
+              }
+            ],
+            "grilling_confirmations": [
+              {
+                "exploration_id": "retention-confirmed-4",
+                "meaning": "8d1d380e63c92009f5de8f2c8c68a826796ec3316908003f2ed5e4b797f9d6a8",
+                "ref": "tracker/explorations/manual-notes/retention-confirmed-4.md",
+                "sha256": "2789409473cd6f67a7a647f23622d7fc19f6d265e7836d60e15c6519d506ea3d"
+              }
+            ],
+            "id": "retention",
+            "text": "Keep temporary interview notes"
+          },
+          {
+            "checked": true,
+            "grilling_confirmations": [
+              {
+                "exploration_id": "reopening-confirmed-4",
+                "meaning": "fe22217cc8372cd421628fc29f7c79a668e2e358304a7eef21ecedbc8086ba5d",
+                "ref": "tracker/explorations/manual-notes/reopening-confirmed-4.md",
+                "sha256": "14f25a838f61b806b6a497879a12dc61b95332d566b09329e8687908593cfce6"
+              }
+            ],
+            "id": "reopening",
+            "text": "Reopen notes in a later session"
+          }
+        ],
+        "conversion": {
+          "proposals": [
+            {
+              "confirmation": {
+                "answer": {
+                  "source": "session:01a2be6d-0fbd-710c-bcd5-83be8fb99b42/functions.ask:Confirming persisted tickets-only coverage#coverage_a",
+                  "text": "Yes, I confirm this exact ticket covers retention and reopening in proposal 859f3e93-cf7a-49a1-98b8-3d067fcba239."
+                },
+                "approved": true,
+                "question": "Do these exact saved ticket requirements cover both concepts in proposal 859f3e93-cf7a-49a1-98b8-3d067fcba239?"
+              },
+              "id": "859f3e93-cf7a-49a1-98b8-3d067fcba239",
+              "mappings": [
+                {
+                  "concept_id": "retention",
+                  "destinations": [
+                    {
+                      "id": "retain-reopen-notes",
+                      "kind": "ticket",
+                      "ref": "tracker/tickets/retain-reopen-notes.md",
+                      "sha256": "cedfd05f267dae13e38bbae1ed38afa318da24744adb37e1e4f309ad570b8d24"
+                    }
+                  ],
+                  "explanation": "The persisted ticket requires indefinite retention of original questions, answers, conclusions, and provenance, and prohibits deletion including after verification.",
+                  "meaning": "8d1d380e63c92009f5de8f2c8c68a826796ec3316908003f2ed5e4b797f9d6a8"
+                },
+                {
+                  "concept_id": "reopening",
+                  "destinations": [
+                    {
+                      "id": "retain-reopen-notes",
+                      "kind": "ticket",
+                      "ref": "tracker/tickets/retain-reopen-notes.md",
+                      "sha256": "cedfd05f267dae13e38bbae1ed38afa318da24744adb37e1e4f309ad570b8d24"
+                    }
+                  ],
+                  "explanation": "The persisted ticket requires a fresh public process to reopen the canonical idea and its linked interview records in a later session.",
+                  "meaning": "fe22217cc8372cd421628fc29f7c79a668e2e358304a7eef21ecedbc8086ba5d"
+                }
+              ]
+            },
+            {
+              "confirmation": {
+                "answer": {
+                  "source": "session:01a2be6d-0fbd-710c-bcd5-83be8fb99b42/functions.ask:Confirming mixed persisted ticket coverage#coverage_b",
+                  "text": "Yes, I confirm these exact saved tickets cover retention and reopening in proposal 00bd2cc3-7a91-4f19-96c5-b149cf867588."
+                },
+                "approved": true,
+                "question": "Do these exact saved tickets cover both concepts in this second proposal 00bd2cc3-7a91-4f19-96c5-b149cf867588?"
+              },
+              "id": "00bd2cc3-7a91-4f19-96c5-b149cf867588",
+              "mappings": [
+                {
+                  "concept_id": "retention",
+                  "destinations": [
+                    {
+                      "id": "existing-note-fixture",
+                      "kind": "ticket",
+                      "ref": "tracker/tickets/existing-note-fixture.md",
+                      "sha256": "226410c9d7c615a70305d8e6df5dd40c18338376a0a4eeb1764cf2d6cb0bf248"
+                    }
+                  ],
+                  "explanation": "The updated existing fixture ticket requires notes to remain available indefinitely without deletion, while preserving its existing fixture intent and discussion.",
+                  "meaning": "8d1d380e63c92009f5de8f2c8c68a826796ec3316908003f2ed5e4b797f9d6a8"
+                },
+                {
+                  "concept_id": "reopening",
+                  "destinations": [
+                    {
+                      "id": "verify-note-reopening",
+                      "kind": "ticket",
+                      "ref": "tracker/tickets/verify-note-reopening.md",
+                      "sha256": "cc81ccc68f9e3eb6b5673697f96eae790497054fac709d46a77cb4f695311d76"
+                    }
+                  ],
+                  "explanation": "The new existing-initiative member requires later-process reads of the canonical idea and both linked confirmed interviews, with exact answers and provenance preserved and no deletion.",
+                  "meaning": "fe22217cc8372cd421628fc29f7c79a668e2e358304a7eef21ecedbc8086ba5d"
+                }
+              ]
+            }
+          ],
+          "schemaVersion": "tracker-coverage/v1"
+        },
+        "expansion": "Keep temporary interview notes. Reopen them in a later session.",
+        "id": "manual-notes",
+        "original": "Keep temporary interview notes and reopen them in a later session.",
+        "relationships": [],
+        "repository": "github.com/grilling-smoke/notes",
+        "schemaVersion": "tracker-idea/v1",
+        "status": "done",
+        "suggestions": [],
+        "title": "Temporary interview notes"
+      },
+      "ref": "tracker/ideas/manual-notes.md",
+      "sha256": "0150ed5c2424db77cd073c6d97222818f4f3553f687320a874439e8fe1e2c9a9",
+      "source": "---\nschemaVersion: tracker-idea/v1\nid: manual-notes\ntitle: Temporary interview notes\noriginal: Keep temporary interview notes and reopen them in a later session.\nexpansion: Keep temporary interview notes. Reopen them in a later session.\nconcepts:\n  - id: retention\n    text: Keep temporary interview notes\n    evidence_links:\n      - label: CLARIFIED\n        ref: tracker/explorations/manual-notes/retention-research.md\n        exploration_id: retention-research\n        grilling_results:\n          - ref: tracker/explorations/manual-notes/retention-confirmed-4.md\n            exploration_id: retention-confirmed-4\n    grilling_confirmations:\n      - ref: tracker/explorations/manual-notes/retention-confirmed-4.md\n        exploration_id: retention-confirmed-4\n        sha256: 2789409473cd6f67a7a647f23622d7fc19f6d265e7836d60e15c6519d506ea3d\n        meaning: 8d1d380e63c92009f5de8f2c8c68a826796ec3316908003f2ed5e4b797f9d6a8\n  - id: reopening\n    text: Reopen notes in a later session\n    grilling_confirmations:\n      - ref: tracker/explorations/manual-notes/reopening-confirmed-4.md\n        exploration_id: reopening-confirmed-4\n        sha256: 14f25a838f61b806b6a497879a12dc61b95332d566b09329e8687908593cfce6\n        meaning: fe22217cc8372cd421628fc29f7c79a668e2e358304a7eef21ecedbc8086ba5d\nsuggestions: []\nrelationships: []\nrepository: github.com/grilling-smoke/notes\nstatus: open\nconversion:\n  schemaVersion: tracker-coverage/v1\n  proposals:\n    - id: 859f3e93-cf7a-49a1-98b8-3d067fcba239\n      mappings:\n        - concept_id: retention\n          meaning: 8d1d380e63c92009f5de8f2c8c68a826796ec3316908003f2ed5e4b797f9d6a8\n          destinations:\n            - kind: ticket\n              id: retain-reopen-notes\n              ref: tracker/tickets/retain-reopen-notes.md\n              sha256: cedfd05f267dae13e38bbae1ed38afa318da24744adb37e1e4f309ad570b8d24\n          explanation: The persisted ticket requires indefinite retention of original\n            questions, answers, conclusions, and provenance, and prohibits\n            deletion including after verification.\n        - concept_id: reopening\n          meaning: fe22217cc8372cd421628fc29f7c79a668e2e358304a7eef21ecedbc8086ba5d\n          destinations:\n            - kind: ticket\n              id: retain-reopen-notes\n              ref: tracker/tickets/retain-reopen-notes.md\n              sha256: cedfd05f267dae13e38bbae1ed38afa318da24744adb37e1e4f309ad570b8d24\n          explanation: The persisted ticket requires a fresh public process to reopen the\n            canonical idea and its linked interview records in a later session.\n      confirmation:\n        approved: true\n        question: Do these exact saved ticket requirements cover both concepts in\n          proposal 859f3e93-cf7a-49a1-98b8-3d067fcba239?\n        answer:\n          text: Yes, I confirm this exact ticket covers retention and reopening in\n            proposal 859f3e93-cf7a-49a1-98b8-3d067fcba239.\n          source: session:01a2be6d-0fbd-710c-bcd5-83be8fb99b42/functions.ask:Confirming\n            persisted tickets-only coverage#coverage_a\n    - id: 00bd2cc3-7a91-4f19-96c5-b149cf867588\n      mappings:\n        - concept_id: retention\n          meaning: 8d1d380e63c92009f5de8f2c8c68a826796ec3316908003f2ed5e4b797f9d6a8\n          destinations:\n            - kind: ticket\n              id: existing-note-fixture\n              ref: tracker/tickets/existing-note-fixture.md\n              sha256: 226410c9d7c615a70305d8e6df5dd40c18338376a0a4eeb1764cf2d6cb0bf248\n          explanation: The updated existing fixture ticket requires notes to remain\n            available indefinitely without deletion, while preserving its\n            existing fixture intent and discussion.\n        - concept_id: reopening\n          meaning: fe22217cc8372cd421628fc29f7c79a668e2e358304a7eef21ecedbc8086ba5d\n          destinations:\n            - kind: ticket\n              id: verify-note-reopening\n              ref: tracker/tickets/verify-note-reopening.md\n              sha256: cc81ccc68f9e3eb6b5673697f96eae790497054fac709d46a77cb4f695311d76\n          explanation: The new existing-initiative member requires later-process reads of\n            the canonical idea and both linked confirmed interviews, with exact\n            answers and provenance preserved and no deletion.\n      confirmation:\n        approved: true\n        question: Do these exact saved tickets cover both concepts in this second\n          proposal 00bd2cc3-7a91-4f19-96c5-b149cf867588?\n        answer:\n          text: Yes, I confirm these exact saved tickets cover retention and reopening in\n            proposal 00bd2cc3-7a91-4f19-96c5-b149cf867588.\n          source: session:01a2be6d-0fbd-710c-bcd5-83be8fb99b42/functions.ask:Confirming\n            mixed persisted ticket coverage#coverage_b\n---\n",
+      "status": "done"
+    }
+  ],
+  "initiatives": [],
+  "ok": true,
+  "operation": "list",
+  "publication": null,
+  "references": [
+    "tracker/ideas/manual-notes.md"
+  ],
+  "rendered": null,
+  "schemaVersion": "tracker-result/v2",
+  "tickets": [],
+  "validation": {
+    "details": [
+      "tracker-idea/v1 validated"
+    ],
+    "status": "passed"
+  }
+}

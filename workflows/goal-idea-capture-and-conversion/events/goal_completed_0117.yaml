@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "worktree-goal/v2",
+  "run_id": "78bf9ef5-1461-42d7-85ef-6a830e40f3ec",
+  "repository": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+  "initiative_ref": "tracker/initiatives/idea-capture-and-conversion/index.md",
+  "frozen_ticket_refs": [
+    "tracker/tickets/idea-capture-and-conversion-01-capture.md",
+    "tracker/tickets/idea-capture-and-conversion-03-research.md",
+    "tracker/tickets/idea-capture-and-conversion-04-grilling.md",
+    "tracker/tickets/idea-capture-and-conversion-05-to-spec.md",
+    "tracker/tickets/idea-capture-and-conversion-06-to-tickets.md",
+    "tracker/tickets/idea-capture-and-conversion-07-corrections.md"
+  ],
+  "workflow": {
+    "store": "repository",
+    "root": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+    "ref": "workflows/goal-idea-capture-and-conversion"
+  },
+  "coordinator": {
+    "session_id": "01a2b6f5-8838-7392-b95b-c8cef3df9add",
+    "muxer": "tern",
+    "agent": "omp",
+    "pane_id": "17313013170177"
+  },
+  "event_id": "goal_completed_0117",
+  "parent_event": "dispatch_reconciled_0116",
+  "kind": "goal_completed",
+  "created_at": "2026-12-31T08:05:12.384Z",
+  "status": "completed",
+  "all_six_tickets_completed": true,
+  "all_six_terminal_FINISHED": true,
+  "all_six_exact_source_SUCCESS_reviews": true,
+  "all_six_remote_integrations_and_ticket_bytes_verified": true,
+  "all_owned_source_and_candidate_workspaces_removed": true,
+  "all_owned_workers_stopped_and_acknowledged": true,
+  "verification_ref": "workflows/goal-idea-capture-and-conversion/artifacts/evidence/78bf9ef5-1461-42d7-85ef-6a830e40f3ec/final-verification.json",
+  "evidence_manifest_ref": "workflows/goal-idea-capture-and-conversion/artifacts/evidence/78bf9ef5-1461-42d7-85ef-6a830e40f3ec/evidence-manifest.json",
+  "artifacts": [
+    {
+      "kind": "artifact",
+      "ref": "workflows/goal-idea-capture-and-conversion/artifacts/evidence/78bf9ef5-1461-42d7-85ef-6a830e40f3ec/final-verification.json",
+      "sha256": "1e9fa3dedf48ba800711a58ac30ea371be3df7996c3c9da5235b41b7c9c32739",
+      "bytes": 17885,
+      "media_type": "application/json"
+    },
+    {
+      "kind": "artifact",
+      "ref": "workflows/goal-idea-capture-and-conversion/artifacts/evidence/78bf9ef5-1461-42d7-85ef-6a830e40f3ec/evidence-manifest.json",
+      "sha256": "a19c3e0e0817ad87c31d5897f118fa9551595ad0b8d341911292e96a09cbaaa6",
+      "bytes": 6573,
+      "media_type": "application/json"
+    }
+  ],
+  "terminal_receipt_refs": [
+    "workflows/idea-capture-and-conversion-01-capture/events/finish-complete-0054.yaml",
+    "workflows/idea-capture-and-conversion-03-research/events/finish-complete-0008.yaml",
+    "workflows/idea-capture-and-conversion-04-grilling/events/finish-complete-0009.yaml",
+    "workflows/idea-capture-and-conversion-05-to-spec/events/finish-complete-0010.yaml",
+    "workflows/idea-capture-and-conversion-06-to-tickets/events/finish-complete-0016.yaml",
+    "workflows/idea-capture-and-conversion-07-corrections/events/finish-complete-0022.yaml"
+  ],
+  "dispatch_limit": 32,
+  "dispatches_consumed": 32,
+  "remaining_dispatches": 0,
+  "configured_token_budget": 3500000,
+  "omp_accounting": {
+    "tokens_used": 3628157,
+    "source": "Last native goal.get after final phase/required closure and all requested verification; preserve cumulative overrun, no reset",
+    "new_phase_or_test_after_observation": false
+  },
+  "fixes_consumed": {
+    "idea-capture-and-conversion-06-to-tickets": 2,
+    "idea-capture-and-conversion-07-corrections": 2
+  },
+  "remaining_ticket_fix_cycles": 0,
+  "outstanding_dispatches": [],
+  "active_child_sessions": [],
+  "blockers": [],
+  "next_action": null
+}
