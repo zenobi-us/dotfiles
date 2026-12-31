@@ -1,0 +1,589 @@
+{
+  "observed_at": "2026-12-31T07:51:00.425Z",
+  "source": {
+    "worktree": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-idea-capture-and-conversion-07-corrections",
+    "branch": "feature/idea-capture-and-conversion-07-corrections",
+    "base_branch": "master",
+    "commit": "61e5fa48e7d6615a00bf97739ac0cde48e5ac25b",
+    "tree": "3fade23af2ed7d1189f6206df8c922c5f7494b75",
+    "branch_absent": true,
+    "path_absent": true,
+    "inventory_absent": true
+  },
+  "reviewed_source_ref": "refs/worktree-reviews/61e5fa48e7d6615a00bf97739ac0cde48e5ac25b",
+  "reviewed_objects_retained": true,
+  "candidates": [
+    {
+      "branch": "integration/edbf7116-48f7-4bda-aa63-13d9acc07964",
+      "workspace": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/integration-edbf7116-48f7-4bda-aa63-13d9acc07964",
+      "branch_absent": true,
+      "path_absent": true
+    },
+    {
+      "branch": "integration/ac31ac2c-7434-4b79-952b-6cb95888e479",
+      "workspace": "/var/home/zenobius/.cache/idea-goal.FYfrvk/finish-worktrees/integration-ac31ac2c-7434-4b79-952b-6cb95888e479",
+      "branch_absent": true,
+      "path_absent": true
+    },
+    {
+      "branch": "integration/44565694-78f4-407d-9c41-7e661a0db053",
+      "workspace": "/var/home/zenobius/.cache/idea-goal.FYfrvk/finish-worktrees/integration-44565694-78f4-407d-9c41-7e661a0db053",
+      "branch_absent": true,
+      "path_absent": true
+    }
+  ],
+  "unrelated": [
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review/SKILL.md",
+      "sha256": "551564a5cd0fcf25becc45af4c013140b6a28de2d64d346ad96de1a4b8811cab",
+      "bytes": 11088,
+      "mode": 33152,
+      "index": "100644 778cd47df19e792e459a20593ee87833aae318ab 0\tmise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review/SKILL.md"
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review/references/contracts.md",
+      "sha256": "11dafd85f73a481c7d93819f31c68526617ecdc288607c81aa834118e2e1d487",
+      "bytes": 4773,
+      "mode": 33188,
+      "index": "100644 1ed3366bbac5ab1ea2b9d0d60df2114486ed0956 0\tmise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review/references/contracts.md"
+    },
+    {
+      "path": "mise/conf.d/shells-tern/prototypes/context-explorer/data.luau",
+      "sha256": "ed872155cf3b9a624ec44f2e3fe2021ae1b8c0f52ffa062434a4693d0ba75924",
+      "bytes": 3449,
+      "mode": 33188,
+      "index": "100644 85322cf97ed6a9baed40ce2820317ee0e6e87afc 0\tmise/conf.d/shells-tern/prototypes/context-explorer/data.luau"
+    },
+    {
+      "path": "mise/conf.d/shells-tern/prototypes/context-explorer/data.test.ts",
+      "sha256": "b11677ad5cb315dc35f3c57807099eca8ac53305accfb67bf8c14cfb9a166d5a",
+      "bytes": 26048,
+      "mode": 33188,
+      "index": "100644 870a0b065c94004b0785f7b2c79a54d932a2e783 0\tmise/conf.d/shells-tern/prototypes/context-explorer/data.test.ts"
+    },
+    {
+      "path": "mise/conf.d/shells-tern/prototypes/context-explorer/data.ts",
+      "sha256": "a677f85d290782667d5147199ba2bc9e69a4dc5ad59ec13aef8dd5ce198cfaa9",
+      "bytes": 21402,
+      "mode": 33188,
+      "index": "100644 85da3216033d3aeb2a63819a934829d09130084e 0\tmise/conf.d/shells-tern/prototypes/context-explorer/data.ts"
+    },
+    {
+      "path": "mise/conf.d/shells-tern/prototypes/context-explorer/filter-view.test.mjs",
+      "sha256": "901bb01415390e1a5f66d3ca45ae2f288d21570be42caded95bd7e36717b7949",
+      "bytes": 5729,
+      "mode": 33188,
+      "index": "100644 4bb3589d9b9ce0b8e53daebbc01cede507cdf622 0\tmise/conf.d/shells-tern/prototypes/context-explorer/filter-view.test.mjs"
+    },
+    {
+      "path": "mise/conf.d/shells-tern/prototypes/context-explorer/host.luau",
+      "sha256": "5c8f4cf99ab24b246c790b7c85dee8e51c24f8bd51c20e147639f579d650d399",
+      "bytes": 36748,
+      "mode": 33188,
+      "index": "100644 ea13a7d401de3c79a8fa743b0aaca591e4b34658 0\tmise/conf.d/shells-tern/prototypes/context-explorer/host.luau"
+    },
+    {
+      "path": "mise/conf.d/shells-tern/prototypes/context-explorer/prototype.css",
+      "sha256": "ee4a1cead9708c26fac6a8397a40f3f00964c91b14609ca97c6b3ba36c7c99c0",
+      "bytes": 24608,
+      "mode": 33188,
+      "index": "100644 6433ee73c3a1c1b11d8c6641a2204eac141bb967 0\tmise/conf.d/shells-tern/prototypes/context-explorer/prototype.css"
+    },
+    {
+      "path": "workflows/goal-idea-capture-and-conversion/artifacts/evidence/78bf9ef5-1461-42d7-85ef-6a830e40f3ec/parent-corrections-list-all.json",
+      "sha256": "87636e63ce3f13d8a1581cf6f6dd052162c613bfbf698eb93212e8e0217a08d1",
+      "bytes": 54913,
+      "mode": 33188,
+      "index": ""
+    },
+    {
+      "path": "workflows/goal-idea-capture-and-conversion/artifacts/evidence/78bf9ef5-1461-42d7-85ef-6a830e40f3ec/parent-corrections-read.json",
+      "sha256": "d8d8534ba7fc2036e2b45930cfee763116c3f520bd14a70cf8dd746991ae28fa",
+      "bytes": 54913,
+      "mode": 33188,
+      "index": ""
+    },
+    {
+      "path": "workflows/goal-idea-capture-and-conversion/artifacts/evidence/78bf9ef5-1461-42d7-85ef-6a830e40f3ec/parent-execution-start-commit.txt",
+      "sha256": "6a4990fb6a9be842d9810abb300c599a75314eb52b422b858e443c834c5e9838",
+      "bytes": 41,
+      "mode": 33188,
+      "index": ""
+    },
+    {
+      "path": "workflows/goal-idea-capture-and-conversion/artifacts/evidence/78bf9ef5-1461-42d7-85ef-6a830e40f3ec/parent-final-contention.log",
+      "sha256": "07238fe2a51dc3e6d52bbc8424dbec4eb19eca43e1883831248eda2df341ba81",
+      "bytes": 102,
+      "mode": 33188,
+      "index": ""
+    },
+    {
+      "path": "workflows/goal-idea-capture-and-conversion/artifacts/evidence/78bf9ef5-1461-42d7-85ef-6a830e40f3ec/parent-final-coverage.log",
+      "sha256": "91fcc3dfbb6aae7c36b7cd7cce8b36bd1ff67efa6ce629da6f1f8738e2f43eb0",
+      "bytes": 117,
+      "mode": 33188,
+      "index": ""
+    },
+    {
+      "path": "workflows/goal-idea-capture-and-conversion/artifacts/evidence/78bf9ef5-1461-42d7-85ef-6a830e40f3ec/parent-tickets-list-all.json",
+      "sha256": "0372e9768f017804c2311cfc0a7addd9aa9d13e4989f8243627f9b83b7b0f79d",
+      "bytes": 13746,
+      "mode": 33188,
+      "index": ""
+    },
+    {
+      "path": "workflows/goal-idea-capture-and-conversion/artifacts/evidence/78bf9ef5-1461-42d7-85ef-6a830e40f3ec/parent-tickets-read.json",
+      "sha256": "4c1d30cb9dd156b4e629409a850d8385e465899a69224e8a8aad988ad4093a31",
+      "bytes": 13746,
+      "mode": 33188,
+      "index": ""
+    }
+  ],
+  "unrelated_initial_paths_unchanged": [
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review/SKILL.md",
+      "unchanged": true
+    },
+    {
+      "path": "mise/conf.d/devtools-agent/bundles/matt-pocock/skills/code-review/references/contracts.md",
+      "unchanged": true
+    },
+    {
+      "path": "mise/conf.d/shells-tern/prototypes/context-explorer/data.luau",
+      "unchanged": true
+    },
+    {
+      "path": "mise/conf.d/shells-tern/prototypes/context-explorer/data.test.ts",
+      "unchanged": true
+    },
+    {
+      "path": "mise/conf.d/shells-tern/prototypes/context-explorer/data.ts",
+      "unchanged": true
+    },
+    {
+      "path": "mise/conf.d/shells-tern/prototypes/context-explorer/filter-view.test.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "mise/conf.d/shells-tern/prototypes/context-explorer/host.luau",
+      "unchanged": true
+    },
+    {
+      "path": "mise/conf.d/shells-tern/prototypes/context-explorer/prototype.css",
+      "unchanged": true
+    },
+    {
+      "path": "workflows/goal-idea-capture-and-conversion/artifacts/evidence/78bf9ef5-1461-42d7-85ef-6a830e40f3ec/parent-corrections-list-all.json",
+      "unchanged": true
+    },
+    {
+      "path": "workflows/goal-idea-capture-and-conversion/artifacts/evidence/78bf9ef5-1461-42d7-85ef-6a830e40f3ec/parent-corrections-read.json",
+      "unchanged": true
+    },
+    {
+      "path": "workflows/goal-idea-capture-and-conversion/artifacts/evidence/78bf9ef5-1461-42d7-85ef-6a830e40f3ec/parent-execution-start-commit.txt",
+      "unchanged": true
+    },
+    {
+      "path": "workflows/goal-idea-capture-and-conversion/artifacts/evidence/78bf9ef5-1461-42d7-85ef-6a830e40f3ec/parent-final-contention.log",
+      "unchanged": true
+    },
+    {
+      "path": "workflows/goal-idea-capture-and-conversion/artifacts/evidence/78bf9ef5-1461-42d7-85ef-6a830e40f3ec/parent-final-coverage.log",
+      "unchanged": true
+    },
+    {
+      "path": "workflows/goal-idea-capture-and-conversion/artifacts/evidence/78bf9ef5-1461-42d7-85ef-6a830e40f3ec/parent-tickets-list-all.json",
+      "unchanged": true
+    },
+    {
+      "path": "workflows/goal-idea-capture-and-conversion/artifacts/evidence/78bf9ef5-1461-42d7-85ef-6a830e40f3ec/parent-tickets-read.json",
+      "unchanged": true
+    }
+  ],
+  "unrelated_preserved": true,
+  "cleanup_scope": "Only explicitly authorized feature07 source removed; all prior candidate resources remained absent; no other cleanup performed",
+  "worktrunk_inventory": {
+    "schema": 2,
+    "repo": {
+      "default_branch": "master",
+      "forge": {
+        "url": "https://github.com/zenobi-us/dotfiles",
+        "provider": "github",
+        "host": "github.com",
+        "owner": "zenobi-us",
+        "name": "dotfiles",
+        "remote": "origin"
+      }
+    },
+    "collected": {
+      "ci": false,
+      "summary": false
+    },
+    "items": [
+      {
+        "branch": "master",
+        "head": {
+          "sha": "e744cf05347f0dbaaea090a2e2ff9660a5937fc0",
+          "short_sha": "e744cf05",
+          "subject": "chore(idea-capture-and-conversion-07-corrections): record final cleanup-only worker",
+          "committed_at": "2026-12-31T07:48:03Z"
+        },
+        "worktree": {
+          "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles",
+          "modified_at": "2026-12-31T07:50:54Z",
+          "main": true,
+          "current": true,
+          "previous": true,
+          "detached": false,
+          "branch_mismatch": false,
+          "duplicate_branch": false,
+          "changes": {
+            "staged": false,
+            "modified": true,
+            "untracked": true,
+            "renamed": false,
+            "deleted": false,
+            "conflicted": false,
+            "diff": {
+              "added": 1815,
+              "deleted": 35
+            }
+          }
+        },
+        "upstream": {
+          "remote": "origin",
+          "branch": "master",
+          "ahead": 0,
+          "behind": 0
+        },
+        "display": {
+          "state": "is_main",
+          "symbols": "!?^|",
+          "statusline": "master  \u001b[36m!\u001b[39m\u001b[36m?\u001b[39m\u001b[2m^\u001b[22m\u001b[2m|\u001b[22m  @\u001b[32m+1815\u001b[0m \u001b[31m-35\u001b[0m"
+        }
+      },
+      {
+        "branch": "resolution/worktree-receipt-recovery-05-worktree-0032",
+        "head": {
+          "sha": "39fe0af441bff9e5ba7e7fb2e37481fa355b7f82",
+          "short_sha": "39fe0af4",
+          "subject": "fix: replay worktree-receipt-recovery-05-worktree",
+          "committed_at": "2026-12-27T12:22:54Z"
+        },
+        "worktree": {
+          "path": "/tmp/finish-0032-resolution-candidate",
+          "modified_at": "2026-12-27T12:22:54Z",
+          "main": false,
+          "current": false,
+          "previous": false,
+          "detached": false,
+          "branch_mismatch": true,
+          "duplicate_branch": false,
+          "changes": {
+            "staged": false,
+            "modified": false,
+            "untracked": false,
+            "renamed": false,
+            "deleted": false,
+            "conflicted": false,
+            "diff": {
+              "added": 0,
+              "deleted": 0
+            }
+          }
+        },
+        "default_branch": {
+          "ahead": 11,
+          "behind": 548,
+          "diff": {
+            "added": 1178480,
+            "deleted": 1829
+          },
+          "orphan": false,
+          "merge_conflicts": true
+        },
+        "display": {
+          "state": "would_conflict",
+          "symbols": "⚐✗",
+          "statusline": "resolution/worktree-receipt-recovery-05-worktree-0032  \u001b[2m⚐\u001b[22m\u001b[33m✗\u001b[39m  \u001b[32m↑11\u001b[0m \u001b[2m\u001b[31m↓548\u001b[0m  ^\u001b[32m+1178480\u001b[0m \u001b[31m-1829\u001b[0m"
+        }
+      },
+      {
+        "branch": "feature/worktree-receipt-recovery-05-worktree",
+        "head": {
+          "sha": "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+          "short_sha": "36b2f0e4",
+          "subject": "fix(worktree): retain roots (worktree-receipt-recovery-05-worktree)",
+          "committed_at": "2026-12-27T00:43:29Z"
+        },
+        "worktree": {
+          "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/recovered-worktree-receipt-recovery-05-worktree",
+          "modified_at": "2026-12-27T00:43:29Z",
+          "main": false,
+          "current": false,
+          "previous": false,
+          "detached": false,
+          "branch_mismatch": true,
+          "duplicate_branch": false,
+          "changes": {
+            "staged": false,
+            "modified": false,
+            "untracked": false,
+            "renamed": false,
+            "deleted": false,
+            "conflicted": false,
+            "diff": {
+              "added": 0,
+              "deleted": 0
+            }
+          }
+        },
+        "default_branch": {
+          "ahead": 7,
+          "behind": 548,
+          "diff": {
+            "added": 784,
+            "deleted": 26
+          },
+          "orphan": false,
+          "merge_conflicts": true
+        },
+        "display": {
+          "state": "would_conflict",
+          "symbols": "⚐✗",
+          "statusline": "feature/worktree-receipt-recovery-05-worktree  \u001b[2m⚐\u001b[22m\u001b[33m✗\u001b[39m  \u001b[32m↑7\u001b[0m \u001b[2m\u001b[31m↓548\u001b[0m  ^\u001b[32m+784\u001b[0m \u001b[31m-26\u001b[0m"
+        }
+      },
+      {
+        "branch": "resolution/worktree-receipt-recovery-05-worktree",
+        "head": {
+          "sha": "36b2f0e4d2f3c2636a6d2cf6857833c7f593c9bf",
+          "short_sha": "36b2f0e4",
+          "subject": "fix(worktree): retain roots (worktree-receipt-recovery-05-worktree)",
+          "committed_at": "2026-12-27T00:43:29Z"
+        },
+        "worktree": {
+          "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/resolution-worktree-receipt-recovery-05-worktree",
+          "modified_at": "2026-12-27T04:11:39Z",
+          "main": false,
+          "current": false,
+          "previous": false,
+          "detached": false,
+          "branch_mismatch": false,
+          "duplicate_branch": false,
+          "changes": {
+            "staged": true,
+            "modified": true,
+            "untracked": true,
+            "renamed": false,
+            "deleted": true,
+            "conflicted": false,
+            "diff": {
+              "added": 1176778,
+              "deleted": 1837
+            }
+          }
+        },
+        "default_branch": {
+          "ahead": 7,
+          "behind": 548,
+          "diff": {
+            "added": 784,
+            "deleted": 26
+          },
+          "orphan": false,
+          "merge_conflicts": true
+        },
+        "display": {
+          "state": "would_conflict",
+          "symbols": "+!?✘✗",
+          "statusline": "resolution/worktree-receipt-recovery-05-worktree  \u001b[36m+\u001b[39m\u001b[36m!\u001b[39m\u001b[36m?\u001b[39m\u001b[33m✗\u001b[39m  @\u001b[32m+1176778\u001b[0m \u001b[31m-1837\u001b[0m  \u001b[32m↑7\u001b[0m \u001b[2m\u001b[31m↓548\u001b[0m  ^\u001b[32m+784\u001b[0m \u001b[31m-26\u001b[0m"
+        }
+      },
+      {
+        "branch": "feature/skill-contract-manifests-18-manifest-coverage",
+        "head": {
+          "sha": "23552e8398f162889159fc35c18b73b41bd905cc",
+          "short_sha": "23552e83",
+          "subject": "feat: close pixelcore coverage (skill-contract-manifests-18-manifest-coverage)",
+          "committed_at": "2026-12-24T10:58:37Z"
+        },
+        "worktree": {
+          "path": "/run/media/zenobius/Store/Projects/Mine/Github/Dotfiles.worktrees/feature-skill-contract-manifests-18-manifest-coverage",
+          "modified_at": "2026-12-24T11:18:08Z",
+          "main": false,
+          "current": false,
+          "previous": false,
+          "detached": false,
+          "branch_mismatch": false,
+          "duplicate_branch": false,
+          "changes": {
+            "staged": false,
+            "modified": true,
+            "untracked": false,
+            "renamed": false,
+            "deleted": false,
+            "conflicted": false,
+            "diff": {
+              "added": 0,
+              "deleted": 5
+            }
+          }
+        },
+        "default_branch": {
+          "ahead": 7,
+          "behind": 214,
+          "diff": {
+            "added": 2811,
+            "deleted": 26
+          },
+          "orphan": false,
+          "merge_conflicts": true
+        },
+        "display": {
+          "state": "would_conflict",
+          "symbols": "!✗",
+          "statusline": "feature/skill-contract-manifests-18-manifest-coverage  \u001b[36m!\u001b[39m\u001b[33m✗\u001b[39m  @\u001b[31m-5\u001b[0m  \u001b[32m↑7\u001b[0m \u001b[2m\u001b[31m↓214\u001b[0m  ^\u001b[32m+2811\u001b[0m \u001b[31m-26\u001b[0m"
+        }
+      },
+      {
+        "branch": null,
+        "head": {
+          "sha": "c5d0efdd05b9f948abd658731b1e2eb87562eb8c",
+          "short_sha": "c5d0efdd",
+          "subject": null,
+          "committed_at": null
+        },
+        "worktree": {
+          "path": "/tmp/roguelite-pages-publish",
+          "modified_at": null,
+          "main": false,
+          "current": false,
+          "previous": false,
+          "detached": true,
+          "prunable": {
+            "reason": "gitdir file points to non-existent location"
+          },
+          "branch_mismatch": false,
+          "duplicate_branch": false,
+          "operation": null,
+          "changes": null
+        },
+        "default_branch": {
+          "ahead": null,
+          "behind": null,
+          "diff": null,
+          "orphan": null,
+          "integration": null,
+          "merge_conflicts": null
+        },
+        "upstream": null,
+        "marker": null,
+        "display": {
+          "symbols": "⊟",
+          "statusline": "c5d0efdd  \u001b[33m⊟\u001b[39m"
+        }
+      },
+      {
+        "branch": "fix/worktree-legacy-finish-attempts-retained-phase-counters",
+        "head": {
+          "sha": "80d6482b03ba0b068d1bf281bcb3473c8474501b",
+          "short_sha": "80d6482b",
+          "subject": "fix(worktree): worktree-legacy-finish-attempts scope retained phases",
+          "committed_at": "2026-12-27T06:44:11Z"
+        },
+        "default_branch": {
+          "ahead": 1,
+          "behind": 137,
+          "diff": {
+            "added": 187,
+            "deleted": 3
+          },
+          "orphan": false,
+          "merge_conflicts": true
+        },
+        "display": {
+          "state": "would_conflict",
+          "symbols": "/✗",
+          "statusline": "fix/worktree-legacy-finish-attempts-retained-phase-counters  \u001b[2m/\u001b[22m\u001b[33m✗\u001b[39m  \u001b[32m↑1\u001b[0m \u001b[2m\u001b[31m↓137\u001b[0m  ^\u001b[32m+187\u001b[0m \u001b[31m-3\u001b[0m"
+        }
+      },
+      {
+        "branch": "archive/worktree-legacy-finish-attempts-421f00759a4e",
+        "head": {
+          "sha": "421f00759a4ec6b75c0109c9da7c3dc876ace508",
+          "short_sha": "421f0075",
+          "subject": "docs(review): worktree-legacy-finish-attempts retain passing review",
+          "committed_at": "2026-12-27T04:26:28Z"
+        },
+        "default_branch": {
+          "ahead": 5,
+          "behind": 136,
+          "diff": {
+            "added": 186,
+            "deleted": 3
+          },
+          "orphan": false,
+          "integration": {
+            "reason": "patch_id_match"
+          },
+          "merge_conflicts": true
+        },
+        "display": {
+          "state": "integrated",
+          "symbols": "/⊂",
+          "statusline": "archive/worktree-legacy-finish-attempts-421f00759a4e  \u001b[2m/\u001b[22m\u001b[2m⊂\u001b[22m  \u001b[32m↑5\u001b[0m \u001b[2m\u001b[31m↓136\u001b[0m  ^\u001b[32m+186\u001b[0m \u001b[31m-3\u001b[0m"
+        }
+      },
+      {
+        "branch": "worktree-phase-delegation-08-documentation",
+        "head": {
+          "sha": "8aa6f8784e53ab236a156c10e02a7c0420556a70",
+          "short_sha": "8aa6f878",
+          "subject": "docs(tern): restore saved links by ID (tracker/tickets/worktree-phase-delegation-08-documentation.md)",
+          "committed_at": "2026-12-18T13:51:43Z"
+        },
+        "default_branch": {
+          "ahead": 7,
+          "behind": 283,
+          "diff": {
+            "added": 421,
+            "deleted": 32
+          },
+          "orphan": false,
+          "merge_conflicts": true
+        },
+        "display": {
+          "state": "would_conflict",
+          "symbols": "/✗",
+          "statusline": "worktree-phase-delegation-08-documentation  \u001b[2m/\u001b[22m\u001b[33m✗\u001b[39m  \u001b[32m↑7\u001b[0m \u001b[2m\u001b[31m↓283\u001b[0m  ^\u001b[32m+421\u001b[0m \u001b[31m-32\u001b[0m"
+        }
+      },
+      {
+        "branch": "worktree-phase-delegation-07-entrypoints",
+        "head": {
+          "sha": "2ce38ec4924bd3d130212d78b3182dfbd656cae5",
+          "short_sha": "2ce38ec4",
+          "subject": "fix: identify native UI capabilities across inspected OMP releases",
+          "committed_at": "2026-12-16T21:08:47Z"
+        },
+        "default_branch": {
+          "ahead": 4,
+          "behind": 333,
+          "diff": {
+            "added": 704,
+            "deleted": 100
+          },
+          "orphan": false,
+          "merge_conflicts": true
+        },
+        "display": {
+          "state": "would_conflict",
+          "symbols": "/✗",
+          "statusline": "worktree-phase-delegation-07-entrypoints  \u001b[2m/\u001b[22m\u001b[33m✗\u001b[39m  \u001b[32m↑4\u001b[0m \u001b[2m\u001b[31m↓333\u001b[0m  ^\u001b[32m+704\u001b[0m \u001b[31m-100\u001b[0m"
+        }
+      }
+    ]
+  }
+}
