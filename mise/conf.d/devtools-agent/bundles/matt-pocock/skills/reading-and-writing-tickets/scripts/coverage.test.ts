@@ -11,11 +11,15 @@ import type { Grilling } from "./grilling.ts";
 import { coverageOperation } from "./coverage.ts";
 import { destinationOperation, markdown, readDestination } from "./destinations.ts";
 import { checkRecord, updateRecord } from "./record-migration.ts";
+import { parseDocument } from "yaml@^2.8.1";
+import type { Correction } from "./corrections.ts";
+import type { Coverage } from "./coverage-schema.ts";
+import { safeUpgrade } from "../../../../agent-core/skills/skill-contracts/scripts/upgrades.ts";
 
 const roots: string[] = [];
 const cli = fileURLToPath(new URL("./records.ts", import.meta.url));
 type Fixture = { root: string; repository: string; sharedContextBase: string; ref: string; idea: Idea };
-type Idea = { ref: string; path: string; sha256: string; source: string; status: string; counts: { covered: number; total: number }; record: { repository: string; status: string; original: string; suggestions: string[]; concepts: { id: string; text: string }[] } };
+type Idea = { ref: string; path: string; sha256: string; source: string; status: string; counts: { covered: number; total: number }; record: { repository: string; status: string; original: string; suggestions: string[]; conversion?: Coverage; concepts: { id: string; text: string }[] } };
 afterEach(async () => { await Promise.all(roots.splice(0).map(root => fs.rm(root, { recursive: true, force: true }))); });
 async function fixture() {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "coverage-")); roots.push(root);
@@ -48,7 +52,7 @@ async function call(f: Fixture, operation: string, input: Record<string, unknown
   }
   return coverageOperation(f, operation, request);
 }
-async function grill(f: Fixture, ids = ["keep", "reopen"], prefix = "grill") {
+async function grill(f: Fixture, ids = ["keep", "reopen"], prefix = "grill", resolves: Record<string, { ref: string; exploration_id: string }[]> = {}) {
   const prepared = await explorationOperation(f, "prepare", { idea_ref: f.ref, concept_ids: ids });
   let record: Grilling = { schemaVersion: "tracker-exploration/v2", id: `${prefix}-start`, kind: "grilling", title: "Deterministic simulated answers", selection: prepared.selection as Selection, meanings: prepared.meanings as Record<string, string>, status: "running", turns: [], conclusions: [], suggestions: [] };
   let sequence = 0;
@@ -63,7 +67,7 @@ async function grill(f: Fixture, ids = ["keep", "reopen"], prefix = "grill") {
     record.turns.at(-1)!.answer = { text: "Preserve notes and reopen by canonical reference.", source: `simulated-test-answer:${prefix}:${id}` }; await save();
   }
   record.status = "proposed";
-  record.conclusions = ids.map(concept_id => ({ concept_id, text: "The concept is confirmed.", resolves: [] })); await save();
+  record.conclusions = ids.map(concept_id => ({ concept_id, text: "The concept is confirmed.", resolves: resolves[concept_id] ?? [] })); await save();
   let saved;
   for (const [index, id] of ids.entries()) {
     record.conclusions[index]!.confirmation = { approved: true, question: "Confirm this simulated conclusion?", answer: { text: "Yes", source: `simulated-test-grilling-confirmation:${prefix}:${id}` } };
@@ -79,8 +83,29 @@ async function propose(f: Fixture, ids = ["keep", "reopen"], kind: "initiative" 
   const saved = await readDestination(f, kind, "notes");
   return call(f, "propose", { mappings: ids.map(concept_id => ({ concept_id, explanation: `The saved Solution covers ${concept_id}.`, destinations: [{ kind, id: "notes", ref: saved.ref }] })) });
 }
+function coverageAnswer(proposed: Record<string, unknown>) {
+  const proposal = proposed.proposal as { id: string; question: string };
+  return { approved: true, question: proposal.question, answer: { text: "Yes, all mappings in this proposal.", source: `simulated-test-coverage-confirmation:${proposal.id}` } };
+}
 async function confirm(f: Fixture, proposed: Record<string, unknown>) {
-  return call(f, "confirm", { proposal_id: (proposed.proposal as { id: string }).id, confirmation: { approved: true, question: "Do these exact saved records cover these concepts?", answer: { text: "Yes, all mappings in this proposal.", source: "simulated-test-coverage-confirmation" } } });
+  const proposal = proposed.proposal as { id: string };
+  return call(f, "confirm", { proposal_id: proposal.id, confirmation: coverageAnswer(proposed) });
+}
+
+async function correction(f: Fixture, text: string, meaning_changed = true, coverage_changed = false) {
+  const current = await read(f);
+  return await ideaOperation(f, "propose-correction", "notes", {
+    expected_sha256: current.sha256,
+    analysis: { adjustment: text, intent_comparison: "Compare the simulated adjustment with Keep and reopen notes and both confirmed concepts.", classification: meaning_changed || coverage_changed ? "changed-meaning" : "accuracy" },
+    changes: [{ concept_id: "keep", text, meaning_changed, coverage_changed, explanation: "The simulated user decides the disclosed meaning and coverage consequences." }],
+  });
+}
+async function approveCorrection(f: Fixture, proposed: Record<string, unknown>, source?: string) {
+  const proposal = proposed.proposal as Correction;
+  return ideaOperation(f, "correct", "notes", {
+    expected_sha256: (await read(f)).sha256, proposal_id: proposal.id,
+    confirmation: { approved: true, question: proposal.question, answer: { text: "Approve these exact simulated correction consequences.", source: source ?? `simulated-correction-answer:${proposal.id}` } },
+  });
 }
 
 function plannedTicket(id: string, blocked_by: string[] = [], parent?: string) {
@@ -453,12 +478,270 @@ test("related links, unapproved checkboxes, missing consent and stale destinatio
 test("meaning changes and wording round trips invalidate only affected confirmations", async () => {
   const f = await fixture(); await grill(f); await call(f, "write", { destination: destination() });
   await confirm(f, await propose(f));
-  let idea = await read(f);
-  await ideaOperation(f, "update", "notes", { approved: true, expected_sha256: idea.sha256, fields: { concepts: [{ id: "keep", text: "Keep notes forever" }, { id: "reopen", text: "Reopen notes" }] } });
+  await approveCorrection(f, await correction(f, "Keep notes forever"));
   expect(await read(f)).toMatchObject({ status: "open", counts: { covered: 1, total: 2 } });
-  idea = await read(f);
-  await ideaOperation(f, "update", "notes", { approved: true, expected_sha256: idea.sha256, fields: { concepts: f.idea.record.concepts } });
+  await approveCorrection(f, await correction(f, "Keep notes"));
   expect(await read(f)).toMatchObject({ status: "open", counts: { covered: 1 } });
+}, 30_000);
+
+test("public correction CLI preserves operation identity and does not capture recommended new intent", async () => {
+  const f = await fixture();
+  const before = await read(f);
+  const request = path.join(f.root, "correction.json");
+  await fs.writeFile(request, JSON.stringify({ expected_sha256: before.sha256, analysis: { adjustment: "Search all notes", intent_comparison: "Searching is new intent beyond keeping and reopening.", classification: "new-intent" } }));
+  const args = ["--repository", f.repository, "--shared-context-base", f.sharedContextBase, "--idea", "notes", "--request", request];
+  const proposed = spawnSync(cli, ["correction", "propose", ...args], { encoding: "utf8" });
+  expect(proposed.status).toBe(0);
+  expect(JSON.parse(proposed.stdout)).toMatchObject({ schemaVersion: "tracker-result/v2", operation: "correction propose", recommendation: "new-idea", persisted: false, changes: null });
+  expect((await read(f)).source).toBe(before.source);
+  const rejected = spawnSync(cli, ["correction", "apply", ...args], { encoding: "utf8" });
+  expect(rejected.status).toBe(1);
+  expect(JSON.parse(rejected.stdout)).toMatchObject({ operation: "correction apply", ok: false });
+  expect((await read(f)).source).toBe(before.source);
+}, 30_000);
+
+test("new intent recommends capture without writing; correction proposals cannot approve themselves or reuse stale consent", async () => {
+  const f = await fixture();
+  const before = await read(f);
+  expect(await ideaOperation(f, "propose-correction", "notes", {
+    expected_sha256: before.sha256, analysis: { adjustment: "Send reminders", intent_comparison: "Reminders add an outcome beyond saving and reopening notes.", classification: "new-intent" },
+  })).toMatchObject({ recommendation: "new-idea", persisted: false, changes: null });
+  expect((await read(f)).source).toBe(before.source);
+  expect((await ideaOperation(f, "list")).ideas).toHaveLength(1);
+  const validChange = { concept_id: "keep", text: "Retain notes", meaning_changed: false, coverage_changed: false, explanation: "Equivalent wording." };
+  for (const changes of [
+    [{ ...validChange, concept_id: "missing" }],
+    [validChange, validChange],
+    [{ ...validChange, coverage_changed: true }],
+    [{ concept_id: "keep", text: "Retain notes", explanation: "Missing impact decisions." }],
+  ]) {
+    await expect(ideaOperation(f, "propose-correction", "notes", {
+      expected_sha256: before.sha256, analysis: { adjustment: "Retain notes", intent_comparison: "Accuracy within original intent.", classification: "accuracy" }, changes,
+    })).rejects.toThrow();
+    expect((await read(f)).source).toBe(before.source);
+  }
+  const proposed = await correction(f, "Retain notes", false);
+  const proposal = proposed.proposal as Correction;
+  const pending = await read(f);
+  expect(pending.record.concepts).toEqual(before.record.concepts);
+  for (const confirmation of [
+    { approved: true },
+    { approved: false, question: proposal.question, answer: { text: "No", source: "simulated-negative-answer" } },
+    { approved: true, question: "Old interview consent?", answer: { text: "Yes", source: "simulated-unrelated-answer" } },
+  ]) {
+    await expect(ideaOperation(f, "correct", "notes", { expected_sha256: pending.sha256, proposal_id: proposal.id, confirmation })).rejects.toThrow();
+    expect((await read(f)).source).toBe(pending.source);
+  }
+  await expect(ideaOperation(f, "correct", "notes", { expected_sha256: before.sha256, proposal_id: proposal.id, confirmation: { approved: true } })).rejects.toThrow("Idea changed");
+  await ideaOperation(f, "update", "notes", { approved: true, expected_sha256: pending.sha256, fields: { title: "Changed after disclosure" } });
+  await expect(approveCorrection(f, proposed)).rejects.toThrow("proposal is stale");
+  expect((await read(f)).record.concepts).toEqual(before.record.concepts);
+}, 30_000);
+
+test("approved accuracy preserves done, current grilling, research, stable identities and authored content across fresh reads and reordering", async () => {
+  const f = await fixture();
+  const initial = await read(f);
+  markdown(["-I", "raw", "-F", "raw", "-o", initial.path, 'import "github.com/harehare/okf.mq" | .'], initial.source.replace("concepts:", "# authored checklist comment\nconcepts:") + "\nKeep this authored body.  \n");
+  const selection = (await explorationOperation(f, "prepare", { idea_ref: f.ref, concept_ids: ["keep"] })).selection;
+  const research = (await explorationOperation(f, "persist", { schemaVersion: "tracker-exploration/v1", id: "retention", kind: "research", title: "Simulated retention evidence", selection, status: "completed", findings: [], questions: [{ concept_id: "keep", question: "How long?" }] })).exploration as { ref: string; sha256: string; path: string };
+  await explorationOperation(f, "attach", { idea_ref: f.ref, id: "retention", expected_sha256: research.sha256 });
+  await grill(f, ["keep", "reopen"], "before", { keep: [{ ref: research.ref, exploration_id: "retention" }] });
+  await call(f, "write", { destination: destination() }); await confirm(f, await propose(f));
+  const before = await read(f);
+  const status = await explorationOperation(f, "status", { idea_ref: f.ref });
+  const proposed = await correction(f, "Retain notes", false);
+  expect((await read(f)).record.concepts).toEqual(before.record.concepts);
+  await expect(approveCorrection(f, proposed, "simulated-test-grilling-confirmation:before:keep")).rejects.toThrow("reused grilling");
+  await expect(approveCorrection(f, proposed, before.record.conversion!.proposals[0]!.confirmation!.answer.source)).rejects.toThrow("prior correction or coverage");
+  await expect(ideaOperation(f, "update", "notes", { approved: true, expected_sha256: (await read(f)).sha256, fields: { concepts: [{ id: "keep", text: "Retain notes" }, { id: "reopen", text: "Reopen notes" }] } })).rejects.toThrow();
+  await approveCorrection(f, proposed);
+  const after = await read(f);
+  expect(after).toMatchObject({ status: "done", counts: { covered: 2, total: 2 }, record: { original: before.record.original } });
+  expect(after.record.concepts[1]).toEqual(before.record.concepts[1]);
+  const { text: _oldText, ...oldKeep } = before.record.concepts[0]!;
+  const { text: _newText, ...newKeep } = after.record.concepts[0]!;
+  expect(newKeep).toEqual(oldKeep);
+  expect(await explorationOperation(f, "status", { idea_ref: f.ref })).toEqual(status);
+  expect(after.source).toContain("# authored checklist comment");
+  expect(after.source).toEndWith("Keep this authored body.  \n");
+  expect(await fs.readFile(research.path, "utf8")).toContain("How long?");
+  await expect(approveCorrection(f, proposed)).rejects.toThrow("unapproved correction proposal");
+  const fields = { concepts: [...after.record.concepts].reverse() };
+  await ideaOperation(f, "update", "notes", { approved: true, expected_sha256: after.sha256, fields,
+    confirmation: { approved: true, question: `Approve checklist update at ${after.sha256}: ${JSON.stringify(fields)}?`, answer: { text: "Reorder only.", source: "simulated-reorder-answer" } } });
+  expect(await explorationOperation(f, "status", { idea_ref: f.ref })).toMatchObject({ grilling_ready: true, concepts: [{ id: "reopen", completed_grilling: true }, { id: "keep", completed_grilling: true }] });
+  const reopened = spawnSync(cli, ["read", "--repository", f.repository, "--shared-context-base", f.sharedContextBase, "--idea", "notes"], { encoding: "utf8" });
+  expect(reopened.status).toBe(0);
+  expect(JSON.parse(reopened.stdout).ideas[0]).toMatchObject({ status: "done", counts: { covered: 2, total: 2 } });
+  expect((await ideaOperation(f, "list")).ideas).toEqual([]);
+  expect((await ideaOperation(f, "list", undefined, { status: "done" })).ideas).toHaveLength(1);
+}, 30_000);
+
+test("questioned coverage with identical wording rejects original consent after current grilling and a fresh proposal", async () => {
+  const f = await fixture(); await grill(f); await call(f, "write", { destination: destination() });
+  const originalProposal = await propose(f);
+  const originalConfirmation = coverageAnswer(originalProposal);
+  const original = originalProposal.proposal as { id: string };
+  await call(f, "confirm", { proposal_id: original.id, confirmation: originalConfirmation });
+  const pending = await propose(f, ["keep"]);
+  const before = await read(f);
+  const oldInterview = (await explorationOperation(f, "read", { idea_ref: f.ref, id: "grill-7" })).exploration as { id: string; sha256: string };
+  await approveCorrection(f, await correction(f, "Keep notes", false, true));
+  const after = await read(f);
+  expect(after).toMatchObject({ status: "open", counts: { covered: 1, total: 2 } });
+  expect(after.record.concepts[1]).toEqual(before.record.concepts[1]);
+  expect(after.source).toContain(before.record.original);
+  expect(await explorationOperation(f, "status", { idea_ref: f.ref })).toMatchObject({ grilling_ready: false, concepts: [{ id: "keep", completed_grilling: false }, { id: "reopen", completed_grilling: true }] });
+  expect(await explorationOperation(f, "resolve", { idea_ref: f.ref, id: oldInterview.id, expected_sha256: oldInterview.sha256 })).toMatchObject({ ok: false, attached: false });
+  const target = { ...destination(), id: "premature", record: { ...destination().record, id: "premature" } };
+  expect(await call(f, "write", { destination: target })).toMatchObject({ ok: false, persisted: false, affected_concepts: ["keep"] });
+  expect(await propose(f, ["reopen"])).toMatchObject({ ok: false, affected_concepts: ["keep"] });
+  await expect(readDestination(f, "initiative", "premature")).rejects.toThrow();
+  await grill(f, ["keep"], "again");
+  await expect(confirm(f, pending)).rejects.toThrow("stale");
+  expect(await read(f)).toMatchObject({ status: "open", counts: { covered: 1 } });
+  const currentProposal = await propose(f, ["keep"]);
+  const current = currentProposal.proposal as { id: string; question: string };
+  const unconfirmed = await read(f);
+  const savedDestination = await readDestination(f, "initiative", "notes");
+  for (const confirmation of [
+    originalConfirmation,
+    { ...originalConfirmation, question: current.question },
+    { ...coverageAnswer(currentProposal), question: originalConfirmation.question },
+  ]) {
+    await expect(call(f, "confirm", { proposal_id: current.id, confirmation })).rejects.toThrow(/exact current proposal question|reuse prior coverage/);
+    expect((await read(f)).source).toBe(unconfirmed.source);
+    expect(await read(f)).toMatchObject({ status: "open", counts: { covered: 1 } });
+    expect((await readDestination(f, "initiative", "notes")).source).toBe(savedDestination.source);
+  }
+  await confirm(f, currentProposal);
+  const restored = await read(f);
+  expect(restored).toMatchObject({ status: "done", counts: { covered: 2, total: 2 } });
+  expect(restored.record.concepts[1]).toEqual(before.record.concepts[1]);
+  expect(restored.record.conversion!.proposals[0]).toEqual(before.record.conversion!.proposals[0]);
+}, 30_000);
+
+test("destination work_status alone preserves coverage and pending approval; changed requirements still invalidate proof", async () => {
+  const f = await fixture(); await grill(f); await call(f, "write", { invocation: "/to-tickets", destination: destination("ticket") });
+  await confirm(f, await propose(f, ["keep", "reopen"], "ticket"));
+  const pending = await propose(f, ["keep"], "ticket");
+  const before = await readDestination(f, "ticket", "notes");
+  expect(await updateRecord(f, "ticket", "notes", { fields: { work_status: "completed" } })).toMatchObject({ ok: true });
+  expect((await readDestination(f, "ticket", "notes")).sha256).not.toBe(before.sha256);
+  expect(await read(f)).toMatchObject({ status: "done", counts: { covered: 2, total: 2 } });
+  await confirm(f, pending);
+  const changed = await readDestination(f, "ticket", "notes");
+  const stale = await propose(f, ["keep"], "ticket");
+  await destinationOperation(f, "update", { kind: "ticket", id: "notes", expected_sha256: changed.sha256, sections: { "Acceptance criteria": "Delete notes after one day." } });
+  expect(await read(f)).toMatchObject({ status: "open", counts: { covered: 0, total: 2 } });
+  await expect(confirm(f, stale)).rejects.toThrow("Destination changed");
+}, 30_000);
+
+test("selected coverage upgrades retain saved ordinary coverage after shared lock cleanup failure", async () => {
+  const f = await fixture(); await grill(f); await call(f, "write", { destination: destination() });
+  await propose(f);
+  const before = await read(f);
+  const saved = await readDestination(f, "initiative", "notes");
+  const request = path.join(f.root, "coverage-cleanup-request.json");
+  await fs.writeFile(request, JSON.stringify({
+    idea_ref: f.ref, invocation: "/to-spec", expected_sha256: before.sha256,
+    mappings: [{ concept_id: "keep", explanation: "The saved Solution covers retention.", destinations: [{ kind: "initiative", id: "notes", ref: saved.ref }] }],
+  }));
+  const preload = path.join(f.root, "coverage-cleanup-preload.ts");
+  await fs.writeFile(preload, `
+    import { promises as fs } from "node:fs";
+    const unlink = fs.unlink.bind(fs);
+    fs.unlink = async file => {
+      await unlink(file);
+      if (String(file) === ${JSON.stringify(`${before.path}.contract-upgrade.lock`)}) throw new Error("simulated shared cleanup failure");
+    };
+  `);
+  const result = spawnSync(process.execPath, ["--install=fallback", "--preload", preload, cli, "coverage", "propose", "--repository", f.repository, "--shared-context-base", f.sharedContextBase, "--request", request], { encoding: "utf8" });
+  expect(result.status).toBe(1);
+  const output = JSON.parse(result.stdout);
+  expect(output).toMatchObject({ ok: false, persisted: true, upgrade: { status: "failed", changed: true } });
+  const after = await read(f);
+  expect(after.record.conversion!.proposals.slice(0, -1)).toEqual(before.record.conversion!.proposals);
+  expect(after.record.conversion!.proposals.at(-1)!.mappings[0]!.concept_id).toBe("keep");
+  expect(output.changes.fields.conversion).toEqual(after.record.conversion);
+  expect(after.record.concepts).toEqual(before.record.concepts);
+  expect((await readDestination(f, "initiative", "notes")).source).toBe(saved.source);
+}, 30_000);
+
+test("selected coverage upgrades reject immutable evidence and ancestor aliases without changing bytes", async () => {
+  const f = await fixture();
+  const match = f.idea.source.match(/^---\n([\s\S]*?)\n---\n/)!;
+  for (const scenario of ["events", "reviews", "artifacts", "immutable", "alias"]) {
+    const document = parseDocument(match[1]);
+    document.set("conversion", { schemaVersion: "tracker-coverage/v1", proposals: [] });
+    if (scenario === "immutable") document.set("immutable", true);
+    const directory = path.join(f.root, scenario === "alias" ? "artifacts" : scenario, "ideas");
+    await fs.mkdir(directory, { recursive: true });
+    const filename = path.join(directory, "notes.md");
+    const source = `---\n${document.toString()}---\nAuthored immutable evidence.\n`;
+    markdown(["-I", "raw", "-F", "raw", "-o", filename, 'import "github.com/harehare/okf.mq" | .'], source);
+    let selected = filename;
+    if (scenario === "alias") {
+      const alias = path.join(f.root, "selected-ideas");
+      await fs.symlink(directory, alias);
+      selected = path.join(alias, "notes.md");
+    }
+    await expect(safeUpgrade({
+      skill: fileURLToPath(new URL("..", import.meta.url)), owner: "file:scripts/coverage-upgrade.ts",
+      artifact: selected, operation: "upgrade",
+    })).rejects.toThrow("Immutable artifact");
+    expect(await fs.readFile(filename, "utf8")).toBe(source);
+  }
+}, 30_000);
+
+for (const version of ["tracker-coverage/v1", "tracker-coverage/v2"] as const) test(`historical coverage reads ${version} without rewriting and selected upgrade retains proof and publication gates`, async () => {
+  const f = await fixture(); await grill(f); await call(f, "write", { invocation: "/to-tickets", destination: destination("ticket") });
+  await confirm(f, await propose(f, ["keep", "reopen"], "ticket"));
+  const historicalPending = await propose(f, ["keep"], "ticket");
+  const idea = await read(f);
+  const match = idea.source.match(/^---\n([\s\S]*?)\n---\n/)!;
+  const document = parseDocument(match[1]);
+  const legacy = document.toJS().conversion;
+  legacy.schemaVersion = version;
+  for (const proposal of legacy.proposals) {
+    delete proposal.question;
+    if (version === "tracker-coverage/v1") for (const mapping of proposal.mappings) for (const proof of mapping.destinations) delete proof.content_sha256;
+  }
+  document.set("conversion", legacy);
+  markdown(["-I", "raw", "-F", "raw", "-o", idea.path, 'import "github.com/harehare/okf.mq" | .'], `---\n${document.toString()}---\n${idea.source.slice(match[0].length)}`);
+  const saved = await readDestination(f, "ticket", "notes");
+  const git = (...args: string[]) => execFileSync("git", ["-C", saved.root, ...args], { encoding: "utf8" });
+  git("init", "-q");
+  git("add", ".");
+  git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "Simulated legacy coverage");
+  const legacySource = (await read(f)).source;
+  expect(await read(f)).toMatchObject({ status: "done" });
+  expect((await read(f)).source).toBe(legacySource);
+  await updateRecord(f, "ticket", "notes", { fields: { work_status: "completed" } });
+  expect(await read(f)).toMatchObject({ status: "open" });
+  git("add", "."); git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "Simulated implementation progress only");
+  expect(await read(f)).toMatchObject({ status: version === "tracker-coverage/v1" ? "open" : "done", counts: { covered: version === "tracker-coverage/v1" ? 0 : 2, total: 2 } });
+  expect((await read(f)).source).toBe(legacySource);
+  const selected = await safeUpgrade({
+    skill: fileURLToPath(new URL("..", import.meta.url)), owner: "file:scripts/coverage-upgrade.ts",
+    artifact: idea.path, operation: "upgrade",
+  });
+  expect(selected).toMatchObject({ status: "completed", from: version, to: "tracker-coverage/v3" });
+  const upgraded = await read(f);
+  expect(upgraded.record.conversion!.proposals).toEqual(legacy.proposals);
+  await expect(confirm(f, historicalPending)).rejects.toThrow("historical pending proposals");
+  expect((await read(f)).source).toBe(upgraded.source);
+  expect(await read(f)).toMatchObject({ status: "done", counts: { covered: 2, total: 2 } });
+  await updateRecord(f, "ticket", "notes", { fields: { work_status: "claimed" } });
+  expect(await read(f)).toMatchObject({ status: "open", counts: { covered: 0 } });
+  git("add", "."); git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "Publish selected upgrade and current progress");
+  expect(await read(f)).toMatchObject({ status: "done" });
+  const proposed = await propose(f, ["keep"], "ticket");
+  const current = await readDestination(f, "ticket", "notes");
+  await destinationOperation(f, "update", { kind: "ticket", id: "notes", expected_sha256: current.sha256, sections: { "Acceptance criteria": "Delete notes after one day." } });
+  git("add", "."); git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "Publish meaningfully different requirements");
+  expect(await read(f)).toMatchObject({ status: "open", counts: { covered: 0 } });
+  await expect(confirm(f, proposed)).rejects.toThrow("Destination changed");
 }, 30_000);
 
 test("normal initiative update preserves unrelated sections, authored metadata, discussion and discovered children", async () => {

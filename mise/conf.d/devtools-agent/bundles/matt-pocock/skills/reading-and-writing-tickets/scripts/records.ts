@@ -13,6 +13,7 @@ import { destinationOperation } from "./destinations.ts";
 
 const help = `Usage:
   records.ts coverage <write|propose|confirm|status> --repository <absolute-path> --request <coverage-request.json>
+  records.ts correction <propose|apply> --repository <absolute-path> --idea <id> --request <correction-request.json>
   records.ts destination <create|update|batch|read> --repository <absolute-path> --request <destination-request.json>
   records.ts list --repository <absolute-path> --ideas [--status open|done|archived|all]
   records.ts exploration prepare --repository <absolute-path> --request <selection-request.json>
@@ -76,7 +77,7 @@ then repeat migrate check. Incomplete recovery/publication blocks further migrat
 
 function takeOperation(argv: string[]): string {
   const command = argv.shift() ?? "check";
-  return ["migrate", "exploration", "coverage", "destination"].includes(command)
+  return ["migrate", "exploration", "coverage", "destination", "correction"].includes(command)
     ? `${command} ${argv.shift() ?? ""}`.trim()
     : command;
 }
@@ -116,6 +117,7 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
   const options = { repository: values.repository, sharedContextBase: values["shared-context-base"] };
   const permitted: Record<string, string[]> = {
     create: ["idea", "request"], read: ["idea"], list: ["ideas", "status"],
+    "correction propose": ["idea", "request"], "correction apply": ["idea", "request"],
     "coverage write": ["request"], "coverage propose": ["request"], "coverage confirm": ["request"], "coverage status": ["request"],
     "destination create": ["request"], "destination update": ["request"], "destination batch": ["request"], "destination read": ["request"],
     "exploration prepare": ["request"], "exploration persist": ["request"], "exploration read": ["request"], "exploration attach": ["request"], "exploration resolve": ["request"], "exploration status": ["request"],
@@ -136,6 +138,9 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
   } else if (operation.startsWith("exploration ")) {
     if (!values.request) throw new Error("Exploration operations require --request <request.json>");
     result = await explorationOperation(options, operation.slice(12), JSON.parse(await fs.readFile(values.request, "utf8")));
+  } else if (operation.startsWith("correction ")) {
+    if (!values.idea || !values.request) throw new Error("Select --idea and --request for the correction");
+    result = await ideaOperation(options, operation === "correction propose" ? "propose-correction" : "correct", values.idea, JSON.parse(await fs.readFile(values.request, "utf8")));
   } else if (values.idea || values.ideas) {
     if (values.ticket || values.initiative) throw new Error("Select only one record kind");
     result = await ideaOperation(options, operation, values.idea, operation === "list" ? { status: values.status ?? "open" } : values.request ? JSON.parse(await fs.readFile(values.request, "utf8")) : undefined);

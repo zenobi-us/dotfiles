@@ -31,6 +31,17 @@ async function fixture(shared = false): Promise<Fixture> {
   return { ...options, root, idea, ref: `${shared ? "shared://" : ""}${ideaRef}` };
 }
 async function readIdea(f: Fixture): Promise<Idea> { return ((await ideaOperation(f, "read", "note")).ideas as Idea[])[0]!; }
+async function correct(f: Fixture, text: string) {
+  const proposal = (await ideaOperation(f, "propose-correction", "note", {
+    expected_sha256: (await readIdea(f)).sha256,
+    analysis: { adjustment: text, intent_comparison: "The simulated retention requirement changes current confirmed meaning.", classification: "changed-meaning" },
+    changes: [{ concept_id: "keep", text, meaning_changed: true, coverage_changed: true, explanation: "Only the retention concept changes." }],
+  })).proposal as { id: string; question: string };
+  return ideaOperation(f, "correct", "note", {
+    expected_sha256: (await readIdea(f)).sha256, proposal_id: proposal.id,
+    confirmation: { approved: true, question: proposal.question, answer: { text: "Approve this simulated correction.", source: `simulated-grilling-correction:${proposal.id}` } },
+  });
+}
 async function start(f: Fixture, ids?: string[], id = "start"): Promise<Grilling> {
   const prepared = await explorationOperation(f, "prepare", { idea_ref: f.ref, ...(ids ? { concept_ids: ids } : {}) });
   return { schemaVersion: "tracker-exploration/v2", id, kind: "grilling", title: "Clarify notes", selection: prepared.selection as Selection, meanings: prepared.meanings as Record<string, string>, status: "running", turns: [], conclusions: [], suggestions: [] };
@@ -165,12 +176,12 @@ test("meaning changes invalidate only affected confirmations, including a wordin
   await resolve(f, await confirmed(f, ["keep"], "first", [link]));
   await resolve(f, await confirmed(f, ["reopen"], "second"));
   const original = await readIdea(f);
-  await ideaOperation(f, "update", "note", { approved: true, expected_sha256: original.sha256, fields: { concepts: [{ id: "keep", text: "Keep notes for one day" }, { id: "reopen", text: "Reopen notes" }] } });
+  await correct(f, "Keep notes for one day");
   const changed = await readIdea(f);
   expect(changed.record.concepts[0]!.evidence_links![0]!.label).toBe("NEEDS CLARIFICATION");
   expect(changed.record.concepts[1]).toEqual(original.record.concepts[1]);
   expect(await explorationOperation(f, "status", { idea_ref: f.ref })).toMatchObject({ concepts: [{ completed_grilling: false }, { completed_grilling: true }] });
-  await ideaOperation(f, "update", "note", { approved: true, expected_sha256: changed.sha256, fields: { concepts: [{ id: "keep", text: "Keep notes" }, { id: "reopen", text: "Reopen notes" }] } });
+  await correct(f, "Keep notes");
   expect(await explorationOperation(f, "status", { idea_ref: f.ref })).toMatchObject({ concepts: [{ completed_grilling: false }, { completed_grilling: true }] });
   const old = await explorationOperation(f, "read", { idea_ref: f.ref, id: "first-confirmation0" }) as Saved;
   expect(await resolve(f, old)).toMatchObject({ ok: false, attached: false });
@@ -186,7 +197,9 @@ test("suggestions never change scope; explicit approved add/remove retains unrel
   const suggestion = next(proposal, "suggestion-only"); suggestion.suggestions.push("Add a search concept");
   await persist(f, suggestion);
   expect((await readIdea(f)).source).toBe(before.source);
-  await ideaOperation(f, "update", "note", { approved: true, expected_sha256: before.sha256, fields: { concept_changes: { add: [{ id: "search", text: "Search notes" }], remove: ["reopen"] } } });
+  const fields = { concept_changes: { add: [{ id: "search", text: "Search notes" }], remove: ["reopen"] } };
+  await ideaOperation(f, "update", "note", { approved: true, expected_sha256: before.sha256, fields,
+    confirmation: { approved: true, question: `Approve checklist update at ${before.sha256}: ${JSON.stringify(fields)}?`, answer: { text: "Approve this simulated scope update.", source: "simulated-scope-update" } } });
   const after = await readIdea(f);
   expect(after.record.concepts[0]).toEqual(before.record.concepts[0]);
   expect(after.record.concepts.map(item => item.id)).toEqual(["keep", "search"]);

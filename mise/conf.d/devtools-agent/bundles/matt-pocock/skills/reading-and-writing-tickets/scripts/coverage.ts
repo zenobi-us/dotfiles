@@ -1,31 +1,31 @@
 // Coverage is planned scope. Only current meanings and confirmed persisted proof count.
-import Ajv from "ajv@^8.17.1";
+import { fileURLToPath } from "node:url";
+import { safeUpgrade } from "../../../../agent-core/skills/skill-contracts/scripts/upgrades.ts";
 import { randomUUID } from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { parseDocument } from "yaml@^2.8.1";
-import schema from "../references/contracts/coverage-v1.json";
+import { validCoverage, type Coverage, type Mapping, type Proof, type Proposal } from "./coverage-schema.ts";
 import { conceptMeaning } from "./grilling.ts";
-import { destinationOperation, digest, markdown, object, publication, publishedIdeaSource, readDestination, recordTarget, type Destination } from "./destinations.ts";
+import { destinationContent, destinationOperation, digest, markdown, matchesDestinationProof, object, publication, publishedIdeaSource, readDestination, recordTarget, type Destination } from "./destinations.ts";
 import { isDeepStrictEqual } from "node:util";
 import { validateStorePath } from "../../../../agent-core/skills/shared-context/scripts/shared-context/layout.ts";
 import type { Options } from "./record-migration.ts";
 import { ideaOperation } from "./ideas.ts";
 import { explorationOperation } from "./explorations.ts";
-import { withRecordLocks } from "./record-locks.ts";
+import { artifactUpgradeLock, withRecordLocks } from "./record-locks.ts";
 
 type Concept = Record<string, unknown> & { id: string; text: string };
 type Idea = { id: string; ref: string; path: string; sha256: string; source: string; coverage?: Record<string, unknown>; record: Record<string, unknown> & { repository: string; concepts: Concept[] } };
-type Proof = { kind: "initiative" | "ticket"; id: string; ref: string; sha256: string };
-type Mapping = { concept_id: string; meaning: string; destinations: Proof[]; explanation: string };
-type Proposal = { id: string; mappings: Mapping[]; confirmation?: { approved: true; question: string; answer: { text: string; source: string } } };
-type Coverage = { schemaVersion: "tracker-coverage/v1"; proposals: Proposal[] };
-const validator = new Ajv({ allErrors: true, ownProperties: true }).compile(schema);
+
+function coverageQuestion(proposal: Proposal): string {
+  return `Approve coverage proposal ${proposal.id}: ${JSON.stringify(proposal.mappings)}?`;
+}
 
 export async function coverageView(options: Options, idea: Idea): Promise<Record<string, unknown>> {
   const conversion = idea.record.conversion;
-  const coverage: Coverage = conversion === undefined ? { schemaVersion: "tracker-coverage/v1", proposals: [] } : conversion as Coverage;
-  if (!validator(coverage)) throw new Error("Invalid tracker-coverage/v1 metadata");
+  const coverage: Coverage = conversion === undefined ? { schemaVersion: "tracker-coverage/v3", proposals: [] } : conversion as Coverage;
+  if (!validCoverage(coverage)) throw new Error("Invalid versioned coverage metadata");
   const covered = new Set<string>();
   const destinations = new Map<string, Proof[]>();
   const savedDestinations = new Map<string, Promise<Destination>>();
@@ -35,7 +35,7 @@ export async function coverageView(options: Options, idea: Idea): Promise<Record
     const source = publishedIdeaSource(target.root!, idea.path, idea.source);
     if (source) {
       const fields = JSON.parse(markdown(["-I", "raw", "-F", "json", 'import "github.com/harehare/okf.mq" | okf::okf_parse(.)["frontmatter"]'], source));
-      if (fields.conversion !== undefined && !validator(fields.conversion)) throw new Error("Invalid published coverage metadata");
+      if (fields.conversion !== undefined && !validCoverage(fields.conversion)) throw new Error("Invalid published coverage metadata");
       published = fields.conversion as Coverage | undefined;
     }
   }
@@ -43,7 +43,7 @@ export async function coverageView(options: Options, idea: Idea): Promise<Record
     if (!proposal.confirmation || !published?.proposals.some(saved => isDeepStrictEqual(saved, proposal))) continue;
     for (const mapping of proposal.mappings) {
       const concept = idea.record.concepts.find(item => item.id === mapping.concept_id);
-      if (!concept || conceptMeaning(idea.record.repository, idea.id, concept) !== mapping.meaning) continue;
+      if (!concept || conceptMeaning(idea.record.repository, idea.id, concept, idea.record.corrections) !== mapping.meaning) continue;
       let valid = true;
       for (const proof of mapping.destinations) {
         // Missing or edited destinations invalidate coverage without hiding the rest of the idea.
@@ -55,7 +55,7 @@ export async function coverageView(options: Options, idea: Idea): Promise<Record
             savedDestinations.set(key, pending);
           }
           const saved = await pending;
-          if (saved.ref !== proof.ref || saved.sha256 !== proof.sha256 || !["published", "local-only"].includes(saved.publication.status)) valid = false;
+          if (!matchesDestinationProof(saved, proof, coverage.schemaVersion) || !["published", "local-only"].includes(saved.publication.status)) valid = false;
         } catch (error) {
           if (error instanceof Error && error.message.startsWith("Publication observation failed")) throw error;
           valid = false;
@@ -113,8 +113,8 @@ export async function coverageOperation(options: Options, operation: string, req
       return await destinationOperation(options, String(destination.operation), destination);
     }
     const previous = fresh.record.conversion as Coverage | undefined;
-    const conversion: Coverage = previous ? structuredClone(previous) : { schemaVersion: "tracker-coverage/v1", proposals: [] };
-    if (!validator(conversion)) throw new Error("Invalid saved coverage metadata");
+    const conversion: Coverage = previous ? { ...structuredClone(previous), schemaVersion: "tracker-coverage/v3" } : { schemaVersion: "tracker-coverage/v3", proposals: [] };
+    if (!validCoverage(conversion)) throw new Error("Invalid saved coverage metadata");
     if (operation === "propose") {
       if (!Array.isArray(input.mappings) || !input.mappings.length) throw new Error("Propose a nonempty concept-to-destination mapping");
       const mappings: Mapping[] = [];
@@ -132,39 +132,53 @@ export async function coverageOperation(options: Options, operation: string, req
           const saved = await readDestination(options, selector.kind as Proof["kind"], selector.id);
           if (saved.ref !== selector.ref) throw new Error("Use the discovered canonical destination ref");
           if (!["published", "local-only"].includes(saved.publication.status)) return { ok: false, persisted: false, changes: null, publication: saved.publication, validation: { status: "blocked", details: [`Publish destination ${saved.ref} before proposing coverage. Existing coverage is unchanged.`] } };
-          destinations.push({ kind: saved.kind, id: saved.id, ref: saved.ref, sha256: saved.sha256 });
+          destinations.push({ kind: saved.kind, id: saved.id, ref: saved.ref, sha256: saved.sha256, content_sha256: destinationContent(saved.source) });
         }
-        mappings.push({ concept_id: concept.id, meaning: conceptMeaning(fresh.record.repository, fresh.id, concept), destinations, explanation: mapping.explanation });
+        mappings.push({ concept_id: concept.id, meaning: conceptMeaning(fresh.record.repository, fresh.id, concept, fresh.record.corrections), destinations, explanation: mapping.explanation });
       }
-      conversion.proposals.push({ id: randomUUID(), mappings });
+      const proposal: Proposal = { id: randomUUID(), mappings };
+      proposal.question = coverageQuestion(proposal);
+      conversion.proposals.push(proposal);
     } else {
       const proposal = conversion.proposals.find(item => item.id === input.proposal_id);
       if (!proposal || proposal.confirmation) throw new Error("Confirm one exact persisted, unconfirmed proposal");
       const confirmation = object(input.confirmation);
       proposal.confirmation = confirmation as Proposal["confirmation"];
-      if (!validator(conversion)) throw new Error("Coverage requires an explicit positive user answer, question, and genuine answer provenance");
+      if (!validCoverage(conversion)) throw new Error("Coverage requires an explicit positive user answer, question, and genuine answer provenance");
+      if (!proposal.question || proposal.question !== coverageQuestion(proposal) || confirmation.question !== proposal.question) throw new Error("Coverage consent must answer this exact current proposal question; propose again for historical pending proposals");
+      const answer = object(confirmation.answer);
+      if (previous?.proposals.some(saved => saved.confirmation?.answer.source === answer.source)) throw new Error("Coverage cannot reuse prior coverage answer provenance; obtain a new proposal-scoped user answer");
       for (const mapping of proposal.mappings) {
         const concept = fresh.record.concepts.find(item => item.id === mapping.concept_id);
-        if (!concept || conceptMeaning(fresh.record.repository, fresh.id, concept) !== mapping.meaning) throw new Error("Proposal is stale for the current concept meaning; propose coverage again");
+        if (!concept || conceptMeaning(fresh.record.repository, fresh.id, concept, fresh.record.corrections) !== mapping.meaning) throw new Error("Proposal is stale for the current concept meaning; propose coverage again");
         for (const proof of mapping.destinations) {
           const saved = await readDestination(options, proof.kind, proof.id);
-          if (saved.ref !== proof.ref || saved.sha256 !== proof.sha256) throw new Error("Destination changed since the coverage proposal; propose again before asking for confirmation");
+          if (!matchesDestinationProof(saved, proof, conversion.schemaVersion)) throw new Error("Destination changed since the coverage proposal; propose again before asking for confirmation");
           if (!["published", "local-only"].includes(saved.publication.status)) return { ok: false, persisted: false, changes: null, publication: saved.publication, validation: { status: "blocked", details: [`Required publication failed for ${saved.ref}. Coverage is unchanged.`] } };
         }
       }
     }
-    const match = fresh.source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)!;
-    const document = parseDocument(match[1]);
-    document.set("conversion", conversion);
-    // These are projections. Public reads derive them again; unchecked source edits grant nothing.
-    document.set("status", "open");
-    const temporary = `${fresh.path}.${randomUUID()}.tmp`;
-    try {
-      markdown(["-I", "raw", "-F", "raw", "--no-clobber", "-o", temporary, 'import "github.com/harehare/okf.mq" | .'], `---\n${document.toString()}---\n${fresh.source.slice(match[0].length)}`);
-      await validateStorePath(target.root!, path.relative(target.root!, fresh.path));
-      if (digest(await fs.readFile(fresh.path, "utf8")) !== fresh.sha256) throw new Error("Idea changed during coverage write");
-      await fs.rename(temporary, fresh.path);
-    } finally { await fs.rm(temporary, { force: true }); }
+    if (previous) {
+      const upgraded = await safeUpgrade({
+        skill: fileURLToPath(new URL("..", import.meta.url)), owner: "file:scripts/coverage-upgrade.ts",
+        artifact: fresh.path, operation: "coverage", request: conversion,
+      });
+      if (upgraded.status !== "completed") return { ok: false, persisted: upgraded.changed, changes: upgraded.changed ? { fields: { conversion }, dependency_edges_added: [], dependency_edges_removed: [] } : null, upgrade: upgraded, validation: { status: "failed", details: ["Coverage was saved but upgrade cleanup failed. Inspect the selected record and lock."] } };
+    } else {
+      await acquire(await artifactUpgradeLock(fresh.path));
+      const match = fresh.source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)!;
+      const document = parseDocument(match[1]);
+      document.set("conversion", conversion);
+      // These are projections. Public reads derive them again; unchecked source edits grant nothing.
+      document.set("status", "open");
+      const temporary = `${fresh.path}.${randomUUID()}.tmp`;
+      try {
+        markdown(["-I", "raw", "-F", "raw", "--no-clobber", "-o", temporary, 'import "github.com/harehare/okf.mq" | .'], `---\n${document.toString()}---\n${fresh.source.slice(match[0].length)}`);
+        await validateStorePath(target.root!, path.relative(target.root!, fresh.path));
+        if (digest(await fs.readFile(fresh.path, "utf8")) !== fresh.sha256) throw new Error("Idea changed during coverage write");
+        await fs.rename(temporary, fresh.path);
+      } finally { await fs.rm(temporary, { force: true }); }
+    }
     try {
       const idea = (await read())[0]!;
       const observed = publication(target.root!, idea.path, idea.source);

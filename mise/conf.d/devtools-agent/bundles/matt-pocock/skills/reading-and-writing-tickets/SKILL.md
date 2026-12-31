@@ -48,3 +48,7 @@ For idea interviews, explicit confirmation, clarification resolution, and curren
 ## Conversion coverage
 
 For explicit conversion, persisted destination proof, user-confirmed coverage, counts, and completion for initiatives or tickets, read [Coverage operations](references/coverage.md). Skills and optional interfaces must use that authority.
+
+## Corrections
+
+For adjustments to confirmed or converted concepts, read [Correction operations](references/corrections.md). Analyze intent before recommending a correction or new idea. Persist scoped proposals, obtain new current user approval, and preserve unaffected confirmations through the same meaning and coverage owners.

@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "tracker-corrections/v1",
+  "description": "Persisted scoped correction proposals and genuine current user approval. Accuracy equivalence is explicit, never inferred from spelling.",
+  "type": "object", "required": ["schemaVersion", "proposals"], "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const": "tracker-corrections/v1"},
+    "proposals": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+      "required": ["id", "basis_sha256", "analysis", "changes", "question"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "basis_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "analysis": {"type": "object", "required": ["adjustment", "intent_comparison", "classification"], "additionalProperties": false,
+          "properties": {"adjustment": {"$ref": "#/definitions/text"}, "intent_comparison": {"$ref": "#/definitions/text"}, "classification": {"enum": ["accuracy", "changed-meaning"]}}},
+        "changes": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false,
+          "required": ["concept_id", "before", "after", "meaning_changed", "coverage_changed", "explanation"],
+          "properties": {
+            "concept_id": {"$ref": "#/definitions/text"}, "before": {"$ref": "#/definitions/state"}, "after": {"$ref": "#/definitions/state"},
+            "meaning_changed": {"type": "boolean"}, "coverage_changed": {"type": "boolean"}, "explanation": {"$ref": "#/definitions/text"}
+          }}},
+        "question": {"$ref": "#/definitions/text"},
+        "confirmation": {"type": "object", "required": ["approved", "question", "answer"], "additionalProperties": false,
+          "properties": {"approved": {"const": true}, "question": {"$ref": "#/definitions/text"}, "answer": {"type": "object", "required": ["text", "source"], "additionalProperties": false,
+            "properties": {"text": {"$ref": "#/definitions/text"}, "source": {"$ref": "#/definitions/text"}}}}}
+      }
+    }}
+  },
+  "definitions": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "state": {"type": "object", "required": ["text", "revision"], "additionalProperties": false,
+      "properties": {"text": {"$ref": "#/definitions/text"}, "revision": {"anyOf": [{"type": "null"}, {"$ref": "#/definitions/text"}]}}}
+  }
+}

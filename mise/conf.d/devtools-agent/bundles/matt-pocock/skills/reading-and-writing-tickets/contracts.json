@@ -2,7 +2,8 @@
   "schemaVersion": "skill-contract-manifest/v1",
   "produces": [
     "tracker-idea/v1",
-    "tracker-coverage/v1",
+    "tracker-coverage/v3",
+    "tracker-corrections/v1",
     "tracker-exploration/v1",
     "tracker-exploration/v2",
     "tracker-exploration-selection/v1",
@@ -20,6 +21,9 @@
   "accepts": [
     "tracker-idea/v1",
     "tracker-coverage/v1",
+    "tracker-coverage/v2",
+    "tracker-coverage/v3",
+    "tracker-corrections/v1",
     "tracker-exploration/v1",
     "tracker-exploration/v2",
     "tracker-exploration-selection/v1",
@@ -46,6 +50,9 @@
   "contracts": {
     "tracker-idea/v1": "file:references/contracts/idea-v1.json",
     "tracker-coverage/v1": "file:references/contracts/coverage-v1.json",
+    "tracker-coverage/v2": "file:references/contracts/coverage-v2.json",
+    "tracker-coverage/v3": "file:references/contracts/coverage-v3.json",
+    "tracker-corrections/v1": "file:references/contracts/corrections-v1.json",
     "tracker-exploration/v1": "file:references/contracts/exploration-v1.json",
     "tracker-exploration/v2": "file:references/contracts/exploration-v2.json",
     "tracker-exploration-selection/v1": "file:references/contracts/exploration-selection-v1.json",
@@ -72,6 +79,16 @@
     "questionnaire-record/v1": "file:references/contracts/questionnaire-record-v1.json"
   },
   "upgrades": [
+    {
+      "from": "tracker-coverage/v1",
+      "to": "tracker-coverage/v2",
+      "procedure": "file:references/contracts/coverage-upgrade.md"
+    },
+    {
+      "from": "tracker-coverage/v2",
+      "to": "tracker-coverage/v3",
+      "procedure": "file:references/contracts/coverage-upgrade.md"
+    },
     {
       "from": "tracker-ticket/v1",
       "to": "tracker-ticket/v2",

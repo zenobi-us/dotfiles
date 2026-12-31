@@ -28,13 +28,13 @@ Only a prior persisted proposal can receive `confirmation: {approved: true, ques
 
 ## Current meaning and preservation
 
-Meaning binds repository identity, idea identity, stable concept ID, exact concept text, and the writer-owned `meaning_revision`. Approved wording changes get a new revision, including a change back to previous wording. Existing records without a revision remain readable without mutation. Reordering or unrelated metadata changes do not invalidate unaffected concept confirmations.
+Meaning binds repository identity, idea identity, stable concept ID, and the shared current-meaning owner. Its original basis is concept text plus the writer-owned `meaning_revision`. An explicitly approved accuracy-equivalence chain can preserve that basis across wording corrections. Changed meaning or questioned coverage gets a new revision, including a change back to old wording. Existing records without a revision remain readable without mutation. Reordering or unrelated metadata changes do not invalidate unaffected confirmations. Use [Correction operations](corrections.md) before changing confirmed concepts.
 
 `resolve` compares selected current meanings, not the full old idea hash. This permits separately scoped interviews to attach without invalidating each other. It stores `{ref, exploration_id, sha256, meaning}` under each selected concept's `grilling_confirmations`. It changes only explicitly resolved evidence labels to CLARIFIED and adds `grilling_results` while retaining research references and unknown metadata. Other NEEDS CLARIFICATION links remain unresolved.
 
 `status` returns `completed_grilling` and `unresolved_clarifications` per concept. `grilling_ready` requires current confirmed grilling and no unresolved clarifications. This is only the grilling prerequisite; it is not conversion coverage or idea completion. The operation reopens and validates linked confirmation records. Missing or changed history fails rather than returning success.
 
-Questions, answers, conclusions, and proposed scope changes stay in explorations. Only compact references go in the idea. An approved concept wording change reopens its CLARIFIED labels as NEEDS CLARIFICATION while retaining all evidence. An unapproved change cannot write. Use the idea owner's explicit approved update operation for scope changes.
+Questions, answers, conclusions, and proposed scope changes stay in explorations. Only compact references go in the idea. An approved meaning change or questioned coverage reopens only affected CLARIFIED labels as NEEDS CLARIFICATION while retaining all evidence. Approved accuracy equivalence preserves those labels. An unapproved change cannot write. Use the idea owner's correction proposal and current approval for confirmed wording changes.
 
 ## Partial writes and publication
 

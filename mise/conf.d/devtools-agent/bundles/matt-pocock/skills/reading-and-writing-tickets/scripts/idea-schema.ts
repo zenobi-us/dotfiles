@@ -1,5 +1,6 @@
 import Ajv from "ajv@^8.17.1";
 import schema from "../references/contracts/idea-v1.json";
+import { correctionHistory } from "./corrections.ts";
 
 const ajv = new Ajv({ allErrors: true, ownProperties: true });
 const validator = ajv.compile(schema);
@@ -7,6 +8,8 @@ const validator = ajv.compile(schema);
 export function validateIdea(fields: Record<string, unknown>, expectedId?: string): string[] {
   if (!validator(fields)) return [ajv.errorsText(validator.errors)];
   const errors: string[] = [];
+  try { correctionHistory(fields.corrections); }
+  catch (error) { errors.push(error instanceof Error ? error.message : String(error)); }
   if (expectedId !== undefined && fields.id !== expectedId) errors.push("id must match the idea filename.");
   const concepts = fields.concepts as { id: string; text: string }[];
   if (new Set(concepts.map(concept => concept.id)).size !== concepts.length) errors.push("Concept identities must be unique.");

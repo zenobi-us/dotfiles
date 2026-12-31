@@ -10,9 +10,40 @@ import { validateStorePath } from "../../../../agent-core/skills/shared-context/
 import { checkRecord, validateDestinationCandidates, type Options } from "./record-migration.ts";
 import { assertRecord } from "./record-schema.ts";
 import { withRecordLocks } from "./record-locks.ts";
+import type { Coverage, Proof } from "./coverage-schema.ts";
 
 const lockfile = fileURLToPath(new URL("../mq.lock", import.meta.url));
 export type Destination = { kind: "initiative" | "ticket"; id: string; ref: string; path: string; root: string; sha256: string; source: string; records: { initiatives: Record<string, unknown>[]; tickets: Record<string, unknown>[] }; publication: { status: string; commit?: string; remote?: string; membership?: { ref: string; status: string }[] } };
+
+export function destinationContent(source: string): string {
+  const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+  if (!match) throw new Error("Destination requires frontmatter");
+  const document = parseDocument(match[1]);
+  if (document.errors.length) throw new Error("Invalid destination YAML");
+  document.delete("work_status");
+  return digest(`${document.toString()}\0${source.slice(match[0].length)}`);
+}
+
+export function matchesDestinationProof(saved: Destination, proof: Proof, version: Coverage["schemaVersion"]): boolean {
+  if (saved.ref !== proof.ref) return false;
+  if (saved.sha256 === proof.sha256) return true;
+  if (version === "tracker-coverage/v1") return false;
+  const current = destinationContent(saved.source);
+  if (proof.content_sha256) return proof.content_sha256 === current;
+  // Only selected current authority can recover retained proof; v1 remains exact-byte.
+  const git = (args: string[]) => spawnSync("git", ["-C", saved.root, ...args], { encoding: "utf8" });
+  const top = git(["rev-parse", "--show-toplevel"]);
+  if (top.status !== 0) return false;
+  const relative = path.relative(realpathSync(top.stdout.trim()), realpathSync(saved.path)).split(path.sep).join("/");
+  const history = git(["log", "--format=%H", "--", relative]);
+  if (history.status !== 0) return false;
+  for (const commit of history.stdout.trim().split("\n")) {
+    if (!commit) continue;
+    const prior = git(["show", `${commit}:${relative}`]);
+    if (prior.status === 0 && digest(prior.stdout) === proof.sha256) return destinationContent(prior.stdout) === current;
+  }
+  return false;
+}
 export function digest(source: string): string { return createHash("sha256").update(source).digest("hex"); }
 export async function recordTarget(options: Options, kind: "idea" | "initiative" | "ticket" | "alignment", id?: string): Promise<ResolvedRecord> {
   const context = await resolveSharedContext(async (command, args, cwd) => {

@@ -26,7 +26,7 @@ For example, “Keep my exact note and reopen its concepts next week” can prod
 
 ## Reopen and correct
 
-Use the public `read` and `list` operations in [Idea operations](../reading-and-writing-tickets/references/ideas.md). Use `update` only for user-approved changes. Preserve the original sentence and concept IDs when wording or order changes. Suggestions remain separate unless the user explicitly approves new scope; this capture slice does not convert scope.
+Use the public `read` and `list` operations in [Idea operations](../reading-and-writing-tickets/references/ideas.md). For an adjustment to a saved idea, follow [Correct an idea](references/corrections.md). Analyze intent before recommending a correction or new idea. Preserve the original sentence and stable concept IDs. Capture a new desired outcome only after an explicit capture request.
 
 ## Contract ownership
 

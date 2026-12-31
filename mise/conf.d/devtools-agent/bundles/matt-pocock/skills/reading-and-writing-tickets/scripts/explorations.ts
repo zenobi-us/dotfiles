@@ -8,6 +8,7 @@ import { isMap, isSeq, parseDocument, stringify, YAMLSeq } from "yaml@^2.8.1";
 import { resolveSharedContext, resolveContextRecord, type ResolvedRecord } from "../../../../agent-core/skills/shared-context/scripts/shared-context/lib.ts";
 import { validateStorePath } from "../../../../agent-core/skills/shared-context/scripts/shared-context/layout.ts";
 import { ideaOperation } from "./ideas.ts";
+import { artifactUpgradeLock, withRecordLocks } from "./record-locks.ts";
 import selectionSchema from "../references/contracts/exploration-selection-v1.json";
 import recordSchema from "../references/contracts/exploration-v1.json";
 import { assertGrillingTransition, conceptMeaning, validateGrilling, type Grilling, type MeaningConcept } from "./grilling.ts";
@@ -20,7 +21,7 @@ type Options = { repository: string; sharedContextBase?: string };
 type Concept = MeaningConcept & { evidence_links?: { label: string; ref: string; exploration_id?: string }[]; grilling_confirmations?: { ref: string; exploration_id: string; sha256: string; meaning: string }[] };
 export type Selection = { schemaVersion: "tracker-exploration-selection/v1"; repository: string; idea_id: string; idea_ref: string; idea_sha256: string; scope: "whole" | "selected"; concepts: Concept[] };
 export type Exploration = { schemaVersion: "tracker-exploration/v1"; id: string; kind: "research" | "grilling"; title: string; selection: Selection; status: "completed" | "failed"; failure_reason?: string; findings: { concept_id: string; summary: string; citations: { title: string; url: string }[] }[]; questions: { concept_id: string; question: string }[] };
-type IdeaRead = { id: string; ref: string; path: string; sha256: string; source: string; record: { repository: string; concepts: Concept[] } };
+type IdeaRead = { id: string; ref: string; path: string; sha256: string; source: string; record: { repository: string; concepts: Concept[]; corrections?: unknown } };
 type SavedExploration = { id: string; ref: string; path: string; sha256: string; record: Exploration | Grilling };
 
 export async function explorationOperation(options: Options, operation: string, request: unknown): Promise<Record<string, unknown>> {
@@ -65,7 +66,7 @@ export async function explorationOperation(options: Options, operation: string, 
     const selection: Selection = { schemaVersion: "tracker-exploration-selection/v1", repository: context.canonicalOrigin, idea_id: ideaId, idea_ref: idea.ref, idea_sha256: idea.sha256, scope, concepts };
     return { ok: true, selection, idea: idea.record, meanings: Object.fromEntries(concepts.map(concept => {
       const current = idea.record.concepts.find(item => item.id === concept.id)!;
-      return [concept.id, conceptMeaning(context.canonicalOrigin, ideaId, current)];
+      return [concept.id, conceptMeaning(context.canonicalOrigin, ideaId, current, idea.record.corrections)];
     })), references: [idea.ref], publication: null, validation: { status: "passed", details: ["Current idea and concept identities loaded"] } };
   }
   if (operation === "persist") {
@@ -83,15 +84,16 @@ export async function explorationOperation(options: Options, operation: string, 
     const target = await resolveContextRecord(context, { kind: "exploration", idea: ideaId, id: record.id });
     await fs.mkdir(path.dirname(target.path!), { recursive: true });
     await validateStorePath(target.root!, path.relative(target.root!, target.path!));
-    const lock = await fs.open(`${ideaTarget.path}.lock`, "wx");
-    try {
+    return withRecordLocks(async acquire => {
+      await acquire(`${ideaTarget.path}.lock`);
+      await acquire(await artifactUpgradeLock(ideaTarget.path!));
       assertCurrent(record.selection, await currentIdea());
       markdown(["-I", "raw", "-F", "raw", "--no-clobber", "-o", target.path!, 'import "github.com/harehare/okf.mq" | .'], `---\n${stringify(record)}---\n`);
-    } finally { await lock.close(); await fs.unlink(`${ideaTarget.path}.lock`); }
-    try { return await result(await history(record.id), target, true); }
-    catch (error) {
-      return { ok: false, persisted: true, attached: false, exploration: { id: record.id, ref: target.ref, path: target.path }, references: [target.ref], publication: null, error: error instanceof Error ? error.message : String(error), validation: { status: "failed", details: ["Exploration was persisted; readback or publication reporting failed"] } };
-    }
+      try { return await result(await history(record.id), target, true); }
+      catch (error) {
+        return { ok: false, persisted: true, attached: false, exploration: { id: record.id, ref: target.ref, path: target.path }, references: [target.ref], publication: null, error: error instanceof Error ? error.message : String(error), validation: { status: "failed", details: ["Exploration was persisted; readback or publication reporting failed"] } };
+      }
+    });
   }
   keys(input, ["attach", "resolve"].includes(operation) ? ["idea_ref", "id", "expected_sha256"] : ["idea_ref", "id"]);
   if (typeof input.id !== "string") throw new Error("Select an exploration id");
@@ -103,64 +105,69 @@ export async function explorationOperation(options: Options, operation: string, 
     if (input.expected_sha256 !== saved.sha256) throw new Error("Exploration changed; read it again before attachment");
     if (operation === "attach" && (saved.record.schemaVersion !== "tracker-exploration/v1" || saved.record.kind !== "research" || saved.record.status !== "completed")) throw new Error("Only completed research can attach supporting links");
     if (operation === "resolve" && (saved.record.schemaVersion !== "tracker-exploration/v2" || saved.record.status !== "confirmed")) throw new Error("Only explicitly confirmed grilling can resolve concepts");
-    const lock = await fs.open(`${ideaTarget.path}.lock`, "wx");
-    try {
-      const fresh = await currentIdea();
-      if (saved.record.schemaVersion === "tracker-exploration/v2") assertMeanings(saved.record, fresh);
-      else assertCurrent(saved.record.selection, fresh);
-      const match = fresh.source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)!;
-      const document = parseDocument(match[1]);
-      const concepts = document.get("concepts", true);
-      if (!isSeq(concepts)) throw new Error("Idea concepts must be a YAML sequence");
-      for (const node of concepts.items) {
-        if (!isMap(node)) throw new Error("Idea concept must be a YAML map");
-        const conceptId = node.get("id") as string;
-        if (saved.record.schemaVersion === "tracker-exploration/v2") {
-          const conclusion = saved.record.conclusions.find(item => item.concept_id === conceptId);
-          if (!conclusion) continue;
-          const evidence = node.get("evidence_links", true);
-          if (evidence !== undefined && !isSeq(evidence)) throw new Error("Existing evidence_links must be a sequence");
-          for (const resolution of conclusion.resolves) {
-            const research = await history(resolution.exploration_id);
-            if (research.ref !== resolution.ref || research.record.schemaVersion !== "tracker-exploration/v1" || research.record.kind !== "research" || research.record.status !== "completed" || !research.record.questions.some(item => item.concept_id === conceptId)) throw new Error("Resolution must retain a real research clarification for this concept");
-            const links = evidence?.items.filter(link => isMap(link) && link.get("ref") === resolution.ref && link.get("exploration_id") === resolution.exploration_id && ["NEEDS CLARIFICATION", "CLARIFIED"].includes(String(link.get("label")))) ?? [];
-            if (!links.length) throw new Error("Resolution does not match a current research clarification link");
-            for (const link of links) if (isMap(link)) {
-              link.set("label", "CLARIFIED");
-              const results = link.get("grilling_results", true) ?? new YAMLSeq<unknown>();
-              if (!isSeq(results)) throw new Error("grilling_results must be a sequence");
-              if (!results.items.some(item => isMap(item) && item.get("ref") === saved.ref)) results.add(document.createNode({ ref: saved.ref, exploration_id: saved.id }));
-              link.set("grilling_results", results);
-            }
-          }
-          const confirmations = node.get("grilling_confirmations", true) ?? new YAMLSeq<unknown>();
-          if (!isSeq(confirmations)) throw new Error("grilling_confirmations must be a sequence");
-          if (!confirmations.items.some(item => isMap(item) && item.get("ref") === saved.ref)) confirmations.add(document.createNode({ ref: saved.ref, exploration_id: saved.id, sha256: saved.sha256, meaning: saved.record.meanings[conceptId] }));
-          node.set("grilling_confirmations", confirmations);
-          continue;
-        }
-        const labels: string[] = [];
-        if (saved.record.findings.some(item => item.concept_id === conceptId)) labels.push("CITATION");
-        if (saved.record.questions.some(item => item.concept_id === conceptId)) labels.push("NEEDS CLARIFICATION");
-        if (!labels.length) continue;
-        const previous = node.get("evidence_links", true);
-        if (previous !== undefined && !isSeq(previous)) throw new Error("Existing evidence_links must be a sequence");
-        const links = previous ?? new YAMLSeq<unknown>();
-        if (!isSeq(links)) throw new Error("evidence_links must be a sequence");
-        for (const label of labels) links.add(document.createNode({ label, ref: saved.ref, exploration_id: saved.record.id }));
-        node.set("evidence_links", links);
-      }
-      const temporary = `${ideaTarget.path}.${randomUUID()}.tmp`;
+    return await withRecordLocks(async acquire => {
+      await acquire(`${ideaTarget.path}.lock`);
+      await acquire(await artifactUpgradeLock(ideaTarget.path!));
       try {
-        markdown(["-I", "raw", "-F", "raw", "--no-clobber", "-o", temporary, 'import "github.com/harehare/okf.mq" | .'], `---\n${document.toString()}---\n${fresh.source.slice(match[0].length)}`);
-        await validateStorePath(ideaTarget.root!, path.relative(ideaTarget.root!, ideaTarget.path!));
-        if (digest(await fs.readFile(ideaTarget.path!, "utf8")) !== fresh.sha256) throw new Error("Idea changed during attachment");
-        if (digest(await fs.readFile(target.path!, "utf8")) !== saved.sha256) throw new Error("Exploration changed during attachment");
-        await fs.rename(temporary, ideaTarget.path!);
-        attached = true;
-      } finally { await fs.rm(temporary, { force: true }); }
-    } finally { await lock.close(); await fs.unlink(`${ideaTarget.path}.lock`); }
-    return { ...await result(saved, target, false), attached, publication: await publication(ideaTarget), references: [saved.ref, ideaRef] };
+        const fresh = await currentIdea();
+        if (saved.record.schemaVersion === "tracker-exploration/v2") assertMeanings(saved.record, fresh);
+        else assertCurrent(saved.record.selection, fresh);
+        const match = fresh.source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)!;
+        const document = parseDocument(match[1]);
+        const concepts = document.get("concepts", true);
+        if (!isSeq(concepts)) throw new Error("Idea concepts must be a YAML sequence");
+        for (const node of concepts.items) {
+          if (!isMap(node)) throw new Error("Idea concept must be a YAML map");
+          const conceptId = node.get("id") as string;
+          if (saved.record.schemaVersion === "tracker-exploration/v2") {
+            const conclusion = saved.record.conclusions.find(item => item.concept_id === conceptId);
+            if (!conclusion) continue;
+            const evidence = node.get("evidence_links", true);
+            if (evidence !== undefined && !isSeq(evidence)) throw new Error("Existing evidence_links must be a sequence");
+            for (const resolution of conclusion.resolves) {
+              const research = await history(resolution.exploration_id);
+              if (research.ref !== resolution.ref || research.record.schemaVersion !== "tracker-exploration/v1" || research.record.kind !== "research" || research.record.status !== "completed" || !research.record.questions.some(item => item.concept_id === conceptId)) throw new Error("Resolution must retain a real research clarification for this concept");
+              const links = evidence?.items.filter(link => isMap(link) && link.get("ref") === resolution.ref && link.get("exploration_id") === resolution.exploration_id && ["NEEDS CLARIFICATION", "CLARIFIED"].includes(String(link.get("label")))) ?? [];
+              if (!links.length) throw new Error("Resolution does not match a current research clarification link");
+              for (const link of links) if (isMap(link)) {
+                link.set("label", "CLARIFIED");
+                const results = link.get("grilling_results", true) ?? new YAMLSeq<unknown>();
+                if (!isSeq(results)) throw new Error("grilling_results must be a sequence");
+                if (!results.items.some(item => isMap(item) && item.get("ref") === saved.ref)) results.add(document.createNode({ ref: saved.ref, exploration_id: saved.id }));
+                link.set("grilling_results", results);
+              }
+            }
+            const confirmations = node.get("grilling_confirmations", true) ?? new YAMLSeq<unknown>();
+            if (!isSeq(confirmations)) throw new Error("grilling_confirmations must be a sequence");
+            if (!confirmations.items.some(item => isMap(item) && item.get("ref") === saved.ref)) confirmations.add(document.createNode({ ref: saved.ref, exploration_id: saved.id, sha256: saved.sha256, meaning: saved.record.meanings[conceptId] }));
+            node.set("grilling_confirmations", confirmations);
+            continue;
+          }
+          const labels: string[] = [];
+          if (saved.record.findings.some(item => item.concept_id === conceptId)) labels.push("CITATION");
+          if (saved.record.questions.some(item => item.concept_id === conceptId)) labels.push("NEEDS CLARIFICATION");
+          if (!labels.length) continue;
+          const previous = node.get("evidence_links", true);
+          if (previous !== undefined && !isSeq(previous)) throw new Error("Existing evidence_links must be a sequence");
+          const links = previous ?? new YAMLSeq<unknown>();
+          if (!isSeq(links)) throw new Error("evidence_links must be a sequence");
+          for (const label of labels) links.add(document.createNode({ label, ref: saved.ref, exploration_id: saved.record.id }));
+          node.set("evidence_links", links);
+        }
+        const temporary = `${ideaTarget.path}.${randomUUID()}.tmp`;
+        try {
+          markdown(["-I", "raw", "-F", "raw", "--no-clobber", "-o", temporary, 'import "github.com/harehare/okf.mq" | .'], `---\n${document.toString()}---\n${fresh.source.slice(match[0].length)}`);
+          await validateStorePath(ideaTarget.root!, path.relative(ideaTarget.root!, ideaTarget.path!));
+          if (digest(await fs.readFile(ideaTarget.path!, "utf8")) !== fresh.sha256) throw new Error("Idea changed during attachment");
+          if (digest(await fs.readFile(target.path!, "utf8")) !== saved.sha256) throw new Error("Exploration changed during attachment");
+          await fs.rename(temporary, ideaTarget.path!);
+          attached = true;
+        } finally { await fs.rm(temporary, { force: true }); }
+        return { ...await result(saved, target, false), attached, publication: await publication(ideaTarget), references: [saved.ref, ideaRef] };
+      } catch (error) {
+        return { ok: false, exploration: saved, persisted: true, attached, references: attached ? [saved.ref, ideaRef] : [saved.ref], publication: null, error: error instanceof Error ? error.message : String(error), validation: { status: "failed", details: [attached ? "Exploration and links remain persisted; publication reporting failed" : "Exploration remains persisted; links were not attached"] } };
+      }
+    });
   } catch (error) {
     return { ok: false, exploration: saved, persisted: true, attached, references: attached ? [saved.ref, ideaRef] : [saved.ref], publication: null, error: error instanceof Error ? error.message : String(error), validation: { status: "failed", details: [attached ? "Exploration and links remain persisted; publication reporting failed" : "Exploration remains persisted; links were not attached"] } };
   }
@@ -228,14 +235,14 @@ function assertMeanings(record: Grilling, idea: IdeaRead): void {
   if (record.selection.repository !== idea.record.repository || record.selection.idea_id !== idea.id || record.selection.idea_ref !== idea.ref) throw new Error("Grilling belongs to another idea");
   for (const selected of record.selection.concepts) {
     const concept = idea.record.concepts.find(item => item.id === selected.id);
-    if (!concept || selected.text !== concept.text || record.meanings[selected.id] !== conceptMeaning(idea.record.repository, idea.id, concept)) throw new Error("Concept meaning changed; grill the current concept again");
+    if (!concept || record.meanings[selected.id] !== conceptMeaning(idea.record.repository, idea.id, concept, idea.record.corrections)) throw new Error("Concept meaning changed; grill the current concept again");
   }
 }
 
 async function grillingStatus(idea: IdeaRead, history: (id: string) => Promise<SavedExploration>): Promise<Record<string, unknown>> {
   const concepts = [];
   for (const concept of idea.record.concepts) {
-    const meaning = conceptMeaning(idea.record.repository, idea.id, concept);
+    const meaning = conceptMeaning(idea.record.repository, idea.id, concept, idea.record.corrections);
     let completed = false;
     const confirmations = concept.grilling_confirmations ?? [];
     if (!Array.isArray(confirmations)) throw new Error("grilling_confirmations must be a sequence");
@@ -255,7 +262,7 @@ async function grillingStatus(idea: IdeaRead, history: (id: string) => Promise<S
 function assertMeaningsForConcept(record: Grilling, idea: IdeaRead, id: string): void {
   const selected = record.selection.concepts.find(item => item.id === id);
   const concept = idea.record.concepts.find(item => item.id === id);
-  if (!selected || !concept || selected.text !== concept.text || record.selection.idea_id !== idea.id || record.selection.idea_ref !== idea.ref || record.selection.repository !== idea.record.repository) throw new Error("Confirmation belongs to another concept meaning");
+  if (!selected || !concept || record.meanings[id] !== conceptMeaning(idea.record.repository, idea.id, concept, idea.record.corrections) || record.selection.idea_id !== idea.id || record.selection.idea_ref !== idea.ref || record.selection.repository !== idea.record.repository) throw new Error("Confirmation belongs to another concept meaning");
 }
 
 async function result(saved: SavedExploration, target: ResolvedRecord, changed: boolean): Promise<Record<string, unknown>> {

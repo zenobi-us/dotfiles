@@ -4,6 +4,7 @@ import { isDeepStrictEqual } from "node:util";
 import selectionSchema from "../references/contracts/exploration-selection-v1.json";
 import schema from "../references/contracts/exploration-v2.json";
 import type { Selection } from "./explorations.ts";
+import { meaningState } from "./corrections.ts";
 
 type Answer = { text: string; source: string };
 type Conclusion = { concept_id: string; text: string; resolves: { ref: string; exploration_id: string }[]; confirmation?: { approved: true; question: string; answer: Answer } };
@@ -19,8 +20,9 @@ const ajv = new Ajv({ allErrors: true, ownProperties: true });
 ajv.addSchema(selectionSchema);
 const validator = ajv.compile(schema);
 
-export function conceptMeaning(repository: string, ideaId: string, concept: MeaningConcept): string {
-  return createHash("sha256").update(JSON.stringify([repository, ideaId, concept.id, concept.text, concept.meaning_revision ?? null])).digest("hex");
+export function conceptMeaning(repository: string, ideaId: string, concept: MeaningConcept, corrections?: unknown): string {
+  const current = meaningState(concept, corrections);
+  return createHash("sha256").update(JSON.stringify([repository, ideaId, concept.id, current.text, current.revision])).digest("hex");
 }
 
 export function validateGrilling(value: unknown): asserts value is Grilling {
